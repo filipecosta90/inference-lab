@@ -42,6 +42,14 @@ it downloads no weights. Read [the Hopper audit](docs/hopper-port.md),
 [experiment rules](docs/experiments.md), [memory setup](docs/memory.md),
 and [infrastructure gates](infra/README.md) before starting research.
 
+GPU experiment design uses the pinned
+[Wafer GPU performance guide](https://github.com/wafer-ai/gpu-perf-engineering-resources/tree/6cf8984ebf70b054bffa5fc418b5325bb0592897),
+the GPU counterpart linked by our CPU performance repository. Use the
+[project experiment skill](skills/inference-lab-gpu-experiments/SKILL.md) and
+[HOP source map/design worksheet](docs/performance-method.md) when planning or
+reviewing experiments. These guide the native Rust/CUDA work; they are not new
+inference-engine dependencies.
+
 ## Agent memory
 
 Codex, Claude Code, Mistral Vibe and future runtimes use the same JSON CLI:

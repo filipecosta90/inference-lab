@@ -2,6 +2,13 @@
 
 Read README.md, docs/experiments.md and docs/memory.md before research.
 
+For GPU experiment design and review, use
+[inference-lab-gpu-experiments](skills/inference-lab-gpu-experiments/SKILL.md).
+It applies the pinned Wafer GPU performance guide and the CPU evidence workflow;
+read `docs/performance-method.md` for the HOP source map and design worksheet.
+Any agent runtime can read this project skill directly. It does not depend on Iris
+or on a particular model, and does not authorize GPU provisioning.
+
 - Search the configured shared memory backend through `python3 -m scripts.memory search`
   for the experiment ID, hypothesis, hardware and related failures
   before starting a new research experiment. Record the query and returned evidence

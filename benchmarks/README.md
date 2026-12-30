@@ -5,6 +5,10 @@ effective read+write copy bandwidth and three separately named launch measuremen
 It is a characterization baseline, not a claimed optimal HBM kernel. No model
 weights or inference-engine build are needed. No provisioning occurs in this code.
 
+The protocol follows the [project performance method](../docs/performance-method.md)
+and its pinned Wafer guide. The HOP-001 plan predeclares ten fresh process repetitions;
+each process retains 30 copy and 30 launch-family samples after 20 warmup iterations.
+
 Before execution: search the configured shared memory backend, commit clean source, finish the experiment manifest,
 and obtain the explicit GPU approval described in `infra/README.md`. Arrange tested
 resource cleanup independently of the benchmark process. Compile on an existing
@@ -23,7 +27,10 @@ nvidia-smi topo -m > artifacts/HOP-001/topology.txt
 uname -a > artifacts/HOP-001/kernel.txt
 lscpu > artifacts/HOP-001/cpu.txt
 free -b > artifacts/HOP-001/ram.txt
-CUDA_VISIBLE_DEVICES=0 ./build/hop001 > artifacts/HOP-001/raw.jsonl
+for run in 01 02 03 04 05 06 07 08 09 10; do
+  nvidia-smi -q > "artifacts/HOP-001/gpu-state-${run}.txt" || exit 1
+  CUDA_VISIBLE_DEVICES=0 ./build/hop001 > "artifacts/HOP-001/raw-${run}.jsonl" || exit 1
+done
 ```
 
 Check exit codes; a partial output file is not a successful result. Require an
@@ -53,6 +60,9 @@ samples. Hash every artifact using SHA-256, store the exact command and upload U
 in the run manifest, then verify checksums with `--artifact-root`. Write a summary
 with median, dispersion and uncertainty from raw samples. Use additional process
 repetitions and matched baseline/candidate order when studying a change.
+Use process-level summaries for between-run uncertainty; samples within a warmed
+process are correlated. The current harness has no size sweep or alternate copy
+implementation, so do not claim HBM saturation or a speedup based on this run alone.
 
 HOP-002/003 microbenchmarks remain to be implemented after scale contracts and
 kernel reuse decisions; see `docs/hopper-port.md` and `docs/roadmap.md`.

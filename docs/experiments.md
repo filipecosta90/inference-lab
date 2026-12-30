@@ -4,6 +4,12 @@ Create a directory per experiment and a separate manifest per run. Plans may
 contain unknowns; `status: completed` requires evidence, including for negative
 results. A completed experiment is not necessarily a successful optimization.
 
+Use the [GPU performance experiment skill](../skills/inference-lab-gpu-experiments/SKILL.md)
+and [design worksheet](performance-method.md), based on the pinned Wafer GPU guide
+and CPU measurement discipline. Record the chosen guide revision and primary sources
+alongside the hypothesis. Treat source recommendations as hypotheses to test on our
+hardware; the guide's inclusion of a kernel is not evidence that it is faster here.
+
 Record: hypothesis and ID; baseline and candidate full Git SHAs; lab commit; model
 revision; hardware SKU/count/topology and CPU/RAM; OS/kernel, driver, CUDA, compiler
 and library versions; exact commands and inputs/seeds; raw samples and profiles;

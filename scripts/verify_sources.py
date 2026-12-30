@@ -17,7 +17,7 @@ def fetch(url):
 
 def main():
     lock = json.loads((ROOT / "sources.lock.json").read_text())
-    sources = {"upstream": lock["upstream"], **lock["kernel_candidates"]}
+    sources = {"upstream": lock["upstream"], **lock["kernel_candidates"], **lock.get("research_guides", {})}
     for name, source in sources.items():
         repo = source["url"].removeprefix("https://github.com/").removesuffix(".git")
         data = json.loads(fetch(f"https://api.github.com/repos/{repo}/commits/{source['revision']}"))

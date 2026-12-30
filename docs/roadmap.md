@@ -11,6 +11,8 @@
   independent credentials and live-test cross-agent shared memory.
 - [x] Resolve upstream, checkpoint and kernel-candidate revisions.
 - [x] Prepare source-level Hopper dependency inventory and reuse candidates.
+- [x] Pin the Wafer GPU guide and CPU companion; map their guidance to HOP-001..010
+  and provide a reusable, agent-independent experiment skill.
 - [ ] Compile and validate microbenchmarks before requesting GPU rental.
 
 ## Experiment sequence and acceptance

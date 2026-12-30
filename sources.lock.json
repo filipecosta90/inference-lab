@@ -21,5 +21,25 @@
       "url": "https://github.com/deepseek-ai/DeepGEMM.git",
       "revision": "09e7d8e7edfb12b84042526bff814844b2c1dbbf"
     }
+  },
+  "research_guides": {
+    "gpu_performance": {
+      "url": "https://github.com/wafer-ai/gpu-perf-engineering-resources.git",
+      "revision": "6cf8984ebf70b054bffa5fc418b5325bb0592897",
+      "role": "GPU experiment design and primary-source index",
+      "files": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ]
+    },
+    "cpu_performance": {
+      "url": "https://github.com/fcostaoliveira/cpu-performance-engineering.git",
+      "revision": "0d9c05f0230571961d77aa6283445774cc90ec65",
+      "role": "Host-side evidence and measurement discipline",
+      "files": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ]
+    }
   }
 }

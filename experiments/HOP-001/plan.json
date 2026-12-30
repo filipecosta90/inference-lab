@@ -25,7 +25,7 @@
     "python3 -m scripts.memory search 'HOP-001 Hopper HBM bandwidth launch overhead prior results'",
     "mkdir -p build artifacts/HOP-001",
     "nvcc -O3 -std=c++17 -arch=sm_90 benchmarks/hop001.cu -o build/hop001",
-    "CUDA_VISIBLE_DEVICES=0 ./build/hop001 > artifacts/HOP-001/raw.jsonl"
+    "for run in 01 02 03 04 05 06 07 08 09 10; do nvidia-smi -q > \"artifacts/HOP-001/gpu-state-${run}.txt\" || exit 1; CUDA_VISIBLE_DEVICES=0 ./build/hop001 > \"artifacts/HOP-001/raw-${run}.jsonl\" || exit 1; done"
   ],
   "memory_search": {
     "status": "blocked",
@@ -51,5 +51,44 @@
     "approval_reference": null
   },
   "conclusion": null,
-  "next_steps": "Complete shared memory setup/search, CUDA compile check, and explicit budget/cleanup approval before GPU execution"
+  "next_steps": "Complete shared memory setup/search, CUDA compile check, and explicit budget/cleanup approval before GPU execution",
+  "design": {
+    "guide": {
+      "repository": "https://github.com/wafer-ai/gpu-perf-engineering-resources",
+      "revision": "6cf8984ebf70b054bffa5fc418b5325bb0592897",
+      "sections": [
+        "Start here",
+        "Profiling and benchmarking",
+        "Current hardware / NVIDIA"
+      ]
+    },
+    "workload": {
+      "buffer_bytes": 268435456,
+      "input_type": "uint32",
+      "seed": 17,
+      "process_repetitions": 10,
+      "warmup_iterations_per_process": 20,
+      "samples_per_measurement_family_per_process": 30,
+      "empty_launches_per_batch": 1000
+    },
+    "precision_contract": "Integer bit-exact copy; no FP4/FP8 conversion or model arithmetic in HOP-001",
+    "model": "Effective copy traffic counts one read plus one write. Compare measured copy time with traffic divided by a documented bandwidth reference; profiler counters and timeline must support any HBM-bound claim.",
+    "falsifier": "If timeline gaps, instruction issue, or a cache-dominated profile explain copy time, reject the claim that this harness saturates HBM. A buffer larger than L2 alone is insufficient proof.",
+    "statistics": "Retain all samples. Report each process median and between-process dispersion; do not treat all within-process samples as independent trials. No speedup claim or practical-win threshold applies to this characterization-only run.",
+    "timing_boundaries": [
+      "CUDA events around one copy",
+      "Host time submitting 1000 empty launches divided by 1000",
+      "CUDA-event span of that batch divided by 1000, including submission gaps",
+      "Host time for one empty launch plus stream synchronization"
+    ],
+    "profiling_questions": [
+      "Does the system timeline show gaps or competing work inside measured intervals?",
+      "Does a separate kernel-counter pass support HBM traffic as the limiting resource?"
+    ],
+    "not_implemented_controls": [
+      "Size sweep around L2",
+      "Matched cudaMemcpyAsync D2D baseline"
+    ],
+    "evidence_scope": "Prepared design only; CUDA compilation, measurements, memory search and GPU approval are still outstanding"
+  }
 }
