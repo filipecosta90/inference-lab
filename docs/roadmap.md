@@ -3,7 +3,7 @@
 ## P0 bootstrap
 
 - [x] Create a fresh local scaffold (user clarified that no repository/bundle exists).
-- [ ] Publish public Apache-2.0 repository and verify remote contents.
+- [x] Publish public Apache-2.0 repository and verify remote contents.
 - [x] Run this scaffold's 29 CPU tests; all passed locally. This is a new suite.
 - [ ] Provision Redis Iris, verify European residency and access scopes, issue three
   independent credentials and live-test cross-agent shared memory.

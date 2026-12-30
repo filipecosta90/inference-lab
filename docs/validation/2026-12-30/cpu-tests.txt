@@ -1,0 +1,34 @@
+test_handshake_and_shared_scope (test_iris.IrisTests.test_handshake_and_shared_scope) ... ok
+test_http_error_omits_response_details (test_iris.IrisTests.test_http_error_omits_response_details) ... ok
+test_https_origin_required (test_iris.IrisTests.test_https_origin_required) ... ok
+test_json_rpc_error_rejected (test_iris.IrisTests.test_json_rpc_error_rejected) ... ok
+test_mismatched_response_id_rejected (test_iris.IrisTests.test_mismatched_response_id_rejected) ... ok
+test_missing_configuration_fails_closed (test_iris.IrisTests.test_missing_configuration_fails_closed) ... ok
+test_mutable_or_mismatched_evidence_rejected (test_iris.IrisTests.test_mutable_or_mismatched_evidence_rejected) ... ok
+test_record_links_evidence_and_author (test_iris.IrisTests.test_record_links_evidence_and_author) ... ok
+test_redirect_refused (test_iris.IrisTests.test_redirect_refused) ... ok
+test_store_path_injection_rejected (test_iris.IrisTests.test_store_path_injection_rejected) ... ok
+test_text_response_supported (test_iris.IrisTests.test_text_response_supported) ... ok
+test_tool_error_and_partial_failure_are_not_results (test_iris.IrisTests.test_tool_error_and_partial_failure_are_not_results) ... ok
+test_tool_pagination (test_iris.IrisTests.test_tool_pagination) ... ok
+test_undiscovered_tool_not_called (test_iris.IrisTests.test_undiscovered_tool_not_called) ... ok
+test_unknown_protocol_rejected (test_iris.IrisTests.test_unknown_protocol_rejected) ... ok
+test_artifact_contents_and_tampering (test_manifest.ManifestTests.test_artifact_contents_and_tampering) ... ok
+test_artifact_escape_and_symlink_rejected (test_manifest.ManifestTests.test_artifact_escape_and_symlink_rejected) ... ok
+test_complete_metadata_is_valid (test_manifest.ManifestTests.test_complete_metadata_is_valid) ... ok
+test_evidence_roles_required (test_manifest.ManifestTests.test_evidence_roles_required) ... ok
+test_failed_correctness_prevents_win_claim (test_manifest.ManifestTests.test_failed_correctness_prevents_win_claim) ... ok
+test_incomplete_plan_cannot_be_reported_complete (test_manifest.ManifestTests.test_incomplete_plan_cannot_be_reported_complete) ... ok
+test_memory_outage_is_not_empty_search (test_manifest.ManifestTests.test_memory_outage_is_not_empty_search) ... ok
+test_missing_and_malformed_structures (test_manifest.ManifestTests.test_missing_and_malformed_structures) ... ok
+test_missing_artifact_rejected (test_manifest.ManifestTests.test_missing_artifact_rejected) ... ok
+test_mutable_revision_rejected (test_manifest.ManifestTests.test_mutable_revision_rejected) ... ok
+test_negative_result_is_publishable (test_manifest.ManifestTests.test_negative_result_is_publishable) ... ok
+test_nonfinite_negative_or_boolean_costs_rejected (test_manifest.ManifestTests.test_nonfinite_negative_or_boolean_costs_rejected) ... ok
+test_plan_is_valid (test_manifest.ManifestTests.test_plan_is_valid) ... ok
+test_all_revisions_are_immutable (test_sources.SourceTests.test_all_revisions_are_immutable) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.004s
+
+OK

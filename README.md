@@ -13,12 +13,15 @@ contract and validation.
 
 ## Status
 
-Fresh scaffold created on 2026-12-30. The previously described bundle and bootstrap
+Fresh scaffold created and published on 2026-12-30 at
+[filipecosta90/inference-lab](https://github.com/filipecosta90/inference-lab).
+The previously described bundle and bootstrap
 commit were unavailable; this repository does **not** claim to contain their
 17 files or their reported ten passing tests.
 
 - Upstream, model, and kernel-candidate revisions are pinned in [sources.lock.json](sources.lock.json).
-- CPU tooling and tests, an initial source audit, and a HOP-001 CUDA benchmark are included.
+- All 29 CPU tests pass locally; [raw validation logs and checksums](docs/validation/2026-12-30/report.json)
+  reference the exact tested source commit. An initial source audit and a HOP-001 CUDA benchmark are included.
 - CUDA compilation and Hopper execution have **not** been validated.
 - Redis Iris is not provisioned or live-tested. Research execution is blocked until
   prior experiments can be searched. Source inventory and scaffold preparation are preparatory work.

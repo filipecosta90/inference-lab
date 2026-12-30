@@ -1,0 +1,56 @@
+{
+  "kind": "bootstrap-tooling-validation",
+  "source_commit": "5e3ee5f029e740b957e33af64d299a1b20b2aab1",
+  "recorded_at": "2026-12-30T23:32:44.260351+00:00",
+  "host": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.15"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "artifact": "cpu-tests.txt",
+      "sha256": "1ed6114c761b9fc5a2e3484bc000c83167a51095134e64ad6c2dd1c2b6a15fd2"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "scripts.validate_manifest",
+        "experiments/HOP-001/plan.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "artifact": "manifest.txt",
+      "sha256": "2460b02d587165386b61708e5dd61b07c34bca1b4134114a65fa3254fc361a79"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "scripts.iris",
+        "search",
+        "HOP-001 Hopper prior experiments"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "artifact": "iris-unconfigured.txt",
+      "sha256": "615ea082bd4c722ff9ee73e4d6099aeb1aed8ed006719f9235632eff3a129aed"
+    }
+  ],
+  "cuda": "Not compiled or executed: nvcc unavailable",
+  "iris": "Unconfigured; no network search or live-service validation performed",
+  "gpu_hours": 0,
+  "paid_resources_created": []
+}

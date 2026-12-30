@@ -1,0 +1,1 @@
+Valid manifest (metadata only)
