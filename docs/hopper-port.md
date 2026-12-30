@@ -6,6 +6,11 @@ No CUDA build, kernel benchmark, model execution or live Iris search was perform
 It identifies work and reuse candidates; it does not establish a working SM90 backend.
 Line numbers below refer only to this pinned revision. Files are relative to its root.
 
+The follow-up [packed-expert design](designs/hopper-moe.md) traces the actual
+small-batch arithmetic and dispatch, models conversion costs, and defines the
+HOP-003/004 comparisons. Upstream already fuses unpacking and computation; preserve
+that property on Hopper rather than treating full BF16 expansion as its baseline.
+
 ## Port boundaries
 
 | Source | Observed dependency | Proposed change / validation |

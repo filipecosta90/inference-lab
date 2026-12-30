@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-003",
+  "status": "planned",
+  "hypothesis": "Bounded tile-local E2M1 decode plus Hopper GEMM reduces complete expert latency relative to fresh BF16 materialization for some per-expert batch sizes, while preserving a declared precision contract.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.memory search 'HOP-003 HOP-004 HOP-005 Hopper MXFP4 fused decode precision layout prior results'",
+    "python3 -m unittest tests.test_mxfp4_reference -v",
+    "python3 -m scripts.mxfp4_reference",
+    "python3 -m scripts.validate_manifest experiments/HOP-003/plan.json"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-003 HOP-004 HOP-005 Hopper MXFP4 fused decode precision layout prior results",
+    "reason": "Shared memory backend not configured; preparation only"
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "CPU E2M1/UE8M0 format oracle implemented; path-specific GPU arithmetic and layer references pending",
+    "tolerances": "Primitive decode exact with explicit invalid-scale and signed-zero policies. GEMM/layer/logit error budgets unresolved; freeze before GPU tuning.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Separate Nsight Systems timeline and Nsight Compute counter passes planned; no GPU harness or measurements"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Implement backend isolation and CUDA primitive harness; complete memory search, numerical contracts, clean source pins, capacity and approval/cleanup gates before execution.",
+  "design": {
+    "document": "docs/designs/hopper-moe.md",
+    "guide": {
+      "repository": "https://github.com/wafer-ai/gpu-perf-engineering-resources",
+      "revision": "6cf8984ebf70b054bffa5fc418b5325bb0592897",
+      "sections": [
+        "Tensor cores and low precision",
+        "Matrix multiplication",
+        "Profiling and benchmarking",
+        "Correctness and verification"
+      ]
+    },
+    "scope": "CPU preparation and source-derived design only; reproduction commands do not execute a GPU experiment",
+    "comparison": "B versus C: fresh bounded BF16 materialization versus tile-local decode with matched semantics. A versus C: separate streaming/precision comparison after HOP-005.",
+    "shape": {
+      "hidden": 5120,
+      "intermediate": 2304,
+      "per_expert_m": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        16,
+        17,
+        32,
+        64,
+        128,
+        256
+      ],
+      "seed": 17
+    },
+    "falsifier": "No practical gain in full expert latency, or failed numerical checks. Fast GEMM alone does not establish a win.",
+    "statistics": "Ten independent paired process trials per case; 30 timed samples each after warmup and stability pilot. Proposed win gate: 95% paired bootstrap lower bound of baseline/candidate latency ratio >1.05 on a preregistered primary case. Publish all cases.",
+    "unresolved": [
+      "GEMM/layer/logit numerical budgets",
+      "Input range and actual checkpoint scale distribution",
+      "CUDA harness and exact GPU commands",
+      "Pinned baseline/candidate implementation commits and toolchain",
+      "Shared-history search and approved GPU budget/cleanup"
+    ]
+  }
+}

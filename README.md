@@ -23,6 +23,9 @@ commit were unavailable; this repository does **not** claim to contain their
 - The initial 29-test bootstrap suite passed locally; [raw validation logs and checksums](docs/validation/2026-12-30/report.json)
   reference the exact tested source commit. An initial source audit and a HOP-001 CUDA benchmark are included.
 - CUDA compilation and Hopper execution have **not** been validated.
+- A [packed-expert Hopper design](docs/designs/hopper-moe.md) traces the original
+  dispatch and precision paths, evaluates reuse candidates and supplies CPU format
+  checks plus a storage/traffic model. It does not claim a GPU speedup.
 - Redis Iris is not provisioned or live-tested. Research execution is blocked until
   prior experiments can be searched. Source inventory and scaffold preparation are preparatory work.
 - No GPU has been rented. No measured performance improvement is claimed.
@@ -34,6 +37,8 @@ Python 3.11+ is sufficient; CPU tooling has no third-party dependencies.
 ```sh
 python3 -m unittest discover -s tests -v
 python3 -m scripts.validate_manifest experiments/HOP-001/plan.json
+python3 -m scripts.validate_manifest experiments/HOP-003/plan.json
+python3 -m scripts.mxfp4_reference
 python3 -m scripts.verify_sources
 ```
 
@@ -67,7 +72,7 @@ portable replay and failure handling. Iris transport tests use a mock service.
 | --- | --- | --- |
 | HOP-001 | HBM bandwidth and kernel launch latency | CUDA source prepared; GPU validation pending |
 | HOP-002 | FP8 GEMM: cuBLASLt vs CUTLASS | Planned |
-| HOP-003 | Fused MXFP4 unpacking and computation | Planned |
+| HOP-003 | Fused MXFP4 unpacking and computation | Source-linked design and CPU format/byte tooling prepared |
 | HOP-004 | SM90 TMA/WGMMA MoE kernels | Planned |
 | HOP-005 | Numerical correctness: SM90 vs SM120 | Planned |
 | HOP-006 | Engram and CPU/GPU data transfers | Planned |
