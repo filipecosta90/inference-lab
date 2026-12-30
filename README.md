@@ -1,0 +1,76 @@
+# Inference Lab
+
+An open-source laboratory for autonomous LLM inference performance research.
+Experiments must be reproducible, numerically correct, and useful to upstream
+projects. Negative results are first-class research outputs.
+
+The first project extends the native Rust/CUDA
+[DeepSeek V4.1 Flash engine](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell)
+from NVIDIA Blackwell SM120 to Hopper SM90. We preserve the engine and its Rust
+interfaces; we do not build a replacement inference stack. Hopper has no native
+Blackwell FP4 Tensor Core path. Every precision conversion needs an explicit
+contract and validation.
+
+## Status
+
+Fresh scaffold created on 2026-12-30. The previously described bundle and bootstrap
+commit were unavailable; this repository does **not** claim to contain their
+17 files or their reported ten passing tests.
+
+- Upstream, model, and kernel-candidate revisions are pinned in [sources.lock.json](sources.lock.json).
+- CPU tooling and tests, an initial source audit, and a HOP-001 CUDA benchmark are included.
+- CUDA compilation and Hopper execution have **not** been validated.
+- Redis Iris is not provisioned or live-tested. Research execution is blocked until
+  prior experiments can be searched. Source inventory and scaffold preparation are preparatory work.
+- No GPU has been rented. No measured performance improvement is claimed.
+
+## Start locally
+
+Python 3.11+ is sufficient; CPU tooling has no third-party dependencies.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m scripts.validate_manifest experiments/HOP-001/plan.json
+python3 -m scripts.verify_sources
+```
+
+The last command checks remote immutable revisions and the small model configuration;
+it downloads no weights. Read [the Hopper audit](docs/hopper-port.md),
+[experiment rules](docs/experiments.md), [memory setup](docs/memory.md),
+and [infrastructure gates](infra/README.md) before starting research.
+
+## Research queue
+
+| ID | Experiment | State |
+| --- | --- | --- |
+| HOP-001 | HBM bandwidth and kernel launch latency | CUDA source prepared; GPU validation pending |
+| HOP-002 | FP8 GEMM: cuBLASLt vs CUTLASS | Planned |
+| HOP-003 | Fused MXFP4 unpacking and computation | Planned |
+| HOP-004 | SM90 TMA/WGMMA MoE kernels | Planned |
+| HOP-005 | Numerical correctness: SM90 vs SM120 | Planned |
+| HOP-006 | Engram and CPU/GPU data transfers | Planned |
+| HOP-007 | CUDA Graphs and launch overhead | Planned |
+| HOP-008 | NVLink collectives | Planned; topology must be verified |
+| HOP-009 | Hopper backend integration | Planned |
+| HOP-010 | Full-model inference benchmarks | Planned; H200 capacity plan required |
+
+See [the roadmap](docs/roadmap.md) for acceptance gates. Operational memory lives in
+Redis Iris; Git commits and checksummed artifacts remain the scientific record.
+
+## Stack and scope
+
+OVHcloud European hourly GPU instances; H100 for initial kernels and H200 hardware
+for full-model validation. The suggested €2.80/hour H100 price is an **unverified
+planning estimate**, not a quote or spending authorization. Orchestration uses
+Orca with Codex, Claude Code and Mistral Vibe. Profiling uses Nsight Compute,
+Nsight Systems, perf and eBPF. Infrastructure will use OpenTofu and artifacts will
+use OVHcloud Object Storage after access, region and cost review.
+
+Longer term: Blackwell, AMD ROCm, Apple Silicon/MLX, Mistral models, and controlled
+measurements of whether Iris reduces duplicate research, tokens and agent costs.
+
+## License
+
+Apache-2.0 for original laboratory code and documentation; see [LICENSE](LICENSE).
+Referenced engines, models and kernel libraries retain their own licenses.
+No model weights or third-party kernel code are vendored here.

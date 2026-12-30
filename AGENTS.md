@@ -1,0 +1,28 @@
+# Research agent instructions
+
+Read README.md, docs/experiments.md and docs/memory.md before research.
+
+- Search Redis Iris for the experiment ID, hypothesis, hardware and related failures
+  before starting a new research experiment. Record the query and returned evidence
+  references in the manifest. An unavailable service is a blocked gate, not an empty
+  search. Scaffold, documentation and CPU tooling preparation may continue.
+- Git is canonical. Memory entries must link immutable commits and artifact SHA-256
+  checksums; never promote an unsupported memory claim into a result.
+- Preserve the upstream Rust/CUDA engine. Look for an existing compatible kernel
+  before writing a replacement. Pin every external source and model revision.
+- Explicitly record quantization, scale layout, rounding, saturation, exceptional
+  values, accumulation precision and tolerance for every conversion.
+- Publish regressions and failed hypotheses. Correctness has priority over speed.
+- Code, documentation and CPU-only tests may be prepared autonomously.
+- GPU provisioning requires explicit human approval naming provider, European
+  region, instance type/count, maximum duration and total expenditure. Before any
+  provisioning, implement and validate cleanup and an independent expiry watchdog.
+- Do not publish upstream PRs until correctness and performance evidence is reviewed.
+- Keep keys outside Git and logs. Use distinct credentials for each agent. Verify
+  residency, TLS and actual access scopes before sending project data to Iris.
+- Do not infer approval from a price estimate, a plan file, a passing validator or
+  elapsed time. No infrastructure apply or paid-resource creation is wired into CI.
+
+CPU checks: `python3 -m unittest discover -s tests -v` and
+`python3 -m scripts.validate_manifest experiments/HOP-001/plan.json`.
+CUDA code must be labeled unvalidated until compiled and run on the target hardware.
