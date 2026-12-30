@@ -2,10 +2,14 @@
 
 Read README.md, docs/experiments.md and docs/memory.md before research.
 
-- Search Redis Iris for the experiment ID, hypothesis, hardware and related failures
+- Search the configured shared memory backend through `python3 -m scripts.memory search`
+  for the experiment ID, hypothesis, hardware and related failures
   before starting a new research experiment. Record the query and returned evidence
   references in the manifest. An unavailable service is a blocked gate, not an empty
   search. Scaffold, documentation and CPU tooling preparation may continue.
+- Keep agent identity and memory provider separate. Any agent runtime uses the same
+  versioned JSON contract. Iris is the initial shared-service adapter, not an engine
+  dependency. Never silently fall back to an empty local store during an outage.
 - Git is canonical. Memory entries must link immutable commits and artifact SHA-256
   checksums; never promote an unsupported memory claim into a result.
 - Preserve the upstream Rust/CUDA engine. Look for an existing compatible kernel
@@ -19,7 +23,7 @@ Read README.md, docs/experiments.md and docs/memory.md before research.
   provisioning, implement and validate cleanup and an independent expiry watchdog.
 - Do not publish upstream PRs until correctness and performance evidence is reviewed.
 - Keep keys outside Git and logs. Use distinct credentials for each agent. Verify
-  residency, TLS and actual access scopes before sending project data to Iris.
+  residency, TLS and actual access scopes before sending project data to a service.
 - Do not infer approval from a price estimate, a plan file, a passing validator or
   elapsed time. No infrastructure apply or paid-resource creation is wired into CI.
 

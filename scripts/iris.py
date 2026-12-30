@@ -8,11 +8,13 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 
-from scripts.validate_manifest import SHA, SHA256, nonempty
+from scripts.validate_manifest import nonempty
+from scripts.memory_contract import MemoryError, evidence as validate_evidence, normalize_record
 
 
-class IrisError(RuntimeError):
+class IrisError(MemoryError):
     pass
 
 
@@ -42,27 +44,11 @@ def config(environ):
 
 
 def evidence(record):
-    if not isinstance(record, dict):
-        raise IrisError("Evidence must be an object")
-    for field in ("id", "text", "experiment_id", "git_url"):
-        if not nonempty(record.get(field)):
-            raise IrisError(f"Evidence requires {field}")
-    commit = record.get("git_commit")
-    if not isinstance(commit, str) or not SHA.fullmatch(commit):
-        raise IrisError("Evidence requires full git_commit")
-    parsed = urllib.parse.urlsplit(record["git_url"])
-    if (parsed.scheme != "https" or parsed.hostname != "github.com" or parsed.query
-            or parsed.fragment or parsed.username or parsed.password
-            or not re.fullmatch(r"/[^/]+/[^/]+/commit/" + commit, parsed.path)):
-        raise IrisError("Evidence git_url must identify the exact immutable GitHub commit")
-    artifacts = record.get("artifacts")
-    if not isinstance(artifacts, list) or not artifacts:
-        raise IrisError("Evidence requires checksummed artifacts")
-    for item in artifacts:
-        if (not isinstance(item, dict) or not nonempty(item.get("uri"))
-                or not isinstance(item.get("sha256"), str) or not SHA256.fullmatch(item["sha256"])):
-            raise IrisError("Invalid artifact evidence")
-    return record
+    """Compatibility entry point; validation belongs to the neutral contract."""
+    try:
+        return validate_evidence(record)
+    except MemoryError as exc:
+        raise IrisError(str(exc)) from None
 
 
 class Client:
@@ -144,18 +130,21 @@ class Client:
             raise IrisError("Iris operation returned invalid data or partial errors; inspect service privately")
         return payload
 
-    def search(self, query):
+    def search(self, query, limit=10):
         return self.call("search_long_term_memory", {
             "text": query, "owner_id": self.settings["owner"],
-            "namespace_id": self.settings["namespace"], "limit": 10,
+            "namespace_id": self.settings["namespace"], "limit": limit,
         })
 
-    def record(self, record):
-        record = evidence(record)
-        return self.call("create_long_term_memories", {"idempotency_key": record["id"], "memories": [{
-            "id": record["id"], "text": record["text"], "owner_id": self.settings["owner"],
+    def record(self, record, storage_id=None):
+        record = normalize_record(evidence(record), self.settings["agent"])
+        storage_id = storage_id or record["id"]
+        # A new command has a fresh request key. Reusing the record ID as the key
+        # could replay an older success when the caller tries to replace evidence.
+        return self.call("create_long_term_memories", {"idempotency_key": str(uuid.uuid4()), "memories": [{
+            "id": storage_id, "text": record["text"], "owner_id": self.settings["owner"],
             "namespace_id": self.settings["namespace"], "topics": [record["experiment_id"]],
-            "attributes": {"author": self.settings["agent"], "git_commit": record["git_commit"],
+            "attributes": {"lab_record": record, "author": record["author"], "git_commit": record["git_commit"],
                            "git_url": record["git_url"], "artifacts": record["artifacts"]},
         }]})
 
@@ -176,7 +165,7 @@ def main():
         elif args.command == "record":
             result = client.record(record)
         print(json.dumps(result, indent=2))
-    except (IrisError, OSError, ValueError):
+    except (MemoryError, OSError, ValueError):
         parser.exit(1, "Iris request failed; check configuration, TLS, scopes and live schema privately. No search result is implied.\n")
 
 

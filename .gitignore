@@ -16,3 +16,8 @@ build/
 *.tfstate.*
 *.tfvars
 crash.log
+.memory/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

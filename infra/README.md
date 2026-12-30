@@ -31,8 +31,10 @@ object naming and lifecycle rules. Publish only curated scientific artifacts.
 Record SHA-256 checksums in Git (an S3 multipart ETag is not a SHA-256). Verify an
 upload by reading it back. Account for retained artifacts after GPU deletion.
 
-Redis Cloud setup also needs account access and a region/plan decision. Configure
-it separately from GPU lifecycle; memory must survive a compute instance teardown.
+The initial Redis Cloud adapter needs account access and a region/plan decision.
+Configure the designated memory service separately from GPU lifecycle; memory must
+survive compute teardown. Provider details stay in adapter/deployment configuration,
+not research workflows. Local SQLite is a reference backend, not an outage fallback.
 
 This document is a provisioning specification, **not an implemented cleanup or
 cost-control system**. GPU provisioning remains blocked until implementation,

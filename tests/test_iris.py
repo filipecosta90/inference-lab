@@ -119,14 +119,16 @@ class IrisTests(unittest.TestCase):
         client.initialize()
         client.record(record())
         args = transport.messages[-1]["params"]["arguments"]
-        self.assertEqual(args["idempotency_key"], "HOP-001-fixture")
+        self.assertRegex(args["idempotency_key"], r"^[0-9a-f-]{36}$")
         self.assertEqual(args["memories"][0]["attributes"]["author"], "codex")
         self.assertEqual(args["memories"][0]["attributes"]["git_commit"], "a" * 40)
+        client.record({**record(), "text": "A different create command"})
+        self.assertNotEqual(transport.messages[-1]["params"]["arguments"]["idempotency_key"], args["idempotency_key"])
 
     def test_mutable_or_mismatched_evidence_rejected(self):
         for change in (dict(git_commit="main"), dict(artifacts=[]),
                        dict(git_url="https://github.com/example/lab/commit/" + "c" * 40),
-                       dict(git_url="https://github.com/example/lab/tree/" + "a" * 40)):
+                       dict(git_url="https://github.com/example/lab/tree/main")):
             with self.subTest(change=change), self.assertRaises(IrisError):
                 evidence({**record(), **change})
 

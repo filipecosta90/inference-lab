@@ -8,19 +8,48 @@
   "baseline_commit": null,
   "candidate_commit": null,
   "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
-  "hardware": {"gpu": null, "cpu": null, "ram": null, "topology": null},
-  "software": {"os": null, "driver": null, "cuda": null, "compiler": null, "libraries": null},
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
   "reproduction_commands": [
-    "python3 -m scripts.iris search 'HOP-001 Hopper HBM bandwidth launch overhead prior results'",
+    "python3 -m scripts.memory search 'HOP-001 Hopper HBM bandwidth launch overhead prior results'",
     "mkdir -p build artifacts/HOP-001",
     "nvcc -O3 -std=c++17 -arch=sm_90 benchmarks/hop001.cu -o build/hop001",
     "CUDA_VISIBLE_DEVICES=0 ./build/hop001 > artifacts/HOP-001/raw.jsonl"
   ],
-  "memory_search": {"status": "blocked", "query": "HOP-001 Hopper HBM bandwidth launch overhead prior results", "reason": "Iris not provisioned"},
-  "correctness": {"status": "pending", "reference": "Full integer copy compared to deterministic CPU pattern (seed 17)", "tolerances": "Bit-exact; zero mismatches; CUDA calls and sanitizer must succeed", "observed": null},
-  "performance": {"outcome": "characterization", "summary": null, "profiling": "Separate ncu/nsys runs planned; never mix instrumented timings with primary samples"},
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-001 Hopper HBM bandwidth launch overhead prior results",
+    "reason": "Shared memory backend not configured"
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Full integer copy compared to deterministic CPU pattern (seed 17)",
+    "tolerances": "Bit-exact; zero mismatches; CUDA calls and sanitizer must succeed",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": null,
+    "profiling": "Separate ncu/nsys runs planned; never mix instrumented timings with primary samples"
+  },
   "artifacts": [],
-  "cost": {"gpu_hours": null, "actual_total": null, "currency": "EUR", "approval_reference": null},
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
   "conclusion": null,
-  "next_steps": "Complete Iris setup/search, CUDA compile check, and explicit budget/cleanup approval before GPU execution"
+  "next_steps": "Complete shared memory setup/search, CUDA compile check, and explicit budget/cleanup approval before GPU execution"
 }

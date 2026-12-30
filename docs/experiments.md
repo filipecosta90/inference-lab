@@ -25,7 +25,10 @@ source trees, and then commit the result manifest referencing that earlier commi
 
 ## Measurement procedure
 
-1. Complete memory search; read referenced prior results, including failures.
+1. Complete memory search through `python3 -m scripts.memory search`; record the
+   provider, owner/namespace, query and retrieval mode from its JSON envelope.
+   Read referenced prior results, including failures. A top-k search is not an
+   exhaustive history; search multiple related queries and follow Git evidence.
 2. Freeze hypothesis, shapes, seed, correctness thresholds, comparison method and
    budget before measuring. Resolve precision contracts before kernel tuning.
 3. Record environment, clocks, power limits, MIG, ECC, competing processes and
@@ -39,7 +42,7 @@ source trees, and then commit the result manifest referencing that earlier commi
    instrumentation changes execution time. Archive ncu/nsys reports with commands.
 7. Record actual GPU-hours and cost (including storage, network and billing minima).
    Destroy resources and verify absence in the provider API. Update the manifest
-   and Git evidence, then write a concise Iris memory referencing that commit.
+   and Git evidence, then write a concise portable memory referencing that commit.
 
 ## Numerical correctness
 

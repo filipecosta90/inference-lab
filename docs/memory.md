@@ -1,56 +1,130 @@
-# Redis Iris operational memory
+# Agent- and provider-neutral operational memory
 
-Status: not provisioned, no live credentials available, no live validation claimed.
-Research execution must wait for a successful prior-experiment search. The initial
-repository preparation and source inventory did not execute research experiments.
+Agents use one shared contract regardless of model, framework or storage provider.
+Codex, Claude Code, Mistral Vibe and future runtimes call the same JSON CLI or Python
+`MemoryBackend` protocol. Redis Iris remains the initial shared-service adapter;
+its SDK/MCP types, API keys, embeddings and physical IDs do not define lab records.
+Git commits and checksummed artifacts remain canonical scientific evidence.
 
-Use a shared project owner/namespace for retrieval and separate API keys for Codex,
-Claude Code and Mistral Vibe. Separate credentials must not accidentally partition
-the research record by agent. Record the author in each memory's attributes.
+Status: CPU-tested against SQLite and a mock Iris transport. Iris is not provisioned
+or live-tested. Research execution requires a successful search of the designated
+shared project history; a newly initialized empty development database does not
+fulfill that requirement. Preparation of code and documentation can continue.
 
-Before use, verify the chosen Redis Cloud product's available European region,
-data/backups/logs residency, and any embedding/extraction subprocessors. Confirm
-contractual residency rather than inferring it from a hostname. Check the real
-key scopes, rotation/revocation and cross-agent access in a disposable namespace.
-Keep production data out of test memories.
+## Stable application boundary
 
-The [Iris MCP documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)
-specifies Streamable HTTP, bearer authentication and a store endpoint under
-`/iris/data/v1/agent-memory/stores/<store-id>/mcp`. It currently requires store write
-access even for MCP search. Do not promise a read-only MCP search credential;
-review whether that scope fits the project before activating the connection.
-Initialize and discover tools before calls; use the live tool schemas to confirm
-compatibility. Tool-level errors must not be interpreted as empty searches.
+`scripts/memory_contract.py` defines version 1:
 
-## Local configuration
+| Operation | Input | Output |
+| --- | --- | --- |
+| `search` | Nonempty query, limit 1–100, configured owner/namespace | JSON envelope: schema version, provider, scope, query, limit, retrieval mode, coverage, portable records |
+| `record` | Evidence-backed JSON record | The normalized record after a successful create; existing IDs cannot be replaced |
 
-Copy `.env.example` to a secret file outside the repository and populate it through
-a secret manager. Load only one agent's key into its process. Never paste secrets
-into Git, agent instructions or research artifacts. `.env.example` is documentation;
-the client reads environment variables and does not auto-load files.
+The contract separates shared scope (`LAB_MEMORY_OWNER`, `LAB_MEMORY_NAMESPACE`)
+from writer identity (`LAB_AGENT_ID`). Agents sharing a project use the same scope
+and different credentials. Identity is an arbitrary label, not a hard-coded list
+of agent vendors. Attribution is not authentication: actual credentials and
+service/OS access controls enforce authorization. Replaying a record preserves its
+original author; it does not prove that the claimed author made the original write.
+
+Records have `schema_version: 1`, `id`, `experiment_id`, `text`, `author`,
+`git_commit`, `git_url` and `artifacts` (`uri` and SHA-256 per item). Legacy input
+without schema version or author is normalized on create. Additional JSON fields
+are preserved, so hypothesis/category/decision metadata can travel with evidence.
+The record ID is immutable within owner/namespace. A correction gets a new ID and
+can identify the superseded record in additional metadata; history is not overwritten.
+
+Git URLs may use any HTTPS Git host and must contain the full commit SHA as a path
+segment. Validation checks syntax, not remote existence or scientific truth.
+Do not include credentials, temporary signed URLs or private data in records.
+
+Save normalized JSON records beside their Git-backed evidence. They can be replayed
+into another adapter using `record`, preserving author, IDs and checksums. Search
+is **top-k retrieval, not a complete export**. Full-store enumeration, transactional
+bulk migration, delete/update and a common MCP server are not implemented. A future
+migration must enumerate and reconcile the complete corpus using provider tooling;
+never export only search hits and call that a backup. Old Iris records without the
+portable `lab_record` attribute require explicit migration; the adapter rejects
+them instead of silently omitting evidence.
+
+## Provider-neutral CLI
+
+Copy `.env.example` to a secret file outside Git and load it with your secret
+manager. The client reads environment variables; it does not auto-load files.
+Use the common commands in all agent workflows and experiment manifests:
 
 ```sh
-python3 -m scripts.iris tools
-python3 -m scripts.iris search 'HOP-003 Hopper MXFP4 decode prior failures'
+python3 -m scripts.memory search 'HOP-003 Hopper MXFP4 decode prior failures'
+python3 -m scripts.memory record record.json
 ```
 
-The client uses verified HTTPS, refuses redirects, has timeouts and deliberately
-omits response bodies from errors. CPU tests exercise protocol/error handling using
-a mock transport. They do not prove live service interoperability or residency.
+The CLI returns JSON on stdout and a nonzero exit code on failure. An outage,
+invalid response or missing configuration must never become an empty successful
+search. Provider selection is explicit through `LAB_MEMORY_BACKEND` (defaults to
+`iris`); unknown providers fail. There is no failover to a different memory corpus.
 
-## Memory publication
+All result envelopes label retrieval mode and provider; lexical scores and semantic
+scores are not interchangeable. Search several related queries and follow Git
+references before starting an experiment. Save the query, scope, provider, retrieval
+mode and a checksum of the returned envelope in the experiment evidence.
 
-Create a JSON evidence record with `id`, `experiment_id`, `text`, `git_commit`,
-`git_url` (an immutable commit URL) and `artifacts` (each with `uri` and `sha256`).
-Then run `python3 -m scripts.iris record record.json`. Use deterministic record IDs;
-the create operation refuses to overwrite an existing ID. Confirm partial errors.
+## Iris adapter
 
-Store hypotheses, negative results, architectural decisions, hardware limits and
-upstream contributions. Evidence records are concise summaries, never substitutes
-for raw measurements. Record exact search queries and checksums of saved search
-responses in each run manifest. Do not log secrets or confidential provider data.
+Set `LAB_MEMORY_BACKEND=iris`, shared owner/namespace and an individual agent ID.
+Set `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID` and that agent's separate
+`IRIS_AGENT_MEMORY_API_KEY`. The adapter maps lab scope to Iris owner/namespace
+filters **before** retrieval. It stores the complete portable record in attributes
+and derives a scoped physical ID; those vendor IDs never escape into lab evidence.
 
-Live acceptance: list tools, create a disposable evidence-backed memory with one
-agent key, retrieve it with each of the other keys, check owner/namespace isolation,
-confirm revocation behavior, and remove disposable records using the live schema.
-Save a sanitized acceptance report. Live setup remains an outstanding task.
+The [Iris MCP documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)
+specifies Streamable HTTP and store write permission even for search. Verify the
+live schemas and permissions before activation. The transport verifies HTTPS,
+refuses redirects, discovers tools, and rejects tool/partial errors. Each create
+command has a new request idempotency key, distinct from the immutable record ID.
+After an uncertain network write, reconcile the record rather than claiming success.
+
+`scripts.iris` remains a low-level diagnostic/legacy client. Use `scripts.memory`
+for agent-facing operations; direct low-level writes bypass the scoped physical-ID
+mapping and need migration before neutral retrieval. To inspect tools, set legacy
+`IRIS_OWNER_ID`, `IRIS_NAMESPACE_ID`, `IRIS_AGENT_ID` to the corresponding lab values
+and run `python3 -m scripts.iris tools`.
+
+Before sending project data, verify European region availability, data/backups/logs
+residency, embedding/extraction subprocessors, TLS and actual scopes. Verify
+revocation and cross-agent access in a disposable namespace with separate keys.
+Keep service credentials in connection settings, outside Git, instructions and logs.
+Service provisioning, residency review and live acceptance remain outstanding.
+
+## Local reference adapter
+
+SQLite is explicitly available for CPU development and same-machine sharing. It
+has no server credentials, network transport, semantic embeddings or distributed
+access control. Protect the file with OS permissions; use local storage, not a
+network filesystem. It scans the scoped records for lexical query terms and ranks
+by term matches with stable ID tie-breaking. This is not a scalable vector index.
+
+```sh
+export LAB_MEMORY_BACKEND=sqlite
+export LAB_MEMORY_OWNER=inference-lab-dev
+export LAB_MEMORY_NAMESPACE=fixtures
+export LAB_AGENT_ID=any-agent-runtime
+export LAB_MEMORY_SQLITE_PATH="$PWD/.memory/dev.sqlite"
+python3 -m scripts.memory init-local
+python3 -m scripts.memory search 'HOP-003'
+```
+
+Initialization is a separate explicit command. A missing database during search
+fails; a path typo must not create an apparently valid empty project history.
+SQLite transactions enforce duplicate-ID rejection and scope isolation. Local
+files are ignored by Git. Switching backends is an explicit corpus decision,
+not an outage workaround. Iris remains the designated project service until an
+alternative is deliberately adopted and the historical corpus is reconciled.
+
+## Adapter acceptance
+
+Run the same behavioral contract tests for every adapter: cross-agent retrieval,
+scope isolation, immutable IDs, attribution and custom-field preservation through
+JSON replay, evidence validation, and failure distinct from empty search. Test
+provider-specific transport separately. Mock results do not prove live compatibility.
+New adapters implement `MemoryBackend` and register in `from_environment`; research
+code, records and agent instructions should not change when storage changes.

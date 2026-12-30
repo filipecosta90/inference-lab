@@ -5,7 +5,7 @@ effective read+write copy bandwidth and three separately named launch measuremen
 It is a characterization baseline, not a claimed optimal HBM kernel. No model
 weights or inference-engine build are needed. No provisioning occurs in this code.
 
-Before execution: search Iris, commit clean source, finish the experiment manifest,
+Before execution: search the configured shared memory backend, commit clean source, finish the experiment manifest,
 and obtain the explicit GPU approval described in `infra/README.md`. Arrange tested
 resource cleanup independently of the benchmark process. Compile on an existing
 CUDA development host before rental when available; the bootstrap host has no nvcc.

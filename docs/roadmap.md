@@ -4,7 +4,9 @@
 
 - [x] Create a fresh local scaffold (user clarified that no repository/bundle exists).
 - [x] Publish public Apache-2.0 repository and verify remote contents.
-- [x] Run this scaffold's 29 CPU tests; all passed locally. This is a new suite.
+- [x] Run the initial 29-test bootstrap suite; retain its immutable validation evidence.
+- [x] Introduce an agent/provider-neutral memory contract and Iris/SQLite adapters
+  with cross-agent retrieval, isolation, replay and failure-path tests.
 - [ ] Provision Redis Iris, verify European residency and access scopes, issue three
   independent credentials and live-test cross-agent shared memory.
 - [x] Resolve upstream, checkpoint and kernel-candidate revisions.

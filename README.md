@@ -20,7 +20,7 @@ commit were unavailable; this repository does **not** claim to contain their
 17 files or their reported ten passing tests.
 
 - Upstream, model, and kernel-candidate revisions are pinned in [sources.lock.json](sources.lock.json).
-- All 29 CPU tests pass locally; [raw validation logs and checksums](docs/validation/2026-12-30/report.json)
+- The initial 29-test bootstrap suite passed locally; [raw validation logs and checksums](docs/validation/2026-12-30/report.json)
   reference the exact tested source commit. An initial source audit and a HOP-001 CUDA benchmark are included.
 - CUDA compilation and Hopper execution have **not** been validated.
 - Redis Iris is not provisioned or live-tested. Research execution is blocked until
@@ -42,6 +42,17 @@ it downloads no weights. Read [the Hopper audit](docs/hopper-port.md),
 [experiment rules](docs/experiments.md), [memory setup](docs/memory.md),
 and [infrastructure gates](infra/README.md) before starting research.
 
+## Agent memory
+
+Codex, Claude Code, Mistral Vibe and future runtimes use the same JSON CLI:
+`python3 -m scripts.memory search QUERY` and `python3 -m scripts.memory record FILE`.
+Versioned evidence records, shared owner/namespace scoping and author attribution
+are independent of providers. Redis Iris is the initial service adapter; SQLite
+is an explicitly selected local reference backend. There is no automatic fallback.
+See [the memory contract and setup](docs/memory.md) for portability and limitations.
+The expanded CPU suite covers both adapters, cross-agent access, scope isolation,
+portable replay and failure handling. Iris transport tests use a mock service.
+
 ## Research queue
 
 | ID | Experiment | State |
@@ -57,8 +68,10 @@ and [infrastructure gates](infra/README.md) before starting research.
 | HOP-009 | Hopper backend integration | Planned |
 | HOP-010 | Full-model inference benchmarks | Planned; H200 capacity plan required |
 
-See [the roadmap](docs/roadmap.md) for acceptance gates. Operational memory lives in
-Redis Iris; Git commits and checksummed artifacts remain the scientific record.
+See [the roadmap](docs/roadmap.md) for acceptance gates. Operational memory uses an
+agent- and provider-neutral contract, initially backed by Redis Iris. A local SQLite
+adapter supports explicit development/testing; Git commits and checksummed artifacts
+remain the scientific record.
 
 ## Stack and scope
 
