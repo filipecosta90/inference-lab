@@ -5,8 +5,11 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 from tempfile import TemporaryDirectory
+
+from scripts.mxfp4_reference import decode_pair, to_fp32
 
 ROOT = Path(__file__).resolve().parents[1]
 # The line ranges below are inclusive and specific to this audited revision.
@@ -51,6 +54,14 @@ def prepare(checkout, dest):
         + "impl HostPages {\n" + lines(paged, 436, 500) + "}\n"
         + lines(paged, 763, 908) + "}\n"
     )
+    # Portable CPU functions only. Compare the pinned Rust implementation to
+    # the lab's independent binary64 decoder rounded to IEEE binary32.
+    (src / "scalar.rs").write_text(lines(blob(ENGINE + "model/cpu_mxfp4.rs"), 20, 252))
+    with (src / "expected.bin").open("wb") as stream:
+        for scale in range(256):
+            for nibble in range(16):
+                value, _ = decode_pair(nibble, scale, invalid="upstream-zero")
+                stream.write(struct.pack("<f", to_fp32(value)))
 
 
 def main():

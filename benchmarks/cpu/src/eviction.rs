@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //! BLK-015. One mask per descendant, with bits in the engine's current slot order.
-use crate::image_prefix::{ImageInterner, ImageSpan, sample};
+pub mod trace;
+use crate::image_prefix::ImageSpan;
+#[cfg(test)]
+use crate::image_prefix::{ImageInterner, sample};
 use crate::prefix_policy::{
     PrefixSnapshotKind::{TurnTail, UserBranch},
     PrefixView, SnapshotMeta, compute_shorter_ancestors, select_prefix_eviction_victim,

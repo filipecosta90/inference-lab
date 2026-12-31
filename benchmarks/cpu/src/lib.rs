@@ -5,14 +5,24 @@ extern crate self as ds_config;
 extern crate self as ds_frontend;
 include!("types.rs");
 
+#[cfg(test)]
 mod cacheslide;
+#[cfg(test)]
 mod dspark_control;
 mod image_prefix;
+#[cfg(test)]
 mod kv_block;
+#[cfg(test)]
 mod kv_cache;
+#[cfg(test)]
 mod nums;
 mod prefix_policy;
+#[cfg(test)]
 mod suffix_draft;
 
 mod eviction;
+pub use eviction::trace::replay;
+#[cfg(test)]
 mod paged_kv;
+#[cfg(test)]
+mod precision;

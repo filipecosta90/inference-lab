@@ -48,3 +48,72 @@ no extra window blocks or MTP. It does not allocate the corresponding KV data.
 These are CPU regression fixtures. The reviewed plans remain open. Formal
 measurements need a successful shared-history search and independent trial
 manifests. The wall time printed by the unit-test runner has no speedup meaning.
+
+## MXFP4 scalar checks for HOP-003 and HOP-005
+
+[Precision tests](src/precision.rs) compile the original
+[portable scalar functions](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell/blob/d6837b65612825eb0b8615a3a13c9281be8810d4/crates/ds-engine/src/model/cpu_mxfp4.rs#L55).
+The independent [Python decoder](../../scripts/mxfp4_reference.py) generates
+4,096 binary32 references from exact binary64 products, using nearest-even
+rounding, subnormals, no saturation and the upstream byte-255 zero convention.
+Test all 256 packed bytes across a scale boundary. Keep the low nibble at even K.
+The integer lookup table loses the sign of E2M1 negative zero. Twelve valid
+nibble and scale combinations overflow binary32. The guard checks both nibbles
+and rejects byte 255 and any nonfinite materialized weight.
+
+The single-token path accumulates doubled integer weights times activations with
+FP32 fused multiply-add, then applies the half-scale per 32 values. The multi-token
+path applies the half-scale first, then accumulates in FP32. These operations
+have different intermediate ranges. Each example uses one nonzero weight and
+otherwise zero inputs.
+
+| E2M1 value | Scale byte | Activation | Exact dot | Single | Multi |
+| --- | --- | --- | --- | --- | --- |
+| 4 | 254 | 0.25 | 2^127 | 2^127 | +∞ |
+| 4 | 254 | 0 | 0 | 0 | NaN |
+| 4 | 1 | 2^126 | 4 | +∞ | 4 |
+
+The last case passes weight preflight and still overflows the single-token
+accumulator. Neither path is a universal numerical oracle. These synthetic
+fixtures say nothing about the frequency of such inputs in the checkpoint,
+AVX-512, native GPU reductions or model quality.
+
+## BLK-015 trace driver
+
+Run `python3 -m scripts.blk015` to validate all five workloads offline without
+reading the timing clock. After the initial Cargo dependency fetch, this needs
+only the pinned Git objects and local toolchain. Pass `--output .cache/blk015-check`
+to retain the identities of every victim and survivor, binary digest and checksums
+in a new directory.
+
+Each [Rust trace](src/eviction/trace.rs) starts empty. A mutation inserts one
+snapshot or evicts one victim by swap removal at capacity. The 1,000 mutations
+include initial fill. The primary case uses 64 snapshots sharing 32,768 tokens.
+The four protected controls use nested prefixes at 8 and 32 entries, disjoint
+first tokens at 64 and a protected user branch every fourth insertion at 64.
+The deterministic length increment is twice `(17 * insertion_id) mod 541`.
+Insertion IDs double as unique logical last-use times. Both arms call the pinned
+victim selector. Only the baseline recomputes ancestors at eviction.
+
+The verifier compares all ancestor masks, lengths and victim choices after
+each mutation. It also compares full eviction and final slot order for both
+uninstrumented loops. Peak logical snapshot charge is checked against 16 GiB.
+Reported vector allocation counts and peak metadata bytes are source-level
+estimates of requested payloads, excluding allocator overhead, token storage
+and trace buffers. They are separate from physical resident memory.
+
+The [driver](../../scripts/blk015.py) also supports future `--mode pilot` and
+`--mode paired` runs with a new private `--output` directory. They require a
+successful shared project search and a clean source tree. Review prior evidence
+and freeze the environment and trial manifest before collecting measurements.
+The two-pair pilot exercises both orders. Review stability and order effects
+before the ten-pair comparison. Use the [shared rules](../../docs/experiment-protocol.md#controls-and-timing)
+for interpretation. The driver reports intervals and leaves promotion undecided.
+
+One fresh process runs each arm. The measured interval starts after token fixture
+generation and includes index allocation, all mutations, eviction decisions and
+victim logging. Verification, final survivor serialization and final teardown
+are outside timing. Durations use whole-trace nanoseconds. Divide by 1,000
+mutations and 1,000 ns/µs for µs per mutation. Every process must reproduce the
+verified identities. Preserve incomplete runs. Search results in measured output
+may be private and require review before publication.

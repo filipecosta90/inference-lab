@@ -57,6 +57,9 @@ With Rust and the pinned engine checkout, run `python3 -m scripts.cpu_checks`
 for [host-side KV failure injection and eviction checks](benchmarks/cpu/README.md).
 The harness builds in a temporary directory, uses simulated transfers and needs
 neither a GPU nor checkpoint weights.
+It also checks the pinned scalar MXFP4 dot products against independent fixtures.
+Run `python3 -m scripts.blk015` for the five untimed prefix eviction traces
+after the initial Cargo dependency fetch.
 
 GPU experiment design uses the pinned
 [Wafer GPU performance guide](https://github.com/wafer-ai/gpu-perf-engineering-resources/tree/6cf8984ebf70b054bffa5fc418b5325bb0592897),
