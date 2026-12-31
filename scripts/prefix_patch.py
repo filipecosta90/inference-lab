@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from textwrap import indent
 
 from scripts.cpu_checks import AUDITED, ENGINE, ROOT, SKIP, prepare
 
@@ -13,12 +14,17 @@ TARGET = Path("crates") / ENGINE / "prefix_policy.rs"
 SOURCE = ROOT / "benchmarks/cpu/src/eviction/common.rs"
 
 
-def generate(original, function):
+def generate(original, function, tests=None):
     start = original.index("/// Compute the longest strictly shorter")
     end = original.index("/// Minimal view of one active sequence", start)
     if original[start:end].count("pub fn ") != 1:
         raise ValueError("Unexpected upstream policy region")
     updated = original[:start] + function.rstrip() + "\n\n" + original[end:]
+    if tests:
+        anchor = "    #[test]\n    fn compute_shorter_ancestors_isolates_salts()"
+        if updated.count(anchor) != 1:
+            raise ValueError("Unexpected upstream policy test location")
+        updated = updated.replace(anchor, indent(tests.rstrip(), "    ") + "\n\n" + anchor)
     patch = "".join(difflib.unified_diff(
         original.splitlines(True), updated.splitlines(True),
         fromfile=f"a/{TARGET}", tofile=f"b/{TARGET}",
@@ -31,6 +37,7 @@ def main():
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     parser.add_argument("--output", type=Path, help="Optional new patch file")
     parser.add_argument("--test", action="store_true", help="Run release CPU tests with patched policy")
+    parser.add_argument("--with-tests", action="store_true", help="Include the upstream regression test")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="prefix-policy-") as work:
         root = Path(work)
@@ -40,7 +47,8 @@ def main():
         target = root / TARGET
         target.parent.mkdir(parents=True)
         shutil.copyfile(policy, target)
-        diff, updated = generate(policy.read_text(), SOURCE.read_text())
+        tests = SOURCE.with_name("policy_tests.rs").read_text() if args.with_tests else None
+        diff, updated = generate(policy.read_text(), SOURCE.read_text(), tests)
         for options in (["--check"], []):
             subprocess.run(["git", "apply", *options, "--whitespace=error", "-"],
                            cwd=root, input=diff, text=True, check=True)

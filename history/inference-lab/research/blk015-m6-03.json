@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-03",
+  "experiment_id": "BLK-015",
+  "git_commit": "ac39f9d26729538356cdc6fb46ed2a3756547c00",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/ac39f9d26729538356cdc6fb46ed2a3756547c00",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-03/manifest.json",
+      "sha256": "41bc08a4aaeb0a65edf0a3669ef4c7aebefcde8023945351499f66f6c8e2491b"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-03/paired.json.gz",
+      "sha256": "3d3532bec3e37cb055b84b56424c9d16e1f1700a7747af64ab349c24f9e5ebb3"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-03/prefix-policy.patch",
+      "sha256": "311eef1b7e09c42475831d2660579a4cf2f379fdfbaa017580e94266d7f218eb"
+    }
+  ],
+  "text": "Apple M6 CPU prefix eviction metadata. Stateless longest-first with exact common-token prefix measured 8.53x on nested64 and passed ten controls. 51,920 victim decisions per arm matched. Block-only version regressed on early divergence. Distinct-length synthetic traces only. Check same-length snapshot sets before adopting.",
+  "schema_version": 1,
+  "author": "codex"
+}
