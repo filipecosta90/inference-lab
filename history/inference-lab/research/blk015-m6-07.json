@@ -1,0 +1,19 @@
+{
+  "id": "blk015-m6-07",
+  "experiment_id": "BLK-015",
+  "git_commit": "fefeb4698dbe31c7cf1113ac7931623a4ae5082a",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/fefeb4698dbe31c7cf1113ac7931623a4ae5082a",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-07/manifest.json",
+      "sha256": "3ea4394084e73df9df0740dfdfa0b19065ee9f4855a4781be2c52ba9833254f6"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-07/paired.json.gz",
+      "sha256": "22adf3a81766528f4ccc336f39bf0d08122f461a5bc3893355e14149b10bba3e"
+    }
+  ],
+  "text": "Apple M6 CPU L1 restore pruning. Bounds measured 4.57x on branched prompts but same-tenant misses regressed. Perfect exact-match exit measured 3.39x on repeated prompts but failed first-token control. Preserve replay semantics and exact ties. Try pruning only on a new winner.",
+  "schema_version": 1,
+  "author": "codex"
+}
