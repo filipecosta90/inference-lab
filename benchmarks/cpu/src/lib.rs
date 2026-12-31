@@ -29,3 +29,4 @@ mod precision;
 pub use eviction::turnover::replay as turnover;
 mod lookup;
 pub use lookup::replay as lookup;
+pub use lookup::probe;

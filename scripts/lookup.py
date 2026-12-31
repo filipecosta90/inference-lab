@@ -8,6 +8,7 @@ from statistics import median
 
 from scripts.blk015 import ARMS, AUDITED, ROOT, run, schedule, sha, summary, write_json
 from scripts.validate_manifest import validate
+from scripts.restore_policy import POLICIES
 from scripts.verify_blk015 import read_archive, require
 
 QUERIES = (
@@ -22,10 +23,19 @@ CASES = {**INITIAL, **{f"{path}-{family}": 64 for path in ("save", "restore") fo
                      ("first", "headhit", "offsets")}}
 
 
+PRUNE_QUERIES = (
+    "BLK-015 Apple M6 CPU restore pruning bounded snapshot length ties regression failures",
+    "BLK-015 prefix restore early mismatch short shared prompt L1 exact and partial replay",
+)
+FAMILIES = ("shuffle", "nested", "ascending", "firstmax", "middle", "last", "near",
+            "tie", "odd", "headhit", "late", "early", "first", "short", "salts", "mixed", "offsets")
+PRUNE_CASES = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
+
+
 def check(row, case, arm, oracle=None):
     require(row["case"] == case and row["arm"] == arm, "wrong case or arm")
     decision = row["decision"]
-    require(len(decision) == 4 and type(decision[0]) is int and -1 <= decision[0] < CASES[case]
+    require(len(decision) == 4 and type(decision[0]) is int and -1 <= decision[0] < 64
             and type(decision[1]) is int and 0 <= decision[1] < 32768
             and all(type(b) is bool for b in decision[2:]), "invalid decision")
     if case.startswith("save-"):
@@ -43,7 +53,7 @@ def check(row, case, arm, oracle=None):
 
 def collect(worker, output, cases, mode):
     def sample(case, arm, label, oracle=None):
-        row = worker("lookup:" + case, arm)
+        row = worker(("probe:" if case in PRUNE_CASES else "lookup:") + case, arm)
         write_json(output / f"{case}-{label}.json", row)
         check(row, case, arm, oracle)
         return row
@@ -70,7 +80,7 @@ def analyze(raw, cases=CASES):
             and ctx["upstream"] == AUDITED, "source or case mismatch")
     orders = schedule(2 if ctx["mode"] == "pilot" else 10)
     require(data.pop("schedule.json") == [list(pair) for pair in orders], "wrong order")
-    for i, query in enumerate(QUERIES):
+    for i, query in enumerate(PRUNE_QUERIES if cases == PRUNE_CASES else QUERIES):
         name = f"memory-{i}.json"
         require(data.pop(name)["query"] == query and digests[name] == ctx["memory_searches"][i],
                 "wrong history")
@@ -141,16 +151,18 @@ def main():
     parser.add_argument("--mode", choices=["check", "pilot", "paired"], default="check")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--verify", type=Path)
+    parser.add_argument("--prune", action="store_true", help="Compare L1 restore early-out policies")
     args = parser.parse_args()
     if args.verify:
         print("Verified", len(verify_run(args.verify)), "lookup cases")
         return
     if not args.output:
         parser.error("--output requires a new directory")
-    run(args, args.output, cases=CASES, queries=QUERIES, series=collect)
+    cases, queries = (PRUNE_CASES, PRUNE_QUERIES) if args.prune else (CASES, QUERIES)
+    run(args, args.output, cases=cases, queries=queries, series=collect)
     if args.mode != "check":
         raw = {p.name: p.read_text() for p in sorted(args.output.iterdir())}
-        result = analyze(raw)
+        result = analyze(raw, cases)
         (args.output / "raw.json.gz").write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
         write_json(args.output / "summary.json", result)
 

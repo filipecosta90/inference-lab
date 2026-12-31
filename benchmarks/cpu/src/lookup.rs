@@ -70,6 +70,9 @@ fn duplicate<const FAST: bool>(a: PrefixView<'_>, b: PrefixView<'_>) -> bool {
     a == b
 }
 
+mod prune;
+pub use prune::probe;
+
 struct Snapshot {
     prefix_tokens: Vec<u32>,
     salt: Option<&'static str>,

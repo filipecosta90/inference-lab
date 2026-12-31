@@ -9,6 +9,7 @@ import struct
 import subprocess
 from tempfile import TemporaryDirectory
 
+from scripts import restore_policy
 from scripts.mxfp4_reference import decode_pair, to_fp32
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +57,7 @@ def prepare(checkout, dest):
     )
     prefix = blob(ENGINE + "model/prefix_cache.rs")
     lookup = lines(prefix, 2075, 2121)
+    restore_policy.emit(src, lookup)
     if lookup.count("snap.view().shared(prompt)") != 1:
         raise ValueError("Unexpected L1 lookup loop")
     (src / "lookup_loop.rs").write_text(
