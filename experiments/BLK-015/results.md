@@ -29,6 +29,11 @@ comparisons and six calibration checks. With saved window blocks and the
 16 GiB limit, the median speedup was 1.074× for 23 branched snapshots
 and 1.300× for 45 mixed-length snapshots after eviction.
 
+The [submitted selector and full snapshot layout](runs/m6-11/results.md)
+measured 1.076× on the primary and 2.012× on repeated prompts. The first
+trial failed two short-miss calibrations. A separate comparison balanced
+arm order within each process and passed all controls.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

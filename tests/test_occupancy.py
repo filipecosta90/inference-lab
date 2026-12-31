@@ -22,6 +22,18 @@ class RingOccupancy(unittest.TestCase):
             self.assertEqual(row["decision"], [pos, 32640, True, False])
             self.assertEqual(row["used"], rows[trial.PRIMARY]["used"])
 
+    def test_native_calibration_and_balanced_confirmation(self):
+        fixed = trial.verify_run(self.folder.parent / "m6-10")
+        self.assertEqual({name for name, row in fixed["noise"].items() if not row["passed"]},
+                         {"early-23", "tenant-23"})
+        self.assertFalse(fixed["paired"]["early-23"]["passed"])
+        balanced = trial.verify_run(self.folder.parent / "m6-11")
+        for stage, names in trial.STAGES.items():
+            self.assertEqual(set(balanced[stage]), set(names))
+            self.assertTrue(all(row["passed"] for row in balanced[stage].values()))
+        self.assertEqual(trial.order_for("paired", trial.ARMS, True), "abba")
+        self.assertEqual(trial.order_for("noise", trial.ARMS[::-1], True), "xaax")
+
     def test_reject_inconsistent_states(self):
         checks = json.loads((self.folder / "checks.json").read_text())
         ref = checks["turnover-40"]

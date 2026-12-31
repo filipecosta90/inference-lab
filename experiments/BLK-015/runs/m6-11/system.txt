@@ -1,0 +1,14 @@
+Thu Dec 31 18:07:28 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+vm.loadavg: { 1.18 1.20 1.08 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+Thu Dec 31 18:07:38 UTC 2026
+vm.loadavg: { 1.15 1.20 1.08 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
