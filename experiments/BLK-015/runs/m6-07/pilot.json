@@ -1,0 +1,580 @@
+{
+  "bounds-shuffle": {
+    "decision": [
+      47,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      9.093088976527406,
+      9.079416753584711
+    ],
+    "median_ns": {
+      "baseline": 431031.25,
+      "candidate": 47437.75
+    }
+  },
+  "bounds-nested": {
+    "decision": [
+      0,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      62.66065454545455,
+      62.70305454545455
+    ],
+    "median_ns": {
+      "baseline": 430937.75,
+      "candidate": 6875.0
+    }
+  },
+  "bounds-ascending": {
+    "decision": [
+      63,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.000967058482078,
+      1.0002414626133451
+    ],
+    "median_ns": {
+      "baseline": 430958.25,
+      "candidate": 430698.0
+    }
+  },
+  "bounds-firstmax": {
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      62.74323834384744,
+      62.90909090909091
+    ],
+    "median_ns": {
+      "baseline": 432573.0,
+      "candidate": 6885.25
+    }
+  },
+  "bounds-middle": {
+    "decision": [
+      32,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      21.06053746166204,
+      21.013991789540167
+    ],
+    "median_ns": {
+      "baseline": 432573.0,
+      "candidate": 20562.25
+    }
+  },
+  "bounds-last": {
+    "decision": [
+      63,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      21.23006134969325,
+      21.166189602446483
+    ],
+    "median_ns": {
+      "baseline": 432573.25,
+      "candidate": 20406.25
+    }
+  },
+  "bounds-near": {
+    "decision": [
+      0,
+      32766,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      62.93330909090909,
+      63.23941818181818
+    ],
+    "median_ns": {
+      "baseline": 433718.75,
+      "candidate": 6875.0
+    }
+  },
+  "bounds-tie": {
+    "decision": [
+      32,
+      32760,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9949789673142826,
+      1.0017014036580179
+    ],
+    "median_ns": {
+      "baseline": 441583.5,
+      "candidate": 442322.75
+    }
+  },
+  "bounds-odd": {
+    "decision": [
+      32,
+      32761,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9931597193719491,
+      0.9961945031712474
+    ],
+    "median_ns": {
+      "baseline": 441677.0,
+      "candidate": 444041.5
+    }
+  },
+  "bounds-headhit": {
+    "decision": [
+      0,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9945868388443228,
+      0.9945096492093237
+    ],
+    "median_ns": {
+      "baseline": 15187.5,
+      "candidate": 15270.75
+    }
+  },
+  "bounds-late": {
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.0221472095198858,
+      0.9999533361786883
+    ],
+    "median_ns": {
+      "baseline": 444177.5,
+      "candidate": 439322.75
+    }
+  },
+  "bounds-early": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "ratios": [
+      1.0831811405035723,
+      1.0004795859689477
+    ],
+    "median_ns": {
+      "baseline": 110.25494384765625,
+      "candidate": 105.84002685546875
+    }
+  },
+  "bounds-first": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "ratios": [
+      1.0414939478819853,
+      0.9414521032531692
+    ],
+    "median_ns": {
+      "baseline": 98.0784912109375,
+      "candidate": 99.16949462890625
+    }
+  },
+  "bounds-short": {
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 128,
+    "ratios": [
+      0.9788042609853529,
+      0.991315965263861
+    ],
+    "median_ns": {
+      "baseline": 1442.462890625,
+      "candidate": 1464.35546875
+    }
+  },
+  "bounds-salts": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "ratios": [
+      0.8897463316760189,
+      0.8897616527759403
+    ],
+    "median_ns": {
+      "baseline": 19.70416259765625,
+      "candidate": 22.1456298828125
+    }
+  },
+  "bounds-mixed": {
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9908625283026171,
+      1.0069643588693158
+    ],
+    "median_ns": {
+      "baseline": 153614.75,
+      "candidate": 153791.75
+    }
+  },
+  "bounds-offsets": {
+    "decision": [
+      41,
+      31978,
+      false,
+      true
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9816616116562593,
+      0.9913209457577277
+    ],
+    "median_ns": {
+      "baseline": 205479.0,
+      "candidate": 208302.0
+    }
+  },
+  "perfect-shuffle": {
+    "decision": [
+      47,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9995637631001593,
+      1.0007732192157746
+    ],
+    "median_ns": {
+      "baseline": 430885.25,
+      "candidate": 430812.75
+    }
+  },
+  "perfect-nested": {
+    "decision": [
+      0,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9998560650029019,
+      1.0054649882147046
+    ],
+    "median_ns": {
+      "baseline": 431938.0,
+      "candidate": 430791.75
+    }
+  },
+  "perfect-ascending": {
+    "decision": [
+      63,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.0000011609911614,
+      0.9996610728205938
+    ],
+    "median_ns": {
+      "baseline": 430646.0,
+      "candidate": 430718.75
+    }
+  },
+  "perfect-firstmax": {
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      62.903054545454545,
+      62.93636363636364
+    ],
+    "median_ns": {
+      "baseline": 432573.0,
+      "candidate": 6875.0
+    }
+  },
+  "perfect-middle": {
+    "decision": [
+      32,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.9044071991298337,
+      1.9251172753418166
+    ],
+    "median_ns": {
+      "baseline": 432604.25,
+      "candidate": 225937.25
+    }
+  },
+  "perfect-last": {
+    "decision": [
+      63,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.0000485549132947,
+      1.0052029689636717
+    ],
+    "median_ns": {
+      "baseline": 433656.5,
+      "candidate": 432520.75
+    }
+  },
+  "perfect-near": {
+    "decision": [
+      0,
+      32766,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9987015475245148,
+      1.0001942196531792
+    ],
+    "median_ns": {
+      "baseline": 432614.75,
+      "candidate": 432854.0
+    }
+  },
+  "perfect-tie": {
+    "decision": [
+      32,
+      32760,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9966618705035971,
+      0.99915029292831
+    ],
+    "median_ns": {
+      "baseline": 441562.5,
+      "candidate": 442489.75
+    }
+  },
+  "perfect-odd": {
+    "decision": [
+      32,
+      32761,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9999536002263404,
+      0.9984936440366724
+    ],
+    "median_ns": {
+      "baseline": 441792.0,
+      "candidate": 442135.5
+    }
+  },
+  "perfect-headhit": {
+    "decision": [
+      0,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.995885848625351,
+      0.9945573770491803
+    ],
+    "median_ns": {
+      "baseline": 15208.5,
+      "candidate": 15281.5
+    }
+  },
+  "perfect-late": {
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.0002856872941999,
+      0.9994312261399366
+    ],
+    "median_ns": {
+      "baseline": 439354.5,
+      "candidate": 439416.75
+    }
+  },
+  "perfect-early": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "ratios": [
+      0.9890843770930249,
+      0.928053425938293
+    ],
+    "median_ns": {
+      "baseline": 106.01043701171875,
+      "candidate": 110.70501708984375
+    }
+  },
+  "perfect-first": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "ratios": [
+      0.9030745686421605,
+      1.0235349139131746
+    ],
+    "median_ns": {
+      "baseline": 94.8104248046875,
+      "candidate": 98.61492919921875
+    }
+  },
+  "perfect-short": {
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 128,
+    "ratios": [
+      1.0183590541415306,
+      1.008837525492862
+    ],
+    "median_ns": {
+      "baseline": 1455.890625,
+      "candidate": 1436.359375
+    }
+  },
+  "perfect-salts": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "ratios": [
+      0.9892747263523037,
+      0.9892747263523037
+    ],
+    "median_ns": {
+      "baseline": 19.7041015625,
+      "candidate": 19.917724609375
+    }
+  },
+  "perfect-mixed": {
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      1.0002686322686323,
+      0.9774597839135655
+    ],
+    "median_ns": {
+      "baseline": 152666.5,
+      "candidate": 154406.25
+    }
+  },
+  "perfect-offsets": {
+    "decision": [
+      41,
+      31978,
+      false,
+      true
+    ],
+    "batch": 1,
+    "ratios": [
+      1.0003055920907877,
+      0.9992888719456317
+    ],
+    "median_ns": {
+      "baseline": 204521.25,
+      "candidate": 204562.75
+    }
+  }
+}

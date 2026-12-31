@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Prune L1 restore candidates by a length cutoff or exit on an unbeatable exact match to reduce host selection cost.",
+  "lab_commit": "16c3f02289d2cb69ed6ae5504f46b7dd48ba0be9",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "16c3f02289d2cb69ed6ae5504f46b7dd48ba0be9",
+  "candidate_commit": "16c3f02289d2cb69ed6ae5504f46b7dd48ba0be9",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 01573750df279d2592dfbcbeca511033c35eed36",
+    "python3 -m scripts.lookup --prune --mode pilot --output .cache/prune-pilot",
+    "git checkout --detach 68c876b2917dfc16a1cede9ee80569374abe8633",
+    "python3 -m scripts.lookup --prune --mode pilot --output .cache/prune-revised",
+    "git checkout --detach e003f257aeb8e9b812c7784da92eaa5bad8db32b",
+    "python3 -m scripts.lookup --prune --mode pilot --output .cache/prune-tenant",
+    "git checkout --detach c9f8c4d7b66b51907671cbd868fa4a966421b6ca",
+    "python3 -m scripts.lookup --prune --mode pilot --output .cache/prune-filtered",
+    "git checkout --detach 310033ea5c56e24e4f3e478c48afb1a7f6acfc5f",
+    "python3 -m scripts.lookup --prune --mode pilot --output .cache/prune-final",
+    "git checkout --detach 16c3f02289d2cb69ed6ae5504f46b7dd48ba0be9",
+    "python3 -m scripts.lookup --prune --mode paired --output .cache/prune-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU restore pruning bounded snapshot length ties regression failures",
+    "related_query": "BLK-015 prefix restore early mismatch short shared prompt L1 exact and partial replay",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "16c3f02289d2cb69ed6ae5504f46b7dd48ba0be9",
+    "evidence_ids": [
+      "blk015-m6-05",
+      "blk015-m6-06",
+      "blk015-m6-03",
+      "blk015-m6-04",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-traces",
+      "blk015-identity",
+      "blk015-design",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed public lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned L1 selection, original winner order and replay policy.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All 960 paired-stage processes reproduced the reference slot, length, exact and encoder replay flags."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Bounds measured 4.57x on branches and failed the tenant miss control. Perfect measured 3.39x on repeat and failed the first-token control.",
+    "profiling": "Wall clock per warm batch. No PMU counters captured. No device or transfer work."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/protocol.md",
+      "sha256": "af5d09a47fadd638375f20b9d3fdb27fc5f2d4037b75e1ac8b48db75907d0d48"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/pilot.json.gz",
+      "sha256": "f8ac9eab0c984b12ed895e1f5c27274a8904e8563f1ee39daed8eb8f54591050"
+    },
+    {
+      "role": "analysis",
+      "path": "pilot.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/pilot.json",
+      "sha256": "33311b24955dee1e6d4af57634af55f734e54d60e90d9e8fa05476409973d0b9"
+    },
+    {
+      "role": "pilot",
+      "path": "revised.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/revised.json.gz",
+      "sha256": "b3d4f29595e390699e86927fcc475b5f31d3dbb35aacc854d0cbe97d3e04d9b6"
+    },
+    {
+      "role": "analysis",
+      "path": "revised.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/revised.json",
+      "sha256": "cea5374c6cbca790bcc8348bb2a6fc1db8705a5a93e9ce55ef75102fca595e10"
+    },
+    {
+      "role": "pilot",
+      "path": "tenant.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/tenant.json.gz",
+      "sha256": "72e19c2e22659f26d108d00c416eeec2aa8b9362f6c2229d4275318d73cb52ca"
+    },
+    {
+      "role": "analysis",
+      "path": "tenant.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/tenant.json",
+      "sha256": "cb7286648271e23bbbabb8b45848ecda086dcda72ff387e9f0c838c3b4fd72f8"
+    },
+    {
+      "role": "pilot",
+      "path": "filtered.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/filtered.json.gz",
+      "sha256": "672216a39e3f809800cd72a726edf1ea247e75d2b59aeaf8ee94512f6c6fd490"
+    },
+    {
+      "role": "analysis",
+      "path": "filtered.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/filtered.json",
+      "sha256": "deb1e099d98420d959adb9f16724c839d13cad62a643cd4e3ad437cfef341ded"
+    },
+    {
+      "role": "pilot",
+      "path": "final.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/final.json.gz",
+      "sha256": "279cc76c1a7582d4a8114db3b36fa7e4d7ddb1652a5984ab3ec76106e2d7549a"
+    },
+    {
+      "role": "analysis",
+      "path": "final.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/final.json",
+      "sha256": "403073dea032705f71fab9669510c14d024c20147725442d9b4e0acb7f52a82d"
+    },
+    {
+      "role": "measurements",
+      "path": "paired.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/paired.json.gz",
+      "sha256": "22adf3a81766528f4ccc336f39bf0d08122f461a5bc3893355e14149b10bba3e"
+    },
+    {
+      "role": "analysis",
+      "path": "paired.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/paired.json",
+      "sha256": "63e8c6e9c01986e7462e6d4e3cb18020b4aebe4ad5b09869875a6d3086193fbe"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/system.txt",
+      "sha256": "589ee98e7994c749575a5bb63ad5054f85c76dda2e0dbae8d557765e582d9ea5"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/memory-0.json",
+      "sha256": "58f58ab5daf888804f5723df62a35bb68d31e2dfc6a1e6d8e41358537de50762"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/memory-1.json",
+      "sha256": "3076bbae3abfaa0639f2a0412a8e18406e5cf27b205be954dc867dad8ac0122b"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/context.json",
+      "sha256": "4b9c5b24f719b2b9a40df21300c7af7bee8bc488cc99fd63c7c7e5b4c7773e27"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/checks.json",
+      "sha256": "dc23931a91ee78a5edd9e716b434eb988fd2714a5684e9468529ab168bc83dac"
+    },
+    {
+      "role": "candidate",
+      "path": "bounds.patch",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/bounds.patch",
+      "sha256": "d41d06e9688564eca799e2b477f8eef3bd442e638a6a1196b25c3cb1aa4fb31e"
+    },
+    {
+      "role": "candidate",
+      "path": "perfect.patch",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/perfect.patch",
+      "sha256": "34f0d495ae2ff1c8dc09b9125d1eaa057e3fc7fa2d7aabe6874db59b21c04772"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-07/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Neither policy passed all preregistered controls. Do not promote.",
+  "next_steps": "Move length checks into the new-winner path to reduce miss overhead.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "65e049d302a8b775124d71d03471d405792e89ea5242b7bc443138b3c378ae16",
+    "baseline": "pinned L1 loop",
+    "candidate": [
+      "bounds",
+      "perfect"
+    ],
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-06",
+    "patch_target": "5bbc02b665ede77d5773009c64afaeedd4565dff",
+    "stages": {
+      "pilot": "01573750df279d2592dfbcbeca511033c35eed36",
+      "revised": "68c876b2917dfc16a1cede9ee80569374abe8633",
+      "tenant": "e003f257aeb8e9b812c7784da92eaa5bad8db32b",
+      "filtered": "c9f8c4d7b66b51907671cbd868fa4a966421b6ca",
+      "final": "310033ea5c56e24e4f3e478c48afb1a7f6acfc5f",
+      "paired": "16c3f02289d2cb69ed6ae5504f46b7dd48ba0be9"
+    }
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}

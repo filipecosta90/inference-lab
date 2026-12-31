@@ -1,0 +1,578 @@
+{
+  "bounds-shuffle": {
+    "case": "bounds-shuffle",
+    "arm": "check",
+    "decision": [
+      47,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-nested": {
+    "case": "bounds-nested",
+    "arm": "check",
+    "decision": [
+      0,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-ascending": {
+    "case": "bounds-ascending",
+    "arm": "check",
+    "decision": [
+      63,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-firstmax": {
+    "case": "bounds-firstmax",
+    "arm": "check",
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-middle": {
+    "case": "bounds-middle",
+    "arm": "check",
+    "decision": [
+      32,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-last": {
+    "case": "bounds-last",
+    "arm": "check",
+    "decision": [
+      63,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-near": {
+    "case": "bounds-near",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-tie": {
+    "case": "bounds-tie",
+    "arm": "check",
+    "decision": [
+      32,
+      32760,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-odd": {
+    "case": "bounds-odd",
+    "arm": "check",
+    "decision": [
+      32,
+      32761,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-headhit": {
+    "case": "bounds-headhit",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-late": {
+    "case": "bounds-late",
+    "arm": "check",
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-early": {
+    "case": "bounds-early",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "bounds-first": {
+    "case": "bounds-first",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "bounds-short": {
+    "case": "bounds-short",
+    "arm": "check",
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 128,
+    "samples_ns": []
+  },
+  "bounds-salts": {
+    "case": "bounds-salts",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "bounds-mixed": {
+    "case": "bounds-mixed",
+    "arm": "check",
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-offsets": {
+    "case": "bounds-offsets",
+    "arm": "check",
+    "decision": [
+      41,
+      31978,
+      false,
+      true
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-branches": {
+    "case": "bounds-branches",
+    "arm": "check",
+    "decision": [
+      48,
+      32256,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-sparse": {
+    "case": "bounds-sparse",
+    "arm": "check",
+    "decision": [
+      59,
+      29312,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-repeat": {
+    "case": "bounds-repeat",
+    "arm": "check",
+    "decision": [
+      17,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-tenant": {
+    "case": "bounds-tenant",
+    "arm": "check",
+    "decision": [
+      10,
+      24000,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-tenants": {
+    "case": "bounds-tenants",
+    "arm": "check",
+    "decision": [
+      0,
+      5184,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-turns": {
+    "case": "bounds-turns",
+    "arm": "check",
+    "decision": [
+      10,
+      24000,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "bounds-tenantmiss": {
+    "case": "bounds-tenantmiss",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "perfect-shuffle": {
+    "case": "perfect-shuffle",
+    "arm": "check",
+    "decision": [
+      47,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-nested": {
+    "case": "perfect-nested",
+    "arm": "check",
+    "decision": [
+      0,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-ascending": {
+    "case": "perfect-ascending",
+    "arm": "check",
+    "decision": [
+      63,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-firstmax": {
+    "case": "perfect-firstmax",
+    "arm": "check",
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-middle": {
+    "case": "perfect-middle",
+    "arm": "check",
+    "decision": [
+      32,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-last": {
+    "case": "perfect-last",
+    "arm": "check",
+    "decision": [
+      63,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-near": {
+    "case": "perfect-near",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-tie": {
+    "case": "perfect-tie",
+    "arm": "check",
+    "decision": [
+      32,
+      32760,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-odd": {
+    "case": "perfect-odd",
+    "arm": "check",
+    "decision": [
+      32,
+      32761,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-headhit": {
+    "case": "perfect-headhit",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-late": {
+    "case": "perfect-late",
+    "arm": "check",
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-early": {
+    "case": "perfect-early",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "perfect-first": {
+    "case": "perfect-first",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "perfect-short": {
+    "case": "perfect-short",
+    "arm": "check",
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 128,
+    "samples_ns": []
+  },
+  "perfect-salts": {
+    "case": "perfect-salts",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "perfect-mixed": {
+    "case": "perfect-mixed",
+    "arm": "check",
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-offsets": {
+    "case": "perfect-offsets",
+    "arm": "check",
+    "decision": [
+      41,
+      31978,
+      false,
+      true
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-branches": {
+    "case": "perfect-branches",
+    "arm": "check",
+    "decision": [
+      48,
+      32256,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-sparse": {
+    "case": "perfect-sparse",
+    "arm": "check",
+    "decision": [
+      59,
+      29312,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-repeat": {
+    "case": "perfect-repeat",
+    "arm": "check",
+    "decision": [
+      17,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-tenant": {
+    "case": "perfect-tenant",
+    "arm": "check",
+    "decision": [
+      10,
+      24000,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-tenants": {
+    "case": "perfect-tenants",
+    "arm": "check",
+    "decision": [
+      0,
+      5184,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-turns": {
+    "case": "perfect-turns",
+    "arm": "check",
+    "decision": [
+      10,
+      24000,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "perfect-tenantmiss": {
+    "case": "perfect-tenantmiss",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  }
+}

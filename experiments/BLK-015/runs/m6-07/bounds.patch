@@ -1,0 +1,71 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -2146,10 +2146,14 @@
+         let mut best_len = 0usize;
+         let mut best_exact = false;
+         let mut best_enc_replay = false;
++        let mut min_candidate_len = 64;
+
+         for (i, snap) in self.prefix_cache.iter().enumerate() {
+             let slen = snap.prefix_tokens.len();
+-            let lcp = snap.view().shared(prompt).min(max_strict);
++            let lcp = snap
++                .view()
++                .shared_if_long_enough(prompt, min_candidate_len)
++                .min(max_strict);
+             if lcp < 64 {
+                 continue;
+             }
+@@ -2186,6 +2190,8 @@
+                 best_idx = Some(i);
+                 best_exact = is_exact;
+                 best_enc_replay = enc_replay;
++                // Only an exact match can displace an equal-length partial match.
++                min_candidate_len = cand_len + usize::from(is_exact);
+             }
+         }
+         // Check shared DDR5 L2 mirror + persistent L3 Gen-5 NVMe `kvpark` if meaningfully deeper than L1
+--- a/crates/ds-engine/src/prefix_policy.rs
++++ b/crates/ds-engine/src/prefix_policy.rs
+@@ -133,8 +133,14 @@
+         }
+     }
+
++    #[inline]
+     pub(crate) fn shared(self, other: Self) -> usize {
+-        if self.salt != other.salt {
++        self.shared_if_long_enough(other, 0)
++    }
++
++    /// Skip snapshots shorter than the minimum useful length before reading tokens.
++    pub(crate) fn shared_if_long_enough(self, other: Self, min_len: usize) -> usize {
++        if self.salt != other.salt || self.tokens.len() < min_len {
+             return 0;
+         }
+         longest_common_prefix(self.tokens, other.tokens).min(divergence(self.images, other.images))
+@@ -494,6 +500,25 @@
+     }
+
+     #[test]
++    fn restore_length_cutoff_keeps_exact_ties_eligible() {
++        let prompt = PrefixView {
++            tokens: &[1; 257],
++            images: &[],
++            salt: Some("a"),
++        };
++        let candidate = prompt.through(128);
++        // An exact tie beats a partial match. After an exact hit it cannot win.
++        assert_eq!(candidate.shared_if_long_enough(prompt, 128), 128);
++        assert_eq!(candidate.shared_if_long_enough(prompt, 129), 0);
++        let other = PrefixView {
++            salt: Some("b"),
++            ..prompt
++        };
++        assert_eq!(candidate.shared_if_long_enough(other, 128), 0);
++        assert_eq!(candidate.shared(prompt), 128);
++    }
++
++    #[test]
+     fn compute_shorter_ancestors_isolates_salts() {
+         let a: Vec<u32> = (0..100).collect();
+         let b: Vec<u32> = (0..200).collect();

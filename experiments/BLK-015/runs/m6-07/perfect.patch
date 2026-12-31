@@ -1,0 +1,13 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -2186,6 +2186,10 @@
+                 best_idx = Some(i);
+                 best_exact = is_exact;
+                 best_enc_replay = enc_replay;
++                // Only a longer prefix or an exact tie could improve the selection.
++                if is_exact && cand_len == max_strict {
++                    break;
++                }
+             }
+         }
+         // Check shared DDR5 L2 mirror + persistent L3 Gen-5 NVMe `kvpark` if meaningfully deeper than L1
