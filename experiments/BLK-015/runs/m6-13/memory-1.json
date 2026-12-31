@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "provider": "git",
+  "scope": {
+    "owner": "inference-lab",
+    "namespace": "research"
+  },
+  "query": "BLK-015 first block misses short prompt regression CPU prefix owner index failures rank",
+  "limit": 10,
+  "retrieval_mode": "lexical",
+  "coverage": "top_k_not_exhaustive",
+  "records": [
+    {
+      "id": "blk015-m6-06",
+      "experiment_id": "BLK-015",
+      "git_commit": "39b30e84508914bca3ba11781c6c03d7fe2cd51e",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/39b30e84508914bca3ba11781c6c03d7fe2cd51e",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-06/manifest.json",
+          "sha256": "d87215da16176fa43cf7e1624184c385bcc2405e8e9a838053fd6eed29381269"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-06/results.md",
+          "sha256": "37642decc43948e930f2691e0f5cb04fe302c6285c9d7f8e69a894df40631387"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-06/paired.json.gz",
+          "sha256": "795127cf7a7ccf85518032c9090606ace2ca46755950d75c5affcaaa254df858"
+        }
+      ],
+      "text": "Apple M6 CPU prefix lookup. Block LCP for restore selection measured 3.24x on synthetic mixed prompts. Head and tail rejection for exact save duplicate search measured 1.60x. Both missed controls. Early restore misses slowed and short inputs varied by order. No deployment claim. Test skipping restore candidates bounded by length with strict tie preservation.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-design",
+      "experiment_id": "BLK-015",
+      "git_commit": "f906066220e7d10ccd31c874e9a685b0d4e097af",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/f906066220e7d10ccd31c874e9a685b0d4e097af",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/plan.json",
+          "sha256": "3f2e54f7a0446a7f1d6da0d0648323627a5244728058a6e99a1607d824400138"
+        },
+        {
+          "uri": "git:/docs/experiment-protocol.md",
+          "sha256": "a321ca86f8fbad86f534f0e7123ac58f17714d1adfe8d067fa50ab7f2931b13c"
+        }
+      ],
+      "text": "CPU prefix cache incremental shorter ancestor index vs pairwise scans. Test long shared prefixes, disjoint IDs, swap_remove, protected branches, salt and image identity. A simpler scan may win for disjoint prompts. No upstream timed trial located.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-02",
+      "experiment_id": "BLK-015",
+      "git_commit": "def4de8e8e0967df2781de190f281fc6f9e60ee2",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/def4de8e8e0967df2781de190f281fc6f9e60ee2",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-02/manifest.json",
+          "sha256": "6e20d1a67f5bc36ac427c7163541a4663b9dfeef8f5ec87d8ad2d7c7fca22205"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-02/raw.json.gz",
+          "sha256": "b5036b54e3fd3cbda5cd35d47f6bb46e512fa6a5d89e9405322882d234a6e203"
+        }
+      ],
+      "text": "Apple M6 CPU prefix cache cold fill regression. Eager index time 4.30 ms vs scan 0.584 us. Slower with four nested replacements, faster at 16. Stateless longest-first search helps nested but no gain for late divergence. Test common token prefix reuse, salt and positioned image identity before integration.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-08",
+      "experiment_id": "BLK-015",
+      "git_commit": "48eed5630c9251b215f67252cb2e5c564e3f02c7",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/48eed5630c9251b215f67252cb2e5c564e3f02c7",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-08/manifest.json",
+          "sha256": "d5c24070443f55b8210618fa8a25c25e4c57dd0ec58fdfd1e7f5594a2bda1024"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-08/paired.json.gz",
+          "sha256": "02121dfb6e257f5c9e7495dcbd9d816a2a33b61bb429c849b7aeffe61ca1f25e"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-08/winner.patch",
+          "sha256": "c6ee164bfa96c0a4e974d3a59add06b7422f0a1ed6904b6014dcf382014d8fab"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-08/results.md",
+          "sha256": "cf15649e8661ac2a58052a6c45706e5e8c73235b41dfb3ce64f16a126374f7b1"
+        }
+      ],
+      "text": "Apple M6 CPU L1 prefix restore selection. Prune consecutive slots only after a better match. 1.78x branched, 4.85x repeated at the 256-token ring. Early, first and same-tenant misses failed lower-ratio gates. Test 192-token ring and actual block coverage before integration. Hold patch.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-12",
+      "experiment_id": "BLK-015",
+      "git_commit": "756c198c44ae5730d99e68406f22b7128dcb2a3c",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/756c198c44ae5730d99e68406f22b7128dcb2a3c",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-12/manifest.json",
+          "sha256": "a2711f92c55e69afdd555c77be2bc4221ef98a27c94cd310b363c02d318af2ca"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-12/observations.json",
+          "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-12/samples.json",
+          "sha256": "e85c8f445949b00f18c8f5077a00daa1262c6eb296676ecedae13f17bb12afb5"
+        }
+      ],
+      "text": "Apple M6 CPU DP query_owners unregister stale same-length branch after eviction. Rank-local slots correct all 79737 owner vectors, 4367 upstream errors. Empty-index miss regression with fixed array, test on-demand rank lists.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-01",
+      "experiment_id": "BLK-015",
+      "git_commit": "c0264c78f4006fa87016dbebb4bee6bf852ca995",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/c0264c78f4006fa87016dbebb4bee6bf852ca995",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-01/manifest.json",
+          "sha256": "ede56a75e8c1440a5fced9ca26b2a5a72e918fe2f81bbabf4d95c8f6acbd1f4d"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-01/summary.json",
+          "sha256": "bd4b882a12f7c5a0c098608f320b1a87acece045777bba963dcdd9a681680d1e"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-01/paired.json.gz",
+          "sha256": "132c5d7909730d7ae7bff89bbd2fc0fab9745a72b75b2c73e6c60fe8da765d7e"
+        }
+      ],
+      "text": "Apple M6 CPU prefix eviction metadata. 8.042x paired median on nested64 at high turnover, all four protected controls passed. Exact victim checks. No inference claim. Risk of regression on low eviction and cold fills. Test sparse eviction and index construction costs.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-03",
+      "experiment_id": "BLK-015",
+      "git_commit": "ac39f9d26729538356cdc6fb46ed2a3756547c00",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/ac39f9d26729538356cdc6fb46ed2a3756547c00",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-03/manifest.json",
+          "sha256": "41bc08a4aaeb0a65edf0a3669ef4c7aebefcde8023945351499f66f6c8e2491b"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-03/paired.json.gz",
+          "sha256": "3d3532bec3e37cb055b84b56424c9d16e1f1700a7747af64ab349c24f9e5ebb3"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-03/prefix-policy.patch",
+          "sha256": "311eef1b7e09c42475831d2660579a4cf2f379fdfbaa017580e94266d7f218eb"
+        }
+      ],
+      "text": "Apple M6 CPU prefix eviction metadata. Stateless longest-first with exact common-token prefix measured 8.53x on nested64 and passed ten controls. 51,920 victim decisions per arm matched. Block-only version regressed on early divergence. Distinct-length synthetic traces only. Check same-length snapshot sets before adopting.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-07",
+      "experiment_id": "BLK-015",
+      "git_commit": "fefeb4698dbe31c7cf1113ac7931623a4ae5082a",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/fefeb4698dbe31c7cf1113ac7931623a4ae5082a",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-07/manifest.json",
+          "sha256": "3ea4394084e73df9df0740dfdfa0b19065ee9f4855a4781be2c52ba9833254f6"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-07/paired.json.gz",
+          "sha256": "22adf3a81766528f4ccc336f39bf0d08122f461a5bc3893355e14149b10bba3e"
+        }
+      ],
+      "text": "Apple M6 CPU L1 restore pruning. Bounds measured 4.57x on branched prompts but same-tenant misses regressed. Perfect exact-match exit measured 3.39x on repeated prompts but failed first-token control. Preserve replay semantics and exact ties. Try pruning only on a new winner.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-10",
+      "experiment_id": "BLK-015",
+      "git_commit": "c5092d970eb361d2718f9c9402d672f5a811caff",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/c5092d970eb361d2718f9c9402d672f5a811caff",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-10/manifest.json",
+          "sha256": "d0f923a461871fdc717593f8f02e88d2d0188a2aa6875e5162c79b5ac3ca7859"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-10/raw.json.gz",
+          "sha256": "c059dd182b0fdcfd31add2e5142a40100158d318022cd5517e2515d46eef48e3"
+        }
+      ],
+      "text": "Apple M6 CPU 192 ring prefix restore native snapshot layout. Primary 1.075x but first order bias. Same-tenant and second-token misses at 23 slots failed A/A. No promotion. Balance ABBA within each process.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-04",
+      "experiment_id": "BLK-015",
+      "git_commit": "9dbb2a2fe603924cc3b5cfe71c0f42e842534098",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/9dbb2a2fe603924cc3b5cfe71c0f42e842534098",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-04/manifest.json",
+          "sha256": "0c98fc14f2862f59c418276cc96e22be1b1fbfab51a921ccc9cad1e7705a808d"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-04/raw.json.gz",
+          "sha256": "e7f1b2c5884d21eab0ffbfc1c126e5cfb38d22712a1ad72e703022a905db7ed4"
+        }
+      ],
+      "text": "Apple M6 CPU prefix eviction regression at equal lengths with late divergence. Original 13.183 ms, unguarded 21.998 ms, guarded 13.149 ms including duplicate lookups. Keep the uniform-length guard. Eleven cases, 198 processes. Require guarded repeated-eviction confirmation.",
+      "schema_version": 1,
+      "author": "codex"
+    }
+  ],
+  "history_commit": "310f0fd544df02f0467ed384bf68dd76326983d8",
+  "records_scanned": 16
+}

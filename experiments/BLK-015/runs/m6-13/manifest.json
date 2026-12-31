@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Mirroring rank-local snapshot slots preserves the correct live prefix ownership hints after same-length branch evictions.",
+  "lab_commit": "310f0fd544df02f0467ed384bf68dd76326983d8",
+  "upstream_commit": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+  "baseline_commit": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+  "candidate_commit": "310f0fd544df02f0467ed384bf68dd76326983d8",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 310f0fd544df02f0467ed384bf68dd76326983d8",
+    "git -C .cache/upstream fetch origin cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.owner_index --paired --output .cache/owner-m6-13"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 DP routing rank-local slots empty-index miss regression Apple M6 CPU",
+    "related_query": "BLK-015 first block misses short prompt regression CPU prefix owner index failures rank",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "310f0fd544df02f0467ed384bf68dd76326983d8",
+    "evidence_ids": [
+      "blk015-m6-12",
+      "blk015-m6-08",
+      "blk015-m6-09",
+      "blk015-m6-10",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-04",
+      "blk015-m6-05",
+      "blk015-m6-06",
+      "blk015-m6-07"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-06",
+      "blk015-design",
+      "blk015-m6-02",
+      "blk015-m6-08",
+      "blk015-m6-12",
+      "blk015-m6-01",
+      "blk015-m6-03",
+      "blk015-m6-07",
+      "blk015-m6-10",
+      "blk015-m6-04"
+    ]
+  },
+  "correctness": {
+    "reference": "Longest same-salt token prefix in each live rank, strict final token excluded and rounded down to 64-token blocks.",
+    "status": "passed",
+    "tolerances": "Exact equality of the entire 16-rank vector.",
+    "observed": "4,367 upstream mismatches and zero candidate mismatches in 79,737 synthetic queries. Two minimal regressions also reproduced."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "1.53x update. Empty index cost dropped to 10.6 ns but baseline was 8.9 ns. Empty, drained, sparse and small misses failed controls.",
+    "profiling": "Warm CPU wall time for index lookups and updates. No PMU counters, server, GPU, CUDA, or device transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/protocol.md",
+      "sha256": "2b8549cff1b504a8b8573bd98bf6291f2c7a8af7ec0c82cf004de95f503749c4"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/system.txt",
+      "sha256": "f4e06eac08aa8c4517579586ef88ddc04870f5603b9e7dcffeb8add5e0763e88"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/samples.json",
+      "sha256": "d6f47039a0d45a5746a98f2b77507009ce4e7243dd3aa092c3f8aa132c47fc09"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/summary.json",
+      "sha256": "d47f50044d45d9b34a72b9004ce21c610f3eaffdc8e71e3c4d54cbe3a5d547d2"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/source.json",
+      "sha256": "44405e61f4e7ee1c7c4462cbb1d9736c87d1b223e1781f23e5d50a6d52d41e30"
+    },
+    {
+      "role": "correctness",
+      "path": "observations.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/memory-0.json",
+      "sha256": "ee06a1488aadf29ac6804347e6e264a601d389e4bf57338ae44cddb3b056ed42"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-13/memory-1.json",
+      "sha256": "ef4201a1065f799fa8ce5fdb46e3fce1804491720529b9ce3864db5f9e057c63"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Correct synthetic owner vectors. On-demand rank lists reduced but did not eliminate empty and sparse overhead.",
+  "next_steps": "Keep the original flat query path and mirror slot numbers at update time instead.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "be8dac9708433beecb87182da60a42849a62d4237147a8256d87f244cc5cf671",
+    "baseline": "DpL1PrefixIndex",
+    "candidate": "benchmarks/cpu-owners/growth.patch",
+    "patch_sha256": "bd4c20e9d41762a68a269a9d75c320aa0180e53a34878b9373e06a4536b74dd3",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json"
+  }
+}
