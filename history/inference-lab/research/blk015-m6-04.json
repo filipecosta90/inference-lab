@@ -1,0 +1,19 @@
+{
+  "id": "blk015-m6-04",
+  "experiment_id": "BLK-015",
+  "git_commit": "9dbb2a2fe603924cc3b5cfe71c0f42e842534098",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/9dbb2a2fe603924cc3b5cfe71c0f42e842534098",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-04/manifest.json",
+      "sha256": "0c98fc14f2862f59c418276cc96e22be1b1fbfab51a921ccc9cad1e7705a808d"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-04/raw.json.gz",
+      "sha256": "e7f1b2c5884d21eab0ffbfc1c126e5cfb38d22712a1ad72e703022a905db7ed4"
+    }
+  ],
+  "text": "Apple M6 CPU prefix eviction regression at equal lengths with late divergence. Original 13.183 ms, unguarded 21.998 ms, guarded 13.149 ms including duplicate lookups. Keep the uniform-length guard. Eleven cases, 198 processes. Require guarded repeated-eviction confirmation.",
+  "schema_version": 1,
+  "author": "codex"
+}
