@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Consecutive length pruning reduces L1 selector cost using the submitted selector and native snapshot layout.",
+  "lab_commit": "409b98ad28b358cb40c3ea630da8abbab1c97afa",
+  "upstream_commit": "4f17b09e5ca332d73021011e1f59ea0d8cdef710",
+  "baseline_commit": "4f17b09e5ca332d73021011e1f59ea0d8cdef710",
+  "candidate_commit": "fc561d1fa29fb71ba507c8927b7a9fdef92efe3d",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 409b98ad28b358cb40c3ea630da8abbab1c97afa",
+    "git -C .cache/upstream fetch https://github.com/filipecosta90/deepseek-v4.1-flash-1214-rust-blackwell.git fc561d1fa29fb71ba507c8927b7a9fdef92efe3d",
+    "python3 -m scripts.native_restore",
+    "python3 -m scripts.occupancy --native --mode paired --output .cache/native-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU 192 ring restore consecutive pruning cache occupancy 16 GiB 23 slots",
+    "related_query": "BLK-015 first token short miss regressions same tenant replay order",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "409b98ad28b358cb40c3ea630da8abbab1c97afa",
+    "evidence_ids": [
+      "blk015-m6-09",
+      "blk015-m6-08",
+      "blk015-traces",
+      "blk015-m6-02",
+      "blk015-m6-07",
+      "blk015-identity",
+      "blk015-m6-06",
+      "blk015-m6-01",
+      "blk015-m6-03",
+      "blk015-m6-04"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-07",
+      "blk015-m6-08",
+      "blk015-m6-03",
+      "blk015-m6-06",
+      "blk015-m6-02",
+      "blk015-m6-09",
+      "blk015-design",
+      "blk015-traces",
+      "blk015-identity",
+      "blk015-m6-01"
+    ]
+  },
+  "correctness": {
+    "reference": "Upstream selector, text fixture oracle and replay of both eviction traces.",
+    "status": "passed",
+    "tolerances": "Exact slot, length, exact and encoder replay flags. Exact integer charges and eviction order.",
+    "observed": "All 18 cases and 240 fresh process pairs agreed. The two pressure traces evicted 17 and 19 snapshots and stayed below 16 GiB."
+  },
+  "performance": {
+    "outcome": "inconclusive",
+    "summary": "1.075x primary, 2.010x repeat and 1.302x mixed. Two 23-slot A/A miss calibrations failed, and the second-token miss failed the lower endpoint.",
+    "profiling": "Warm CPU wall time only. No PMU counters, server, GPU, CUDA, or live payload transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/protocol.md",
+      "sha256": "4570e36a420b37083f0efc6f3f7e68016678bc6adbb8186677836b2b2532dcdb"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/system.txt",
+      "sha256": "07feaa7b2fef3d6245398d6bfd4db1bd342e44efb08e824a76d272ecc29fbfed"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/checks.json",
+      "sha256": "5b950afe8b0d9fcda99d1ade5699dcf740690ef080ee473fa6be03f7ea7b6b87"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "raw.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/raw.json.gz",
+      "sha256": "c059dd182b0fdcfd31add2e5142a40100158d318022cd5517e2515d46eef48e3"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/summary.json",
+      "sha256": "54210754022951f4c48837a0c58d61b176697a3859cefcd1deb890cac091fc75"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/context.json",
+      "sha256": "1480303800df8688e84f93c867a032d00611a73238c4672653731f71c46afb07"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/memory-0.json",
+      "sha256": "46e335cecd8e3736b02d4571c67ea1c88740f74353f0b055a913cb35dc8c9c09"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-10/memory-1.json",
+      "sha256": "c482fd00960c985d9a16c56ab3b5dcd9dfddc8ba02697d6c7b40b8a3ed984c86"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "No promotion from this run. The two A/A failures track arm order even though both arms call the same code.",
+  "next_steps": "Counterbalance arm order within each process on a new independent trial.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "84daacab141bcb533632f1d1705d366d134c811e695d42331e64a2b4d96ccc7a",
+    "baseline": "upstream 192-token ring L1 scan",
+    "candidate": "select_l1_prefix",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-09",
+    "harness_pin": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+    "order": "native"
+  }
+}
