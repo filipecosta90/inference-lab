@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-006",
+  "status": "planned",
+  "hypothesis": "An eviction followed by failed promotion can invalidate the saved match.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-006/plan.json",
+    "python3 -m scripts.memory search 'BLK-006 Failed promotion recovery prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-006 Failed promotion recovery prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require zero violations. Re-scan surviving snapshots independently and allow only an eligible survivor or clean miss. Compare resumed tokens to fresh execution.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Failed promotion recovery",
+      "kind": "correctness",
+      "baseline": "Existing best-index fallback across eviction",
+      "candidate": "Reselect a surviving same-identity snapshot after mutation or report a miss before touching the slot",
+      "workload": "Primary three L1 snapshots with the best match moved by swap removal before a failed promotion. Also evict the match, exhaust pages, fail each upload and vary salts.",
+      "metric": "Minimize unsafe restores per injected case from initial selection through fallback and cleanup. Count stale accesses, panics and leaked pages.",
+      "gate": "Require zero violations. Re-scan surviving snapshots independently and allow only an eligible survivor or clean miss. Compare resumed tokens to fresh execution.",
+      "reject": "If baseline survives all injected mutations, report unreproduced. Reject a fix that resets existing state on a miss.",
+      "boundary": "Eviction can move or remove the saved best_idx before an upload fails. Recompute the surviving match and its flags after cleanup, or return a miss before resetting the slot.",
+      "source": "crates/ds-engine/src/model/prefix_cache.rs#L2181",
+      "evidence": "code",
+      "prior": "Promotion clears batch references before eviction. Eviction can move L1 entries and failed promotion can retain the earlier local index. No injected-failure reproduction was located.",
+      "refs": [
+        "crates/ds-engine/src/model/prefix_cache.rs#L2117",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2176",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2182",
+        "crates/ds-engine/src/model/prefix_cache.rs#L982",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2278",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2303",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2333"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Run the complete deterministic case matrix including injected failures where specified. Require zero gate violations and publish every counterexample. No speed claim."
+    }
+  }
+}

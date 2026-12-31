@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-004",
+  "status": "planned",
+  "hypothesis": "Host copying leaves exposed time during snapshot flush.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-004/plan.json",
+    "python3 -m scripts.memory search 'BLK-004 Pipeline KV export prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-004 Pipeline KV export prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require byte identity with coalesced single-buffer export. Inject failures and verify no staging reuse or source release before consumers finish.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Pipeline KV export",
+      "kind": "comparison",
+      "baseline": "Coalesced 16 MiB single-stage export with chunk waits",
+      "candidate": "Two event-guarded 8 MiB stages overlapping DMA and CPU copy at the same pinned budget",
+      "workload": "Primary export of a 262144-token snapshot during decode with contiguous pages (512,512,512,1024). Test fragmented pages, 184/185-page staging boundaries and idle export.",
+      "metric": "Lower wall milliseconds from export entry through complete host vectors, including final DMA and CPU drain. Track pinned bytes and concurrent TPOT.",
+      "gate": "Require byte identity with coalesced single-buffer export. Inject failures and verify no staging reuse or source release before consumers finish.",
+      "reject": "Include an 8 MiB single-stage control to isolate chunk size. Reject hidden-only gains or serving regressions.",
+      "boundary": "export_pages_d2h already merges contiguous runs but synchronizes every chunk. Overlap the next transfer with host copying and retain each stage and source page until its last consumer finishes.",
+      "source": "crates/ds-engine/src/model/paged_kv.rs#L622",
+      "evidence": "code",
+      "prior": "The export already coalesces pages into a 16 MiB staging buffer and waits before host copies. The author reports direct disk I/O improvements. No two-buffer export trial was located.",
+      "refs": [
+        "crates/ds-engine/src/model/paged_kv.rs#L336",
+        "crates/ds-engine/src/model/paged_kv.rs#L553",
+        "crates/ds-engine/src/model/paged_kv.rs#L622",
+        "README.md#L213"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

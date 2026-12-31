@@ -4,7 +4,7 @@ Status: static review of upstream `d6837b65612825eb0b8615a3a13c9281be8810d4`.
 The engine already implements KV caching. Inference Lab has not run or validated
 these paths on a GPU. Shared-history lookup is still blocked by configuration.
 This extends the original-SM120 [Blackwell plan](blackwell.md), initially under
-BLK-004 pipeline work, and supplies correctness cases for HOP-005/006/009.
+BLK-004 through BLK-010 and BLK-015, and supplies correctness cases for HOP-005/006/009.
 Use the GPU skill and Wafer's attention, KV-cache systems and serving sections.
 An independent review using `gpt-6.3-astra`, requested by the user, cross-checked
 the implementation and identified the failure-path and promotion findings below.

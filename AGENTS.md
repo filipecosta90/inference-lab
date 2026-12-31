@@ -35,5 +35,5 @@ or on a particular model, and does not authorize GPU provisioning.
   elapsed time. No infrastructure apply or paid-resource creation is wired into CI.
 
 CPU checks: `python3 -m unittest discover -s tests -v` and
-`python3 -m scripts.validate_manifest experiments/HOP-001/plan.json`.
+`python3 -m scripts.experiment_catalog`. See `experiments/README.md` for prior trials.
 CUDA code must be labeled unvalidated until compiled and run on the target hardware.

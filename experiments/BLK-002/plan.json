@@ -111,6 +111,17 @@
           "SAGE_LDMATRIX_FP4": "1",
           "SAGE_MOE_NVFP4_ACT": "0"
         },
+        "fresh_process_required": true,
+        "purpose": "Known negative control. Repeat only for a changed workload or device."
+      },
+      {
+        "name": "documented-cap",
+        "environment": {
+          "DS_SM120_SWAP_AB_MAX_M": "64",
+          "SAGE_MOE_DUAL_M64": "1",
+          "SAGE_LDMATRIX_FP4": "2",
+          "SAGE_MOE_NVFP4_ACT": "0"
+        },
         "fresh_process_required": true
       }
     ],
@@ -166,6 +177,30 @@
       "Primary/protected workloads and numerical budgets frozen before tuning",
       "Baseline/candidate clean source and compiler/library pins",
       "Shared history and explicit GPU approval, cleanup and expiry watchdog"
-    ]
+    ],
+    "trial": {
+      "title": "MoE dispatch under skew",
+      "kind": "comparison",
+      "baseline": "Current swap-AB predicate with explicit cap 256 and load mode 2",
+      "candidate": "Select existing kernels using an offline cost table indexed by observed tile waste and expert counts",
+      "workload": "Primary held-out skew at M=256 with 384 resident experts, six unique routes, H=5120 and I=2304. Retain the full plan grid and uniform 64-expert controls. On the primary skew, assign five routes per token cyclically among eight hot experts and one among the remainder. Hold out hot IDs and token order.",
+      "metric": "Lower microseconds from route analysis and quantization through combined MoE output. Include selector costs and trace each one-switch ablation in fresh processes.",
+      "gate": "Match every route and checked intermediate to pinned outputs within frozen limits. Verify actual variant changes and exclude over 2% regression on protected cases.",
+      "reject": "Reject if histogram handling, synchronization or extra launches consume the gain. Verify actual kernel selection.",
+      "boundary": "sm120_use_swap_ab uses average route load and a cached M cap. The staged path admits M of one. Reuse device counts and include selector overhead before claiming a skew benefit.",
+      "source": "crates/ds-cuda/csrc/ds_quant_gemm.cu#L8305",
+      "evidence": "reported",
+      "prior": "The author timed swap-AB at counts 1 and 8. W13 hardware loads lost to W2-only hardware loads. Dual tiles exist and swap-AB uses aggregate counts with a 256 default despite the README listing 64. No histogram selector comparison was located.",
+      "refs": [
+        "README.md#L203",
+        "README.md#L221",
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L6980",
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L8295",
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L8310",
+        "README.md#L337"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
   }
 }

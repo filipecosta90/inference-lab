@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-009",
+  "status": "planned",
+  "hypothesis": "Deeper sharing improves indexer locality on branching conversations.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-009/plan.json",
+    "python3 -m scripts.memory search 'BLK-009 Group deeper shared KV pages prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-009 Group deeper shared KV pages prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require exactly one output per scheduled slot with identical positions, selected rows and token ownership. Check for starvation and compare logits with the existing scheduler.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Group deeper shared KV pages",
+      "kind": "comparison",
+      "baseline": "Rank-local page-zero grouping with index cascade fixed on",
+      "candidate": "Stable secondary grouping by an additional shared physical page within eligible groups",
+      "workload": "Primary C=128 decode with eight interleaved branches sharing page zero and four additional pages within each branch. Include fully shared and disjoint controls over 128 steps. Keep index cascade enabled in both arms.",
+      "metric": "Lower wall milliseconds per decode step from grouping through restored request order and output readiness. Include queue delay and regrouping.",
+      "gate": "Require exactly one output per scheduled slot with identical positions, selected rows and token ownership. Check for starvation and compare logits with the existing scheduler.",
+      "reject": "Reject if grouping overhead or waiting cancels the device gain. Include divergent branches and deadline misses.",
+      "boundary": "slot_prefix_group_id reads a rank-aware page-zero identifier without worker calls. Publish deeper keys on mapping changes and keep them advisory so stale hints cannot authorize KV reuse.",
+      "source": "crates/ds-engine/src/model/mod.rs#L5886",
+      "evidence": "code",
+      "prior": "The scheduler groups slots by physical page zero on each rank and tests cover shared identifiers. No controlled comparison using deeper common pages was located.",
+      "refs": [
+        "crates/ds-engine/src/scheduler.rs#L586",
+        "crates/ds-engine/src/model/mod.rs#L5881",
+        "crates/ds-engine/src/model/paged_kv.rs#L1060"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-005",
+  "status": "planned",
+  "hypothesis": "Avoiding expensive marginal hits reduces time to first token.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-005/plan.json",
+    "python3 -m scripts.memory search 'BLK-005 KV promotion by estimated time saved prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-005 KV promotion by estimated time saved prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Verify usable prefix identity, salt isolation and continuation against recomputation. Reject a policy that improves lookup alone or misses protected decode targets.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "KV promotion by estimated time saved",
+      "kind": "comparison",
+      "baseline": "Current L1 length advantage rule and tie handling",
+      "candidate": "Use a frozen tier and payload cost model before reading the deeper payload",
+      "workload": "Primary held-out C=16 mixed host and disk restores with a 4096-token L1 hit and 254/256/258 more reusable tokens. Vary payload sizes under equal tier budgets. Include exact ties and 255/257-token gains where alignment permits.",
+      "metric": "Lower median client TTFT in milliseconds from scheduled arrival, including lookup, storage read, eviction, upload and replay. Record churn and TPOT.",
+      "gate": "Verify usable prefix identity, salt isolation and continuation against recomputation. Reject a policy that improves lookup alone or misses protected decode targets.",
+      "reject": "Include rejected promotions, eviction churn and lookup time. Reject gains that vanish on unseen requests.",
+      "boundary": "The 256-token margin applies when the L1 match reaches 64 tokens. Preserve current_pos and exact or replay tie rules. Score metadata before triggering a full disk read.",
+      "source": "crates/ds-engine/src/model/prefix_cache.rs#L2125",
+      "evidence": "code",
+      "prior": "The author measured warm hits. Promotion uses a 256-token margin over eligible L1 hits, subject to ties and current position. Its load timer omits lookup. No time-based policy comparison was located.",
+      "refs": [
+        "crates/ds-engine/src/model/prefix_cache.rs#L2126",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2135",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2137",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2287",
+        "README.md#L53",
+        "crates/ds-engine/src/model/kvpark_l3.rs#L1069",
+        "crates/ds-engine/src/model/kvpark_l3.rs#L1138"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

@@ -94,6 +94,27 @@
       "CUDA harness and exact GPU commands",
       "Pinned baseline/candidate implementation commits and toolchain",
       "Shared-history search and approved GPU budget/cleanup"
-    ]
+    ],
+    "trial": {
+      "title": "Packed expert tile decode",
+      "kind": "comparison",
+      "baseline": "Fresh bounded BF16 expansion and BF16 GEMM",
+      "candidate": "Decode packed E2M1 per tile inside the BF16 mainloop using the same rounding and scale order",
+      "workload": "Primary 64 rows per resident expert, H=5120, I=2304, seed 17. Include M=0/1/2/3/4/6/8/16/17/32/128/256 and fresh BF16 conversion per call.",
+      "metric": "Lower microseconds from packed input through W13, SwiGLU, W2 and completed expert output, including temporary writes and reads.",
+      "gate": "Check all 16 nibbles by 256 scale bytes against the CPU oracle. Reject unsafe BF16 inputs and require frozen dot and layer budgets. Empty experts skip GEMM.",
+      "reject": "Reject if spills or repeated unpacking erase full-path gains. Isolate the original half2 compatibility path separately.",
+      "boundary": "fp4x8_to_h2x4 emits Blackwell conversion instructions. Replace that step with software E2M1 decode on SM90 and match BF16 rounding across tile and temporary paths.",
+      "source": "crates/ds-cuda/csrc/ds_quant_gemm.cu#L17",
+      "evidence": "related",
+      "prior": "The author measured packed SM120 W13 and W2 variants. W13 hardware unpack lost to PRMT with W2 hardware unpack. The SM90 comparison against temporary BF16 expansion remains open.",
+      "refs": [
+        "README.md#L197",
+        "README.md#L221",
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L17"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
   }
 }

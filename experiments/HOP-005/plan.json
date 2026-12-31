@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-005",
+  "status": "planned",
+  "hypothesis": "The compatible path preserves specified decoding and meets frozen layer error bounds.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-005/plan.json",
+    "python3 -m scripts.memory search 'HOP-005 Cross-device numerical contract prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-005 Cross-device numerical contract prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require zero breaches of frozen per-stage tolerances against CPU references and SM120 captures. Check exact lossless KV bytes, scale layouts and invalid values independently.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Cross-device numerical contract",
+      "kind": "correctness",
+      "baseline": "Pinned SM120 intermediate tensors plus independent CPU format and dot oracles",
+      "candidate": "SM90 replay of the same captured fixtures at every conversion and reduction",
+      "workload": "Primary 4096-token prefill and 64 teacher-forced steps on both architectures. Test window wrap at 255/256/257 tokens and each source at 255/256/257 compressed rows.",
+      "metric": "Minimize count of failed checks from primitive conversion through restored KV, layer outputs and final logits. Record worst absolute error per stage.",
+      "gate": "Require zero breaches of frozen per-stage tolerances against CPU references and SM120 captures. Check exact lossless KV bytes, scale layouts and invalid values independently.",
+      "reject": "Stop the affected trace at its first unbudgeted mismatch and continue independent fixtures. Record nibble, scale, reduction order and earliest divergent layer.",
+      "boundary": "Main KV rows use 288 bytes with E4M3 scales per 16 values. Index rows use 68 bytes with UE8M0 per 32. Check each encoder and decoder separately.",
+      "source": "crates/ds-cuda/csrc/ds_common.cuh#L73",
+      "evidence": "related",
+      "prior": "The author reports 18 passing SM120 GPU checks. The tree includes paged KV differential tests, but no paired SM90 and SM120 results were located.",
+      "refs": [
+        "README.md#L36",
+        "crates/ds-cuda/src/lib.rs#L9031",
+        "crates/ds-cuda/src/lib.rs#L9510"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Run the complete deterministic case matrix including injected failures where specified. Require zero gate violations and publish every counterexample. No speed claim."
+    }
+  }
+}

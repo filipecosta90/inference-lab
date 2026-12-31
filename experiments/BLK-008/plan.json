@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-008",
+  "status": "planned",
+  "hypothesis": "Shifting an eligible suffix preserves the specified continuation under edits.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-008/plan.json",
+    "python3 -m scripts.memory search 'BLK-008 Edited suffix fidelity prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-008 Edited suffix fidelity prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require actual reuse on eligible cases, safe fallback on ineligible ones, matching greedy continuations and frozen logit limits. Check seam, compressor and Engram state.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Edited suffix fidelity",
+      "kind": "correctness",
+      "baseline": "Recompute edited prompts from a fresh isolated cache with CacheSlide off",
+      "candidate": "CacheSlide enabled on the same edited prompts with the predecessor seeded",
+      "workload": "Primary insertion of two tokens before a 4096-token shared suffix and fresh tail. Test deletion, odd shifts, 511/512/513 matched tokens and edits changing later answers. Include a seeded, unshifted prefix-only control with CacheSlide disabled.",
+      "metric": "Minimize greedy token mismatches over 64 steps after each edit against fresh prefill. Record teacher-forced logit drift and TTFT separately.",
+      "gate": "Require actual reuse on eligible cases, safe fallback on ineligible ones, matching greedy continuations and frozen logit limits. Check seam, compressor and Engram state.",
+      "reject": "Require proof of actual reuse. Report divergences by offset and seam even if needle retrieval passes.",
+      "boundary": "The matcher requires a nonzero even shift and at least 512 aligned tokens. Replay of the 128-token seam cannot guarantee unchanged hidden states after earlier edits.",
+      "source": "crates/ds-engine/src/model/cacheslide.rs#L190",
+      "evidence": "reported",
+      "prior": "The author reports faster mid-file edits and successful needle recall, including concurrent reuse. Matching tests check suffix tokens. Full continuation and logit parity against fresh recomputation remains open.",
+      "refs": [
+        "README.md#L55",
+        "README.md#L143",
+        "crates/ds-engine/src/model/cacheslide.rs#L391"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Run the complete deterministic case matrix including injected failures where specified. Require zero gate violations and publish every counterexample. No speed claim."
+    }
+  }
+}

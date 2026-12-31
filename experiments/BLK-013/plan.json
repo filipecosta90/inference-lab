@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-013",
+  "status": "planned",
+  "hypothesis": "A measured split reduces exposed communication near the existing thresholds.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-013/plan.json",
+    "python3 -m scripts.memory search 'BLK-013 Tune W2 and reduce-scatter overlap prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-013 Tune W2 and reduce-scatter overlap prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Check all 40 column blocks exactly once and compare reduced shards against the existing split under fixed Q8 error limits. Reject event races and graph reuse across incompatible schedules.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Tune W2 and reduce-scatter overlap",
+      "kind": "comparison",
+      "baseline": "Resident decode with two slices for B=128 through 1023 and four slices from B=1024",
+      "candidate": "Freeze a topology-specific table over existing legal splits without changing expert reads",
+      "workload": "Primary four PCIe ranks with B=1024 resident decode and 5120 columns. Sweep B=128/256/512/1023/1025/4096 where feasible, holding Q8 communication and route traces fixed. Compare all legal splits on identical fixtures. Use the same graph capture rules per arm.",
+      "metric": "Lower slowest-rank microseconds from W2 readiness through final reduce-scatter join, including slice launches and waits. Verify whole-step latency.",
+      "gate": "Check all 40 column blocks exactly once and compare reduced shards against the existing split under fixed Q8 error limits. Reject event races and graph reuse across incompatible schedules.",
+      "reject": "Reject if additional launches or expert rereads erase gains. Hold quantization, streams and rank ordering fixed.",
+      "boundary": "Resident W2 already changes two-slice splits at 256 and 512 rows and uses four slices from 1024. Keep 128-column alignment and identical graph and collective order on every rank.",
+      "source": "crates/ds-engine/src/model/dp_attn.rs#L1597",
+      "evidence": "reported",
+      "prior": "The author reports four-slice W2 overlap. Reserving decode SMs regressed, as did splitting attention for all-gather on diverse sampling. Main decode already chooses two or four slices by batch and DSpark has its own split. No further adaptive comparison was located.",
+      "refs": [
+        "README.md#L201",
+        "README.md#L219",
+        "README.md#L220",
+        "crates/ds-engine/src/model/dp_attn.rs#L1597",
+        "crates/ds-engine/src/model/dp_attn.rs#L1605",
+        "crates/ds-engine/src/model/dspark.rs#L3194",
+        "crates/ds-engine/src/model/dp_attn.rs#L1565"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

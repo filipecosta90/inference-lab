@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-007",
+  "status": "planned",
+  "hypothesis": "An incomplete copy must never become readable or writable as a valid continuation.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-007/plan.json",
+    "python3 -m scripts.memory search 'BLK-007 Copy-on-write error handling prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-007 Copy-on-write error handling prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require zero partial publications or early page reuse. Preserve peer bytes and refcounts, distinguish exhaustion from copy errors and verify both payloads on success.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Copy-on-write error handling",
+      "kind": "correctness",
+      "baseline": "Current copy-on-write ready path",
+      "candidate": "Propagate main and index copy errors and quarantine incomplete pages until outstanding transfers settle",
+      "workload": "Primary two owners sharing a 255-row tail, second copy failing after the first enqueue. Test both copies independently, delayed completion, pool exhaustion and 0/1/256 rows.",
+      "metric": "Minimize ownership and error-propagation failures per injected fork from allocation through stream drain and page reclamation.",
+      "gate": "Require zero partial publications or early page reuse. Preserve peer bytes and refcounts, distinguish exhaustion from copy errors and verify both payloads on success.",
+      "reject": "Fail on false readiness, leaked references, early recycling or damaged shared bytes. Distinguish exhaustion from copy failure.",
+      "boundary": "The page table changes before both copy results are discarded. Propagate errors separately from pool exhaustion and quarantine pending pages until stream completion or safe rollback.",
+      "source": "crates/ds-engine/src/model/paged_kv.rs#L463",
+      "evidence": "code",
+      "prior": "Copy-on-write ignores both copy results before reporting readiness. Sharing tests exist. No injected main or index copy failure with ownership checks was located.",
+      "refs": [
+        "crates/ds-engine/src/model/paged_kv.rs#L463",
+        "crates/ds-engine/src/model/paged_kv.rs#L475",
+        "crates/ds-engine/src/model/paged_kv.rs#L497",
+        "crates/ds-engine/src/model/paged_kv.rs#L1004"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Run the complete deterministic case matrix including injected failures where specified. Require zero gate violations and publish every counterexample. No speed claim."
+    }
+  }
+}

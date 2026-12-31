@@ -1,5 +1,9 @@
 # Research roadmap
 
+The [experiment map](../experiments/README.md) links all 26 manifests to prior
+work. Use the [trial protocol](experiment-protocol.md) for execution order,
+historical controls and the distinction between replication and new work.
+
 ## P0 bootstrap
 
 - [x] Create a fresh local scaffold (user clarified that no repository/bundle exists).
@@ -24,7 +28,7 @@
 | HOP-003 | On-the-fly E2M1 decode avoids BF16 expansion traffic | Unpack-only and fused compute vs predecode baseline; exhaustive nibble tests, extreme scales, end-to-end conversion cost |
 | HOP-004 | TMA/WGMMA improve sufficiently large grouped MoE batches | Existing DeepGEMM/CUTLASS comparison, routing skew, empty experts, asynchronous synchronization correctness |
 | HOP-005 | The SM90 path satisfies a declared numerical contract | SM120 and CPU golden artifacts at pinned revisions; layer/logit error and repeatability; tolerances approved before measurement |
-| HOP-006 | Explicit transfer overlap helps Engram on PCIe Hopper | Pinned/pageable memory, NUMA placement, H2D/D2H and host capacity; no assumption of Grace coherence |
+| HOP-006 | Raw MXFP8 transfers lower Engram latency on PCIe Hopper | Matched BF16 projection inputs, transfer bytes, host placement and gather-to-projection time |
 | HOP-007 | Graph replay reduces small-kernel scheduling overhead | Eager vs capture/replay at fixed work; stable pointer ownership, no hidden host/device sync, graph correctness |
 | HOP-008 | Available NVLink improves collectives | Verified physical topology, transport selection, sizes/counts, correctness at non-power-of-two GPU counts |
 | HOP-009 | A capability-dispatched backend preserves existing behavior | SM90 integration plus SM120 regression suite; explicit unsupported-path errors, build artifact separation |
@@ -46,9 +50,12 @@ or measured yet; the BLK-003 scale contract/guard has CPU preparation tests.
 | BLK-001 | Establish pinned SM120 intermediate/layer/logit and latency references | Same-SKU, same-input baseline; protects both porting and optimization |
 | BLK-002 | Improve MoE dispatch using route counts; ablate existing dual-M64/M128 and PRMT/ldmatrix paths | Full-path improvement after scheduling overhead, held-out routing validation, protected-case regressions checked |
 | BLK-003 | Evaluate optional NVFP4 activation modes with checked weight scale conversion | Actual checkpoint scale histogram, explicit activation/layer/quality budget; CPU scalar checks alone are insufficient |
-| BLK-004 | Remove measured graph-adjacent or cache-transfer stalls; evaluate cost-aware cache promotion | [KV review](designs/kv-cache.md): reproduce failure-path hazards first, then matched tier/byte-aware promotion and staged-copy comparisons |
+| BLK-004 to 010 | [KV export, promotion, failure recovery, edited prompts, grouping and partial uploads](designs/kv-cache.md) | Reproduce failure paths before testing more aggressive reuse |
+| BLK-011 to 012 | Draft verification cost and head selection | Preserve exact greedy continuations and certification |
+| BLK-013 to 014 | W2 overlap and PCIe collectives | Validate peer topology, rank agreement and full-step timing |
+| BLK-015 to 016 | CPU prefix metadata and Engram NUMA locality | Count full mutation cost and verify actual page placement |
 
-Start with the [BLK-002 plan](../experiments/BLK-002/plan.json). Reuse original
+For kernel work start with the [BLK-002 plan](../experiments/BLK-002/plan.json). Reuse original
 kernels before replacements. SM100/SM103 bring-up is secondary and has its own
 capability/build/correctness gates; no Blackwell GPU spend is approved.
 

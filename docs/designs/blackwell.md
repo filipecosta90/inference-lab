@@ -54,7 +54,10 @@ both variants: investigate whether savings from smaller active tiles exceed the
 extra launch/empty-work overhead. The prequant path enters its large-M branch
 at [global M>=3072][prefill]; actual expert counts still vary.
 
-Start with existing switches, changing one at a time:
+Start with existing switches, changing one at a time. The author already reports
+that mode 1 lost to mode 2. Repeat that comparison only as a control under changed
+conditions. The source initializes the swap-AB cap to 256 while the README says
+64. Include 64 as a separate arm and trace which variant actually ran.
 
 | Experiment arm | Baseline | Candidate | Question |
 | --- | --- | --- | --- |
@@ -116,7 +119,11 @@ For library baselines, pinned CUTLASS has [SM120 dense NVFP4][cutlass120] and
 match scales, alpha, activation quantization and conversion costs before comparing
 them with the engine's MXFP4 weights. Files were inspected; no kernel was compiled.
 
-## Fourth candidate: remove remaining critical-path stalls (BLK-004)
+## Cache transfers and other critical-path stalls
+
+BLK-004 isolates cache export. BLK-005 through BLK-010 cover promotion and reuse.
+Other graph-adjacent changes depend on trace evidence. The
+[experiment map](../../experiments/README.md) also covers BLK-011 through BLK-016.
 
 The follow-up [KV-cache review](kv-cache.md), independently checked with Astra 6.3,
 identifies existing paging/prefix/tier/edited-suffix reuse, failure paths to

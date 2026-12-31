@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-009",
+  "status": "planned",
+  "hypothesis": "Incremental target switches reproduce clean-build dispatch and outputs.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-009/plan.json",
+    "python3 -m scripts.memory search 'HOP-009 Backend build isolation prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-009 Backend build isolation prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require zero stale objects, foreign ISA launches or unsupported allocations. Compare target code with clean builds and SM120 outputs with pristine upstream.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Backend build isolation",
+      "kind": "correctness",
+      "baseline": "Clean separate builds and same-backend smoke fixtures",
+      "candidate": "Alternate SM120 and SM90 builds sharing the incremental target directory with backend-specific object keys",
+      "workload": "Primary incremental SM120a to SM90a to SM120a rebuild of all eight CUDA units. Include clean builds, changed headers and flags, unsupported and mixed device reports.",
+      "metric": "Minimize failed cases per build matrix from compilation through dispatch and a one-layer smoke test, including expected refusals.",
+      "gate": "Require zero stale objects, foreign ISA launches or unsupported allocations. Compare target code with clean builds and SM120 outputs with pristine upstream.",
+      "reject": "Fail on stale object reuse, wrong-device launch, unsupported ISA or output drift.",
+      "boundary": "The build hardcodes sm_120a and reuses objects by timestamp. Separate target and compiler cache keys and test alternating builds alongside runtime device discovery.",
+      "source": "crates/ds-cuda/build.rs#L70",
+      "evidence": "code",
+      "prior": "The build pins sm_120a and the discovery paths filter Blackwell devices. No SM90 build isolation or paired backend regression suite was located.",
+      "refs": [
+        "crates/ds-cuda/build.rs#L70",
+        "crates/ds-cuda/csrc/ds_norm_rope.cu#L41",
+        "crates/ds-cuda/csrc/ds_p2p.cu#L804"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Run the complete deterministic case matrix including injected failures where specified. Require zero gate violations and publish every counterexample. No speed claim."
+    }
+  }
+}

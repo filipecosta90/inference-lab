@@ -43,9 +43,7 @@ Python 3.11+ is sufficient; CPU tooling has no third-party dependencies.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m scripts.validate_manifest experiments/HOP-001/plan.json
-python3 -m scripts.validate_manifest experiments/HOP-003/plan.json
-python3 -m scripts.validate_manifest experiments/BLK-002/plan.json
+python3 -m scripts.experiment_catalog
 python3 -m scripts.mxfp4_reference
 python3 -m scripts.verify_sources
 ```
@@ -75,6 +73,13 @@ The expanded CPU suite covers both adapters, cross-agent access, scope isolation
 portable replay and failure handling. Iris transport tests use a mock service.
 
 ## Research queue
+
+The [26-experiment map](experiments/README.md) connects 16 original Blackwell
+and 10 Hopper designs to the author's benchmarks, negative results and code.
+Each ID links to a manifest with the proposed comparison, primary workload,
+measurement boundary and correctness checks. Start with the
+[prior trials and decision rules](docs/experiment-protocol.md). The
+[design review](docs/plan-review.md) is still open.
 
 | ID | Experiment | State |
 | --- | --- | --- |

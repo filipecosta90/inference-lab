@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-010",
+  "status": "planned",
+  "hypothesis": "A packed expert improvement survives serving overhead at fixed quality.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-010/plan.json",
+    "python3 -m scripts.memory search 'HOP-010 H200 serving transfer prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-010 H200 serving transfer prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require matched prompt token IDs per condition, declared cache hits, identical sampling and speculation settings, and HOP-005 quality checks. Count every error and timeout.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "H200 serving transfer",
+      "kind": "comparison",
+      "baseline": "Validated H200 compatibility backend",
+      "candidate": "Enable only the winning HOP-003 tile path on the same H200 pool",
+      "workload": "Primary H200 longctx nominal 32K cold at C=16. Add seeded warm and 128K cells separately after capacity checks. Freeze prompts, temperature and top_p at 1, 1024 forced outputs and 900 s timeout. Primary comparison uses a fixed H200 rank count chosen after capacity preflight. Exclude seed requests from timed output.",
+      "metric": "Higher completed output tokens/s from first client launch through last response or timeout. Report TTFT, TPOT, deadline goodput and total cost per arm.",
+      "gate": "Require matched prompt token IDs per condition, declared cache hits, identical sampling and speculation settings, and HOP-005 quality checks. Count every error and timeout.",
+      "reject": "Compare within hardware. Reject if errors, queueing or capacity erase gains. SM120 is a workload reference only.",
+      "boundary": "Replay identical prompts across H200 backends within each cache condition. Both timed longctx arms force 1024 output tokens. Only the seed request uses a 16-token cap.",
+      "source": "scripts/bench_comparable.py#L767",
+      "evidence": "related",
+      "prior": "The author archived cold and warm long-context runs for four Max-Q cards. The H200 section projects transferability and explicitly lacks a measured H200 run.",
+      "refs": [
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L70",
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L538",
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L1318",
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L1786",
+        "README.md#L182"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

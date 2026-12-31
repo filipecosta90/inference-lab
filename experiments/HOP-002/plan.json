@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-002",
+  "status": "planned",
+  "hypothesis": "Library choice changes end-to-end time at fixed FP8 arithmetic.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-002/plan.json",
+    "python3 -m scripts.memory search 'HOP-002 FP8 library crossover prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-002 FP8 library crossover prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Compare against FP64 dots on decoded inputs under frozen error limits. Reject unmatched scales or hidden fallbacks. Treat checkpoint block scaling separately.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "FP8 library crossover",
+      "kind": "comparison",
+      "baseline": "Hopper cuBLASLt FP8 with tensor scales",
+      "candidate": "CUTLASS Hopper FP8 with the same represented inputs, scalar scales, output and epilogue",
+      "workload": "Primary NT E4M3 GEMM M=128, N=2304, K=5120 with identical tensor scales. Sweep M=1,16,64,256 and reverse N,K for W2. Use tensor scales of one and bounded normal inputs for the primary case, then non-unit powers of two.",
+      "metric": "Lower microseconds from common input layout through finished output, including required packing and scale transforms. Isolate tuning cost.",
+      "gate": "Compare against FP64 dots on decoded inputs under frozen error limits. Reject unmatched scales or hidden fallbacks. Treat checkpoint block scaling separately.",
+      "reject": "Charge repacking and workspace. Reject unmatched scale partitions or gains confined to warmed GEMM alone.",
+      "boundary": "The engine swizzles 32 by 32 weight scales into Blackwell vector descriptors. Use a common supported Hopper scale mode for the library comparison and qualify native block semantics separately.",
+      "source": "crates/ds-cuda/csrc/ds_cublaslt.cu#L667",
+      "evidence": "code",
+      "prior": "Blackwell has small-M MXFP8 kernels and cuBLASLt vector scaling. A matched-scale SM90 cuBLASLt versus CUTLASS comparison was not located.",
+      "refs": [
+        "crates/ds-cuda/csrc/ds_cublaslt.cu#L28",
+        "crates/ds-cuda/csrc/ds_cublaslt.cu#L1823",
+        "crates/ds-cuda/build.rs#L70"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

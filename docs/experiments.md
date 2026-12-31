@@ -1,5 +1,13 @@
 # Experiment contract
 
+Find the [experiment map](../experiments/README.md) and [shared trial protocol](experiment-protocol.md)
+before creating a run. Edit the appropriate `experiments/ID/plan.json` and regenerate
+the map with `python3 -m scripts.experiment_catalog --write`. CI checks the inventory,
+source pins, required design fields and map consistency. With a clean checkout at
+the locked upstream commit, `python3 -m scripts.experiment_catalog --upstream .cache/upstream`
+also checks that cited lines exist and verifies the archived evidence checksums.
+Line checks establish location only. Read the source before interpreting a claim.
+
 Create a directory per experiment and a separate manifest per run. Plans may
 contain unknowns; `status: completed` requires evidence, including for negative
 results. A completed experiment is not necessarily a successful optimization.

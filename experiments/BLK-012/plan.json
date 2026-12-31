@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-012",
+  "status": "planned",
+  "hypothesis": "Survivor-heavy batches make early full BF16 cheaper.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-012/plan.json",
+    "python3 -m scripts.memory search 'BLK-012 Route certified head refinement prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-012 Route certified head refinement prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require exact winning IDs and tie rules against exhaustive BF16 scoring on every row. Reject uncertified selections and verify fallback outside eligibility. Agree on one decision across every shard before graph launch, including a coordinated fallback on any workspace failure. Charge coordination time.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Route certified head refinement",
+      "kind": "comparison",
+      "baseline": "Existing eligible certified head and exact BF16 refinement",
+      "candidate": "Use lagged shard survivor costs to bypass the certified path for expensive batches and run the full BF16 head",
+      "workload": "Primary sharded greedy M=8 over captured hidden states. Include M=1/16/17, tiny logit margins, tied winners, candidate overflow and unavailable workspace.",
+      "metric": "Lower microseconds from normalized hidden states through global winning token, including policy, refinement, shard merge and fallback.",
+      "gate": "Require exact winning IDs and tie rules against exhaustive BF16 scoring on every row. Reject uncertified selections and verify fallback outside eligibility. Agree on one decision across every shard before graph launch, including a coordinated fallback on any workspace failure. Charge coordination time.",
+      "reject": "Charge telemetry and graph changes. Reject if no eligible path changes or exact token selection differs.",
+      "boundary": "Sharded progressive selection permits stochastic sampling under additional gates. Start with eligible unmasked greedy batches up to 16 and test bypass decisions while preserving exact refinement and overflow fallback.",
+      "source": "crates/ds-engine/src/model/dp_attn.rs#L4313",
+      "evidence": "reported",
+      "prior": "The author reports an MXFP8 progressive head with selective BF16 refinement. Eligibility and a row cap already exist. The FP4 draft-head trial reduced acceptance. No adaptive selection comparison for the exact head was located.",
+      "refs": [
+        "README.md#L209",
+        "crates/ds-engine/src/model/mod.rs#L242",
+        "crates/ds-engine/src/model/decode.rs#L847",
+        "crates/ds-engine/src/model/layers.rs#L3414",
+        "README.md#L216",
+        "crates/ds-cuda/csrc/ds_p2p.cu#L4752"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

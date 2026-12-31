@@ -1,0 +1,9 @@
+d58f52d4bc6e6734865f560adba9efd023e129f260ad045285211e694009264c  bench/comparable/2026-12-30/REPORT.md
+0d9a0bcd4180f30f4f88151b119cdba1b66602c1c7a1f26615a429335b083e92  bench/comparable/2026-12-30/longctx_t1.0.json
+7c698cdd33346f8ae036c73d5655fadd89e4fc04133dce53a779836193b445d9  bench/comparable/2026-12-30/modelperf_t1.0.json
+df16daeb513fb625e3159a18d0fea7d7ef129024adc86c11eda88191ce724faf  bench/comparable/2026-12-30/rtx6kpro_t1.0.json
+e10d2d2476194f6e9a67bb026c8868924cb6dfffa9383f9015a8308dc40f9387  bench/comparable/2026-12-30/vok_official_full.json
+0b4f2ac9821d4eb9facee4910d1f8b57dd75645a7dd6d3c77072de6201f9c777  bench/comparable/2026-12-30/vok_official_swarm_512_1024.json
+8cafa6233eac07024d86406a99b7cc7f317b089c38ba3fe13bb8296aa783675b  bench/comparable/2026-12-30/vokbench_c1024_t1.0.json
+f51628fd98699d5cefaeae125111d4270b005c066615d287f65474d7ac48fbfd  bench/comparable/2026-12-30/vokbench_c4096_t1.0.json
+485cb96a324644e7ee49ccdc7c93b179e69748d4db6bc9415c2e73726b056cda  bench/comparable/2026-12-30/vokbench_t1.0.json

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-016",
+  "status": "planned",
+  "hypothesis": "Local worker placement reduces exposed Engram stalls on multi-node hosts.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-016/plan.json",
+    "python3 -m scripts.memory search 'BLK-016 Host placement for Engram prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-016 Host placement for Engram prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Verify actual page placement and CPU affinity. Require identical gathered bytes and projection outputs. No locality claim if placement is unchanged or the host has one NUMA node.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Host placement for Engram",
+      "kind": "comparison",
+      "baseline": "Measured default CPU affinity and page placement with raw MXFP8 fixed",
+      "candidate": "Pin gather workers to GPU-local CPUs while fixing table and staging page placement",
+      "workload": "Primary B=256 random raw MXFP8 gathers on a verified multi-node NUMA host. Compare default placement with GPU-local binding, B=32/1024, repeated IDs and remote controls. Verify the baseline binding differs from the treatment.",
+      "metric": "Lower host microseconds from hash and gather through completed GPU projection with identical worker counts. Separate initial page faults from resident trials.",
+      "gate": "Verify actual page placement and CPU affinity. Require identical gathered bytes and projection outputs. No locality claim if placement is unchanged or the host has one NUMA node.",
+      "reject": "Check actual NUMA placement and local capacity. Skip single-node hosts and reject if throughput shifts to another bottleneck.",
+      "boundary": "engram_pool sizes its dedicated workers from available parallelism. Hold worker count fixed when changing affinity and verify placement of mapped weights and pinned output buffers separately.",
+      "source": "crates/ds-engram/src/lib.rs#L66",
+      "evidence": "related",
+      "prior": "The author reports reduced Engram traffic and host contention on Threadripper. Grace node binding is aarch64-only and inactive on Threadripper. The negative multi-GPU CPU split trial concerned cold experts. No SM120 Engram locality comparison was located.",
+      "refs": [
+        "README.md#L36",
+        "README.md#L206",
+        "crates/ds-cli/src/main.rs#L908",
+        "README.md#L217",
+        "crates/ds-cuda/src/lib.rs#L3577"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-008",
+  "status": "planned",
+  "hypothesis": "At 60 KiB on four verified NVLink ranks, recursive doubling completes faster than ring AllReduce.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-008/plan.json",
+    "python3 -m scripts.memory search 'HOP-008 NVLink AllReduce crossover prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-008 NVLink AllReduce crossover prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Check each rank against a CPU sum with frozen order-aware bounds and exact small integers. Reject hangs, silent transport changes and unsupported doubling paths.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "NVLink AllReduce crossover",
+      "kind": "comparison",
+      "baseline": "Ring AllReduce over verified Hopper NVLink",
+      "candidate": "Recursive doubling on identical power-of-two rank sets",
+      "workload": "Primary four verified NVLink ranks, 60 KiB BF16 AllReduce. Sweep 10 to 512 KiB on two and four ranks. Test three-rank ring fallback separately. Restrict paired tests to legal, aligned sizes above 16 through 256 KiB. Other sizes test fallback only.",
+      "metric": "Lower maximum rank microseconds from synchronized release through local output readiness. Treat payload crossovers and overlapping decode as exploratory.",
+      "gate": "Check each rank against a CPU sum with frozen order-aware bounds and exact small integers. Reject hangs, silent transport changes and unsupported doubling paths.",
+      "reject": "Verify actual links and rank mapping. Reject topology claims on fallback transport or unstable crossovers.",
+      "boundary": "should_use_rhd_bf16 requires power-of-two rank counts, eight-element alignment and peer capacity. Force both algorithms on identical eligible inputs after verifying SM90 peer access and NVLink transport.",
+      "source": "crates/ds-cuda/csrc/ds_p2p.cu#L944",
+      "evidence": "related",
+      "prior": "The author reports a one-shot AllReduce slowdown and recursive doubling on WRX90 PCIe. The code also selects ring by size and rank count. The workstation lacked NVLink.",
+      "refs": [
+        "README.md#L204",
+        "crates/ds-cuda/csrc/ds_p2p.cu#L944",
+        "crates/ds-cuda/csrc/ds_p2p.cu#L953",
+        "bench/comparable/2026-12-30/REPORT.md#L9"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

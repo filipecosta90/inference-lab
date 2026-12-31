@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-004",
+  "status": "planned",
+  "hypothesis": "Larger expert groups amortize scheduling and tile padding.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-004/plan.json",
+    "python3 -m scripts.memory search 'HOP-004 Grouped expert crossover prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-004 Grouped expert crossover prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require exact route and slot conservation, fixed combine order and synchronization checks. Apply HOP-005 budgets to both arithmetic paths.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Grouped expert crossover",
+      "kind": "comparison",
+      "baseline": "Streaming expert kernels using the same arithmetic as the grouped arm",
+      "candidate": "Grouped SM90 TMA/WGMMA using identical BF16 inputs, FP32 accumulation and output contract",
+      "workload": "Primary 1024 tokens over 64 experts with six unique routes per token, five routes per token among eight hot experts. Add uniform, empty and 63/64/65-row tails.",
+      "metric": "Lower microseconds from route preparation through combined output, including padding, descriptor setup, barriers and scatter.",
+      "gate": "Require exact route and slot conservation, fixed combine order and synchronization checks. Apply HOP-005 budgets to both arithmetic paths.",
+      "reject": "Include grouping, padding, empty groups and combine. Reject if a crossover fails to repeat on held-out skew.",
+      "boundary": "The route histogram already emits heavy resident experts first. Keep routing and tile order fixed to isolate grouped compute, and charge any required repacking.",
+      "source": "crates/ds-cuda/csrc/ds_quant_gemm.cu#L2155",
+      "evidence": "related",
+      "prior": "Upstream reports SM120 swap-AB results for one and eight tokens per expert and a loss from static expert replication. Neither isolates grouped Hopper TMA/WGMMA versus streaming under skew.",
+      "refs": [
+        "README.md#L203",
+        "README.md#L218",
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L8305"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

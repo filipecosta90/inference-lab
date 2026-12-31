@@ -89,6 +89,26 @@
       "Size sweep around L2",
       "Matched cudaMemcpyAsync D2D baseline"
     ],
-    "evidence_scope": "Prepared design only; CUDA compilation, measurements, memory search and GPU approval are still outstanding"
+    "evidence_scope": "Prepared design only; CUDA compilation, measurements, memory search and GPU approval are still outstanding",
+    "trial": {
+      "title": "Memory and launch calibration",
+      "kind": "calibration",
+      "baseline": "Current 256 MiB copy and three launch timers",
+      "candidate": "Add a same-stream cudaMemcpyAsync D2D control and L2-relative sizes as a second phase",
+      "workload": "Primary H100 copy of 256 MiB uint32 data, seed 17. Add matched D2D and L2 size controls separately. Batch 1000 empty launches.",
+      "metric": "Higher effective GB/s from twice the bytes over one copy event span. Separate host enqueue, batch event and launch plus sync microseconds.",
+      "gate": "Require zero full-buffer mismatches. Reject HBM saturation if counters or timeline show cache reuse, submission gaps or instruction limits.",
+      "reject": "Reject the HBM interpretation if cache hits, issue limits or submission gaps dominate. Check DRAM counters separately.",
+      "boundary": "ds_cuda_memcpy_d2d already calls cudaMemcpyAsync. Add a matched copy arm to the standalone lab harness with identical buffers, stream and completion checks.",
+      "source": "crates/ds-cuda/csrc/ds_norm_rope.cu#L106",
+      "evidence": "unlocated",
+      "prior": "Upstream lists workstation GDDR7 bandwidth and reports a cold expert kernel rate. No H100 copy sweep, device-copy control or isolated launch timing was located.",
+      "refs": [
+        "README.md#L36",
+        "README.md#L203"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Ten independent processes with 20 warmups and 30 samples per family. Report process medians and dispersion. No speed claim."
+    }
   }
 }

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-001",
+  "status": "planned",
+  "hypothesis": "The published serving conditions can be reconstructed well enough to anchor protected SM120 workloads.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-001/plan.json",
+    "python3 -m scripts.memory search 'BLK-001 Max-Q serving reference prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-001 Max-Q serving reference prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Check actual prompt lengths, residency and DSpark status. Save deterministic layer and logit controls. Author local changes preclude assuming build identity.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Max-Q serving reference",
+      "kind": "replication",
+      "baseline": "Archived four-GPU long-context workload and output records",
+      "candidate": "Replay the recipe with the clean pinned tree on matched Max-Q hardware",
+      "workload": "Primary four RTX PRO 6000 Max-Q GPUs at 300/325/300/325 W, longctx 32K cold C=16. Separate seeded warm. Use temperature and top_p 1 with 1024 forced outputs and 900 s timeout.",
+      "metric": "Characterize completed output tokens/s over the whole client batch, higher is faster. Preserve TTFT, TPOT, cache hits, failures and power.",
+      "gate": "Check actual prompt lengths, residency and DSpark status. Save deterministic layer and logit controls. Author local changes preclude assuming build identity.",
+      "reject": "Classify deviations in inputs, clocks, build, capacity or sampling as a new baseline. Never infer a causal speedup from archived rows.",
+      "boundary": "The author uses different prompts for cold and seeded runs. Log actual token counts and completion usage. Do not equate server stream frames with tokens.",
+      "source": "scripts/bench_comparable.py#L756",
+      "evidence": "artifact",
+      "prior": "Four Max-Q serving results include raw cold and warm runs and a separate VokBench case with all 4,096 requests timing out. The report names 331c1de plus local Wave edits, so exact source equivalence to this pin is unverified.",
+      "refs": [
+        "bench/comparable/2026-12-30/REPORT.md#L10",
+        "bench/comparable/2026-12-30/REPORT.md#L14",
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L5",
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L70",
+        "bench/comparable/2026-12-30/longctx_t1.0.json#L538",
+        "bench/comparable/2026-12-30/vokbench_c4096_t1.0.json#L75",
+        "scripts/bench_comparable.py#L765"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Ten fresh processes, one full batch per condition per process. Report medians and dispersion separately for each condition. No causal comparison to historical results."
+    }
+  }
+}

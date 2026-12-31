@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "planned",
+  "hypothesis": "Repeated long-prefix comparisons justify incremental maintenance at the existing cap.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-015/plan.json",
+    "python3 -m scripts.memory search 'BLK-015 Incremental prefix eviction metadata prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-015 Incremental prefix eviction metadata prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require identical ancestor relationships, victim identity and no-victim decisions after every operation against full recomputation, including salt, image and tie cases.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Incremental prefix eviction metadata",
+      "kind": "comparison",
+      "baseline": "Recompute all shorter ancestors at eviction",
+      "candidate": "Maintain exact ancestor relationships across insertions, removals and swap-removes",
+      "workload": "Primary CPU replay at 64 snapshots with 32768-token common prefixes and repeated insert, evict and swap-remove operations. Add 8/32 entries, disjoint prompts and protected branches. Use 1000 mutations per trial.",
+      "metric": "Lower CPU microseconds per complete mutation and victim decision, including index maintenance. Record allocation and peak metadata bytes.",
+      "gate": "Require identical ancestor relationships, victim identity and no-victim decisions after every operation against full recomputation, including salt, image and tie cases.",
+      "reject": "Include all updates and memory. Reject if savings exist only above the real snapshot cap or change a victim.",
+      "boundary": "compute_shorter_ancestors scans all pairs. Maintain strict shorter-prefix, salt and positioned-image equality across insertion and swap removal, then compare every victim with full recomputation.",
+      "source": "crates/ds-engine/src/prefix_policy.rs#L146",
+      "evidence": "code",
+      "prior": "Eviction recomputes shorter ancestors and rebuilds metadata. Tests cover salt isolation and eviction traces. No timed incremental maintenance comparison was located.",
+      "refs": [
+        "crates/ds-engine/src/model/prefix_cache.rs#L960",
+        "crates/ds-engine/src/prefix_policy.rs#L146",
+        "crates/ds-engine/src/prefix_policy.rs#L497",
+        "crates/ds-engine/src/prefix_policy.rs#L522"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

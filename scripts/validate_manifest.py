@@ -10,7 +10,7 @@ import re
 
 SHA = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
-EXPERIMENT_IDS = {f"HOP-{i:03d}" for i in range(1, 11)} | {f"BLK-{i:03d}" for i in range(1, 5)}
+EXPERIMENT_IDS = {f"HOP-{i:03d}" for i in range(1, 11)} | {f"BLK-{i:03d}" for i in range(1, 17)}
 REQUIRED = {
     "schema_version", "experiment_id", "status", "hypothesis", "lab_commit",
     "upstream_commit", "baseline_commit", "candidate_commit", "model_revision",
@@ -41,7 +41,7 @@ def validate(doc, artifact_root=None):
             "schema_version must be 1")
     experiment_id = doc.get("experiment_id")
     require(isinstance(experiment_id, str) and experiment_id in EXPERIMENT_IDS,
-            "experiment_id must be HOP-001..HOP-010 or BLK-001..BLK-004")
+            "experiment_id must be HOP-001..HOP-010 or BLK-001..BLK-016")
     require(doc.get("status") in ("planned", "completed"), "invalid status")
     require(nonempty(doc.get("hypothesis")), "hypothesis required")
     completed = doc.get("status") == "completed"

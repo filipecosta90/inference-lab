@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-007",
+  "status": "planned",
+  "hypothesis": "Launch gaps shrink enough to amortize graph setup within the tested sequence.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-007/plan.json",
+    "python3 -m scripts.memory search 'HOP-007 Graph replay break-even prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-007 Graph replay break-even prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require the same work, deterministic tokens and KV state as eager. Reject stale reads, invalid buffer lifetimes and unintended recapture.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Graph replay break-even",
+      "kind": "comparison",
+      "baseline": "Eager launch of one fixed decode schedule",
+      "candidate": "Replay that exact schedule on SM90 with persistent buffers",
+      "workload": "Primary B=1 resident decode over 128 fixed steps. Repeat at B=6 and 16 with changed inputs at stable addresses and a separate shape-change test.",
+      "metric": "Lower host wall microseconds per completed step. Divide one capture and instantiation plus all 128 updates, launches and completed steps by 128. Report warm replay and break-even count separately.",
+      "gate": "Require the same work, deterministic tokens and KV state as eager. Reject stale reads, invalid buffer lifetimes and unintended recapture.",
+      "reject": "Account for captures, misses and recaptures. Reject if total time including setup does not improve.",
+      "boundary": "Real KV replay already separates graphs by batch and head mode. Keep Engram signaling and overlap identical in the eager control and reset mutable KV before paired runs.",
+      "source": "crates/ds-engine/src/model/decode.rs#L858",
+      "evidence": "related",
+      "prior": "Upstream captures and replays decode graphs on Blackwell. The reported decode Green Context regression concerns SM allocation. It does not isolate graph replay versus eager execution on Hopper.",
+      "refs": [
+        "crates/ds-engine/src/model/decode.rs#L532",
+        "crates/ds-engine/src/model/decode.rs#L545",
+        "README.md#L201",
+        "README.md#L219"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

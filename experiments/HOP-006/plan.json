@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HOP-006",
+  "status": "planned",
+  "hypothesis": "Fewer bytes offset the added GPU conversion cost.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/HOP-006/plan.json",
+    "python3 -m scripts.memory search 'HOP-006 Engram transfer on Hopper prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "HOP-006 Engram transfer on Hopper prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require identical gathered row IDs, BF16 projection inputs and scale interpretation versus CPU decoding. Compare projection outputs for identical compute and trace actual dispatch around B=32.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Engram transfer on Hopper",
+      "kind": "comparison",
+      "baseline": "Host expansion to BF16 plus PCIe copy",
+      "candidate": "Transfer raw MXFP8 and scales then reconstruct identical BF16 on device before the same projection",
+      "workload": "Primary B=256 PCIe Engram gather on pinned local memory with identical row IDs. Sweep B=31/32/33 and 1024, repeated and random rows, remote and pageable controls.",
+      "metric": "Lower host microseconds from hash and gather through H2D, scale layout conversion and synchronized projection. Report link bytes separately.",
+      "gate": "Require identical gathered row IDs, BF16 projection inputs and scale interpretation versus CPU decoding. Compare projection outputs for identical compute and trace actual dispatch around B=32.",
+      "reject": "Trace gather through projection. Reject if CPU contention or unpack time erases the transfer gain.",
+      "boundary": "engram_use_raw_mxfp8 defaults on for global batches of at least 32. Compare both formats there and include the Hopper replacement for the Blackwell scale swizzle and projection.",
+      "source": "crates/ds-engine/src/model/dp_attn.rs#L356",
+      "evidence": "related",
+      "prior": "The author reports halved PCIe traffic from raw MXFP8 Engram versus host BF16 expansion on Blackwell. The Hopper transfer and compute crossover remains unmeasured here.",
+      "refs": [
+        "README.md#L206",
+        "README.md#L329",
+        "README.md#L182",
+        "crates/ds-engine/src/model/dp_attn.rs#L359"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

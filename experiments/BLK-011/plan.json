@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-011",
+  "status": "planned",
+  "hypothesis": "A time-aware choice avoids expensive verification near edits.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-011/plan.json",
+    "python3 -m scripts.memory search 'BLK-011 Price wide copy verification prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-011 Price wide copy verification prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require identical token IDs and stop reason to non-speculative greedy decoding. Check rollback state and log proposed versus accepted widths on held-out traces.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Price wide copy verification",
+      "kind": "comparison",
+      "baseline": "Current greedy 5/15/31 acceptance ladder including cursor shortcut",
+      "candidate": "Rank eligible widths by estimated committed tokens per measured verification time using prior steps only",
+      "workload": "Primary B=1 greedy rewrite with alternating copied spans and edit hunks, 3072 output cap. Include exact and unrelated predictions. Reset the existing 5/15/31 controller for each trace.",
+      "metric": "Lower decode milliseconds per additional committed token from first token through last, charging proposal, verification, rollback and controller updates. Require at least two committed tokens for this metric and report shorter completions separately.",
+      "gate": "Require identical token IDs and stop reason to non-speculative greedy decoding. Check rollback state and log proposed versus accepted widths on held-out traces.",
+      "reject": "Count rejected drafts and rollback. Reject if tokens per step rise but committed tokens per second fall.",
+      "boundary": "Greedy single-stream copy already adapts through widths 5, 15 and 31. Compare the largest allowed width with one chosen from measured verification cost and acceptance by depth.",
+      "source": "crates/ds-engine/src/dspark_control.rs#L912",
+      "evidence": "reported",
+      "prior": "The author measured prediction on versus off for a Rust rewrite. The controller already adapts among 5, 15 and 31 tokens using acceptance feedback. No matched comparison against a revised policy across varying match rates was located.",
+      "refs": [
+        "README.md#L130",
+        "crates/ds-engine/src/dspark_control.rs#L1073",
+        "crates/ds-engine/src/dspark_control.rs#L1090",
+        "crates/ds-engine/src/scheduler.rs#L6748"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

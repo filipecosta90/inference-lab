@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-003",
+  "status": "planned",
+  "hypothesis": "Lower activation traffic improves routed MoE time within the quality budget.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-003/plan.json",
+    "python3 -m scripts.memory search 'BLK-003 NVFP4 activation cost and quality prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-003 NVFP4 activation cost and quality prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Require exact paired scale duplication and inverse swizzle for bytes 114 through 131. Exclude any tensor with other scales from the primary comparison. Test fallback separately. Gate activation, layer, logit and quality error separately.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "NVFP4 activation cost and quality",
+      "kind": "comparison",
+      "baseline": "SAGE_MOE_NVFP4_ACT=0 with matched eligible prefill",
+      "candidate": "Mode 1 for W13, then mode 2 including W2 as a separate arm",
+      "workload": "Primary resident prefill M=4096, top six of 384, mode 1 versus 0. Test mode 2 separately and repeat at 3071/3072/3073. Scan every weight-scale tensor.",
+      "metric": "Lower microseconds from activation preparation through MoE combine, charging scale conversion at measured reuse. Report setup and mode-specific dispatch.",
+      "gate": "Require exact paired scale duplication and inverse swizzle for bytes 114 through 131. Exclude any tensor with other scales from the primary comparison. Test fallback separately. Gate activation, layer, logit and quality error separately.",
+      "reject": "Reject the primary claim if any required weight scale falls outside the exact range or a quality check fails. Report any fallback separately.",
+      "boundary": "Only UE8M0 bytes 114 through 131 preserve ordinary power-of-two scales through the shifted conversion. Scan weights first and trace dispatch because modes 1 and 2 also change kernel eligibility.",
+      "source": "crates/ds-cuda/csrc/ds_quant_gemm.cu#L4491",
+      "evidence": "code",
+      "prior": "Modes 0, 1 and 2 already control MoE activation precision. The shifted scale range is a source comment. No checkpoint-wide audit or matched quality comparison was located. The reported FP4 draft-head failure tested a different path.",
+      "refs": [
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L4468",
+        "crates/ds-cuda/csrc/ds_quant_gemm.cu#L4491",
+        "crates/ds-cuda/csrc/ds_cublaslt.cu#L653",
+        "README.md#L216"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}

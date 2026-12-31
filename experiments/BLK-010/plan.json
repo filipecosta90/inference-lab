@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-010",
+  "status": "planned",
+  "hypothesis": "Partial matches waste link bandwidth and GPU pages.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.validate_manifest experiments/BLK-010/plan.json",
+    "python3 -m scripts.memory search 'BLK-010 Bound partial snapshot uploads prior findings failures'"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-010 Bound partial snapshot uploads prior findings failures",
+    "reason": "Shared history unavailable. Query planned before execution."
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Compare live page bytes, ring, compressor and speculative state with whole upload. Check divergent continuation and ensure omitted pages cannot be read as valid.",
+    "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Record traces separately under docs/experiment-protocol.md"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Prepare the fixture and harness for the primary workload. Pin both builds and record exact run commands before execution.",
+  "design": {
+    "scope": "Planning only. Commands validate metadata and search history. They do not execute the trial.",
+    "trial": {
+      "title": "Bound partial snapshot uploads",
+      "kind": "comparison",
+      "baseline": "Read and upload the whole selected parked snapshot",
+      "candidate": "Keep the full host read and upload only pages needed for a validated partial restore into a transient slot",
+      "workload": "Primary 8192-token match in a 131072-token parked snapshot. Include exact hits and partial matches straddling 256 compressed rows per source, with identical disk reads.",
+      "metric": "Lower wall milliseconds from restore lookup through usable state after replay. Report H2D bytes, retained pages and subsequent longer-hit costs.",
+      "gate": "Compare live page bytes, ring, compressor and speculative state with whole upload. Check divergent continuation and ensure omitted pages cannot be read as valid.",
+      "reject": "Keep promotion choices fixed and never advertise a truncated snapshot as complete. Reject if later recomputation offsets savings.",
+      "boundary": "Promotion allocates pages from full payload comp_lens. Limit uploads by validated per-source coverage and avoid registering a full-length snapshot for a truncated restore.",
+      "source": "crates/ds-engine/src/model/prefix_cache.rs#L2157",
+      "evidence": "code",
+      "prior": "A script exercises partial replay, while promotion derives the upload page count from the stored compressed lengths. No bounded-upload comparison preserving replay state was located.",
+      "refs": [
+        "scripts/bench_kvpark.py#L185",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2157",
+        "crates/ds-engine/src/model/prefix_cache.rs#L2203"
+      ],
+      "protocol": "docs/experiment-protocol.md",
+      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+    }
+  }
+}
