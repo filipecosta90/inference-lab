@@ -1,0 +1,19 @@
+{
+  "id": "blk015-m6-10",
+  "experiment_id": "BLK-015",
+  "git_commit": "c5092d970eb361d2718f9c9402d672f5a811caff",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/c5092d970eb361d2718f9c9402d672f5a811caff",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-10/manifest.json",
+      "sha256": "d0f923a461871fdc717593f8f02e88d2d0188a2aa6875e5162c79b5ac3ca7859"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-10/raw.json.gz",
+      "sha256": "c059dd182b0fdcfd31add2e5142a40100158d318022cd5517e2515d46eef48e3"
+    }
+  ],
+  "text": "Apple M6 CPU 192 ring prefix restore native snapshot layout. Primary 1.075x but first order bias. Same-tenant and second-token misses at 23 slots failed A/A. No promotion. Balance ABBA within each process.",
+  "schema_version": 1,
+  "author": "codex"
+}
