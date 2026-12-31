@@ -9,6 +9,7 @@ from statistics import median
 
 from scripts.blk015 import ARMS, ROOT, run, schedule, sha, summary, write_json
 from scripts.check_restore_patches import ENGINE, prepare_current
+from scripts.native_restore import BASE, CANDIDATE, prepare_native
 from scripts.validate_manifest import validate
 from scripts.verify_blk015 import read_archive, require
 
@@ -121,13 +122,13 @@ def collect(worker, output, cases, mode):
         print(stage, "complete", flush=True)
 
 
-def analyze(raw):
+def analyze(raw, revision=ENGINE):
     hashes = json.loads(raw["checksums.json"])
     require(hashes == {k: sha(v.encode()) for k, v in raw.items() if k != "checksums.json"},
             "raw checksum mismatch")
     data = {k: json.loads(raw[k]) for k in hashes}
     ctx = data.pop("context.json")
-    require(ctx["mode"] == "paired" and ctx["upstream"] == ENGINE and ctx["cases"] == CASES
+    require(ctx["mode"] == "paired" and ctx["upstream"] == revision and ctx["cases"] == CASES
             and not ctx["dirty"], "unverified source")
     for i, query in enumerate(QUERIES):
         name = f"memory-{i}.json"
@@ -177,16 +178,20 @@ def verify_run(folder):
                 "memory-1.json", "system.txt", "checks.json", "billing.json"}
     require(required == {a["path"] for a in doc["artifacts"]}, "missing artifacts")
     raw = read_archive(folder / "raw.json.gz")
-    results = analyze(raw)
+    native = doc["upstream_commit"] == BASE
+    revision = BASE if native else ENGINE
+    results = analyze(raw, revision)
     ctx = json.loads(raw["context.json"])
-    require(doc["upstream_commit"] == ENGINE and doc["experiment_id"] == "BLK-015"
-            and doc["lab_commit"] == doc["candidate_commit"] == doc["baseline_commit"]
-            == ctx["lab_commit"] and doc["design"]["binary"] == ctx["binary_sha256"],
+    require(doc["upstream_commit"] == revision and doc["experiment_id"] == "BLK-015"
+            and doc["baseline_commit"] == (BASE if native else ctx["lab_commit"])
+            and doc["candidate_commit"] == (CANDIDATE if native else ctx["lab_commit"])
+            and doc["lab_commit"] == ctx["lab_commit"] and doc["design"]["binary"] == ctx["binary_sha256"],
             "source mismatch")
     for name in ("context.json", "memory-0.json", "memory-1.json"):
         require(raw[name] == (folder / name).read_text(), "context mismatch")
-    patch = folder.parent / "m6-08/winner.patch"
-    require(sha(patch.read_bytes()) == doc["design"]["patch_sha256"], "patch mismatch")
+    if not native:
+        patch = folder.parent / "m6-08/winner.patch"
+        require(sha(patch.read_bytes()) == doc["design"]["patch_sha256"], "patch mismatch")
     prior = json.loads(raw["memory-0.json"])
     require([r["id"] for r in prior["records"]] == doc["memory_search"]["evidence_ids"],
             "wrong history")
@@ -204,6 +209,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     parser.add_argument("--mode", choices=["check", "paired"], default="check")
+    parser.add_argument("--native", action="store_true", help="Use the PR selector and full snapshot layout")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
@@ -213,10 +219,11 @@ def main():
             failures = [case for case, stats in cases.items() if not stats["passed"]]
             print(stage, len(cases), "verified, failed gates", failures)
         return
-    run(args, args.output, cases=CASES, queries=QUERIES, series=collect, setup=prepare_current)
+    run(args, args.output, cases=CASES, queries=QUERIES, series=collect,
+        setup=prepare_native if args.native else prepare_current)
     if args.mode == "paired":
         raw = {p.name: p.read_text() for p in sorted(args.output.iterdir())}
-        result = analyze(raw)
+        result = analyze(raw, BASE if args.native else ENGINE)
         (args.output / "raw.json.gz").write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
         write_json(args.output / "summary.json", result)
 
