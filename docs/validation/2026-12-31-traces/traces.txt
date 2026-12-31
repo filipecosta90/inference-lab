@@ -1,0 +1,5 @@
+nested64 verified 468 evictions, 64 survivors, peak logical bytes 2268234464
+nested8 verified 496 evictions, 8 survivors, peak logical bytes 283942268
+nested32 verified 484 evictions, 32 survivors, peak logical bytes 1134455432
+disjoint64 verified 468 evictions, 64 survivors, peak logical bytes 2280639284
+protected64 verified 468 evictions, 64 survivors, peak logical bytes 2268051124
