@@ -2,6 +2,7 @@
 
 import argparse
 from fractions import Fraction
+from functools import partial
 import gzip
 import json
 from pathlib import Path
@@ -9,7 +10,7 @@ from statistics import median
 
 from scripts.blk015 import ARMS, ROOT, run, schedule, sha, summary, write_json
 from scripts.check_restore_patches import ENGINE, prepare_current
-from scripts.native_restore import BASE, CANDIDATE, prepare_native
+from scripts.native_restore import BASE, CANDIDATE, prepare_balanced, prepare_native
 from scripts.validate_manifest import validate
 from scripts.verify_blk015 import read_archive, require
 
@@ -101,12 +102,14 @@ def check_state(row, case):
     require(row["batch"] == batch, "wrong batch")
 
 
-def order_for(stage, arms):
+def order_for(stage, arms, balanced=False):
     order = "ax" if stage == "noise" else "ab"
-    return order if arms == ARMS else order[::-1]
+    if arms != ARMS:
+        order = order[::-1]
+    return order + order[::-1] if balanced else order
 
 
-def collect(worker, output, cases, mode):
+def collect(worker, output, cases, mode, *, balanced=False):
     for case in cases:
         row = worker("occupancy:" + case, "check")
         write_json(output / f"{case}.json", row)
@@ -117,12 +120,12 @@ def collect(worker, output, cases, mode):
     for stage, names in STAGES.items():
         for case in names:
             for i, arms in enumerate(schedule(10)):
-                row = worker("occupancy:" + case, order_for(stage, arms))
+                row = worker("occupancy:" + case, order_for(stage, arms, balanced))
                 write_json(output / f"{stage}-{case}-{i}.json", row)
         print(stage, "complete", flush=True)
 
 
-def analyze(raw, revision=ENGINE):
+def analyze(raw, revision=ENGINE, *, balanced=False):
     hashes = json.loads(raw["checksums.json"])
     require(hashes == {k: sha(v.encode()) for k, v in raw.items() if k != "checksums.json"},
             "raw checksum mismatch")
@@ -148,10 +151,13 @@ def analyze(raw, revision=ENGINE):
                 require(key in data, "missing pair")
                 row = data.pop(key)
                 samples = row["samples"]
-                require(row == dict(ref, samples=samples, order=order_for(stage, arms)),
+                require(row == dict(ref, samples=samples, order=order_for(stage, arms, balanced)),
                         "state or order mismatch")
                 require(len(samples) == 2 and all(len(s) == 30 and all(type(t) is int and t > 0
                         for t in s) for s in samples), "invalid timings")
+                if balanced:
+                    # Each block gives each arm one first and one second position.
+                    samples = [[(a + b) / 2 for a, b in zip(s[::2], s[1::2])] for s in samples]
                 pairs.append({arm: median(s) / ref["batch"] for arm, s in zip(ARMS, samples)})
             ratios = [p["baseline"] / p["candidate"] for p in pairs]
             ab = median(r for r, arms in zip(ratios, schedule(10)) if arms == ARMS)
@@ -180,7 +186,7 @@ def verify_run(folder):
     raw = read_archive(folder / "raw.json.gz")
     native = doc["upstream_commit"] == BASE
     revision = BASE if native else ENGINE
-    results = analyze(raw, revision)
+    results = analyze(raw, revision, balanced=doc["design"].get("order") == "balanced")
     ctx = json.loads(raw["context.json"])
     require(doc["upstream_commit"] == revision and doc["experiment_id"] == "BLK-015"
             and doc["baseline_commit"] == (BASE if native else ctx["lab_commit"])
@@ -209,7 +215,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     parser.add_argument("--mode", choices=["check", "paired"], default="check")
-    parser.add_argument("--native", action="store_true", help="Use the PR selector and full snapshot layout")
+    layout = parser.add_mutually_exclusive_group()
+    layout.add_argument("--balanced", action="store_true", help="Native layout with ABBA or BAAB blocks")
+    layout.add_argument("--native", action="store_true", help="Use the PR selector and full snapshot layout")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
@@ -219,11 +227,14 @@ def main():
             failures = [case for case, stats in cases.items() if not stats["passed"]]
             print(stage, len(cases), "verified, failed gates", failures)
         return
-    run(args, args.output, cases=CASES, queries=QUERIES, series=collect,
-        setup=prepare_native if args.native else prepare_current)
+    setup = prepare_native if args.native else prepare_current
+    if args.balanced:
+        setup = prepare_balanced
+    run(args, args.output, cases=CASES, queries=QUERIES,
+        series=partial(collect, balanced=args.balanced), setup=setup)
     if args.mode == "paired":
         raw = {p.name: p.read_text() for p in sorted(args.output.iterdir())}
-        result = analyze(raw, BASE if args.native else ENGINE)
+        result = analyze(raw, BASE if args.native or args.balanced else ENGINE, balanced=args.balanced)
         (args.output / "raw.json.gz").write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
         write_json(args.output / "summary.json", result)
 

@@ -79,3 +79,13 @@ if __name__ == "__main__":
         cargo = shutil.which("cargo") or Path.home() / ".cargo/bin/cargo"
         subprocess.run([cargo, "test", "--lib", "--release", "--offline", "--locked", "--",
                         "lookup::prune", "prefix_policy::tests"], cwd=crate, check=True)
+
+
+def prepare_balanced(repo, crate):
+    """Use alternating AB and BA batches without changing either selector."""
+    revision = prepare_native(repo, crate)
+    path = crate / "src/lookup/prune/occupancy.rs"
+    source = once(path.read_text(), '"ab" | "ba" | "ax" | "xa"', '"abba" | "baab" | "axxa" | "xaax"')
+    path.write_text(once(source, 'for j in [first, 1 - first] {',
+                         'let leading = first ^ (i % 2);\n            for j in [leading, 1 - leading] {'))
+    return revision
