@@ -21,10 +21,16 @@ impl Cache {
         include!("../restore_perfect.rs")
     }
 
+    fn winner(&self, prompt: PrefixView<'_>) -> Decision {
+        let prompt_tokens = prompt.tokens;
+        include!("../restore_winner.rs")
+    }
+
     fn check(&self, prompt: PrefixView<'_>) -> Decision {
         let expected = self.scan(prompt);
         assert_eq!(self.bounds(prompt), expected);
         assert_eq!(self.perfect(prompt), expected);
+        assert_eq!(self.winner(prompt), expected);
         expected
     }
 }
@@ -39,6 +45,7 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
         "tie" | "odd" => fixture("late"),
         "tenant" | "tenants" | "turns" => fixture("lengths"),
         "tenantmiss" => fixture("first"),
+        "rounds" | "staggered" | "small" => fixture("lengths"),
         "branches" | "sparse" | "repeat" => fixture("lengths"),
         _ => fixture(name),
     };
@@ -90,6 +97,22 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
                 }
             }
         }
+        "rounds" | "staggered" | "small" => {
+            if name == "small" {
+                slots.truncate(8);
+            }
+            for (i, snap) in slots.iter_mut().enumerate() {
+                let k = if name == "staggered" {
+                    (i * 29 + 23) % 64
+                } else {
+                    (i * 11 + 57) % 64
+                };
+                snap.prefix_tokens = tokens[..(4096 + 384 * k)].to_vec();
+                if (i % 3 == 0) == (name == "staggered") {
+                    snap.prefix_tokens[2048] = 33000 + i as u32;
+                }
+            }
+        }
         "middle" => slots.swap(0, 32),
         "last" => slots.swap(0, 63),
         "near" => {
@@ -128,6 +151,7 @@ pub fn probe(case: &str, arm: &str) {
         // Use the same indirect call boundary for all arms, including the baseline.
         let run = match (arm, kind) {
             ("baseline", _) => Cache::scan,
+            ("candidate", "winner") => Cache::winner,
             ("candidate", "bounds") => Cache::bounds,
             ("candidate", "perfect") => Cache::perfect,
             _ => panic!("invalid path"),

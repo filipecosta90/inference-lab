@@ -36,10 +36,18 @@ FAMILIES += ("tenant","tenants","turns","tenantmiss")
 PRUNE_CASES = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
 
 
+WINNER_QUERIES = (
+    "BLK-015 Apple M6 CPU prune only on new winner restore same tenant miss regressions",
+    "BLK-015 exact tie strict replay L1 partial restore CPU lookup",
+)
+WINNER_CASES = {"winner-" + name: 8 if name == "small" else 64
+                for name in (*FAMILIES, "rounds", "staggered", "small")}
+
+
 def check(row, case, arm, oracle=None):
     require(row["case"] == case and row["arm"] == arm, "wrong case or arm")
     decision = row["decision"]
-    require(len(decision) == 4 and type(decision[0]) is int and -1 <= decision[0] < 64
+    require(len(decision) == 4 and type(decision[0]) is int and -1 <= decision[0] < WINNER_CASES.get(case, 64)
             and type(decision[1]) is int and 0 <= decision[1] < 32768
             and all(type(b) is bool for b in decision[2:]), "invalid decision")
     if case.startswith("save-"):
@@ -57,7 +65,7 @@ def check(row, case, arm, oracle=None):
 
 def collect(worker, output, cases, mode):
     def sample(case, arm, label, oracle=None):
-        row = worker(("probe:" if case in PRUNE_CASES else "lookup:") + case, arm)
+        row = worker(("probe:" if case in PRUNE_CASES or case in WINNER_CASES else "lookup:") + case, arm)
         write_json(output / f"{case}-{label}.json", row)
         check(row, case, arm, oracle)
         return row
@@ -84,7 +92,10 @@ def analyze(raw, cases=CASES):
             and ctx["upstream"] == AUDITED, "source or case mismatch")
     orders = schedule(2 if ctx["mode"] == "pilot" else 10)
     require(data.pop("schedule.json") == [list(pair) for pair in orders], "wrong order")
-    for i, query in enumerate(PRUNE_QUERIES if cases in (PRUNE_CASES, INITIAL_PRUNE, REVISED_PRUNE) else QUERIES):
+    queries = PRUNE_QUERIES if cases in (PRUNE_CASES, INITIAL_PRUNE, REVISED_PRUNE) else QUERIES
+    if cases == WINNER_CASES:
+        queries = WINNER_QUERIES
+    for i, query in enumerate(queries):
         name = f"memory-{i}.json"
         require(data.pop(name)["query"] == query and digests[name] == ctx["memory_searches"][i],
                 "wrong history")
@@ -155,7 +166,9 @@ def main():
     parser.add_argument("--mode", choices=["check", "pilot", "paired"], default="check")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--verify", type=Path)
-    parser.add_argument("--prune", action="store_true", help="Compare L1 restore early-out policies")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--winner", action="store_true", help="Prune only after selecting a better match")
+    options.add_argument("--prune", action="store_true", help="Compare L1 restore early-out policies")
     args = parser.parse_args()
     if args.verify:
         print("Verified", len(verify_run(args.verify)), "lookup cases")
@@ -163,6 +176,8 @@ def main():
     if not args.output:
         parser.error("--output requires a new directory")
     cases, queries = (PRUNE_CASES, PRUNE_QUERIES) if args.prune else (CASES, QUERIES)
+    if args.winner:
+        cases, queries = WINNER_CASES, WINNER_QUERIES
     run(args, args.output, cases=cases, queries=queries, series=collect)
     if args.mode != "check":
         raw = {p.name: p.read_text() for p in sorted(args.output.iterdir())}

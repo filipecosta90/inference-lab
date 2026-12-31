@@ -58,6 +58,24 @@ def once(text, anchor, replacement):
 
 def modify(loop, policy):
     win = "                best_enc_replay = enc_replay;\n"
+    if policy == "winner":
+        loop = once(loop, "        for (i, snap) in self.prefix_cache.iter().enumerate() {",
+                    """        let mut next = 0;
+        while let Some(snap) = self.prefix_cache.get(next) {
+            let i = next;
+            next += 1;""")
+        return once(loop, win, win + """
+                // Only an exact match can displace an equal-length partial match.
+                // Skip consecutive snapshots that cannot improve the selection.
+                let min_len = cand_len + usize::from(is_exact);
+                while self
+                    .prefix_cache
+                    .get(next)
+                    .is_some_and(|s| s.prefix_tokens.len() < min_len)
+                {
+                    next += 1;
+                }
+""")
     if policy == "perfect":
         return once(loop, win, win + """                // Only a longer prefix or an exact tie could improve the selection.
                 if is_exact && cand_len == max_strict {
@@ -80,7 +98,7 @@ def modify(loop, policy):
 
 def emit(src, loop):
     body = "{\n" + loop + "(best_idx, best_len, best_exact, best_enc_replay)\n}\n"
-    for policy in ("scan", *POLICIES):
+    for policy in ("scan", "winner", *POLICIES):
         code = body if policy == "scan" else modify(body, policy)
         (src / f"restore_{policy}.rs").write_text(code)
     # Keep the original shared() method intact for comparison in the same binary.
@@ -115,7 +133,7 @@ def patch(repo, policy):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("policy", choices=POLICIES)
+    parser.add_argument("policy", choices=(*POLICIES, "winner"))
     parser.add_argument("--upstream", type=Path, default=Path(".cache/upstream"))
     args = parser.parse_args()
     print(patch(args.upstream, args.policy), end="")
