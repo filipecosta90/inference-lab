@@ -22,9 +22,32 @@ FILTERED = """    /// Skip snapshots shorter than the minimum useful length befo
         }
         longest_common_prefix(self.tokens, other.tokens).min(divergence(self.images, other.images))
     }"""
-WRAPPER = """    pub(crate) fn shared(self, other: Self) -> usize {
+WRAPPER = """    #[inline]
+    pub(crate) fn shared(self, other: Self) -> usize {
         self.shared_if_long_enough(other, 0)
     }"""
+
+
+TEST = """    #[test]
+    fn restore_length_cutoff_keeps_exact_ties_eligible() {
+        let prompt = PrefixView {
+            tokens: &[1; 257],
+            images: &[],
+            salt: Some("a"),
+        };
+        let candidate = prompt.through(128);
+        // An exact tie beats a partial match. After an exact hit it cannot win.
+        assert_eq!(candidate.shared_if_long_enough(prompt, 128), 128);
+        assert_eq!(candidate.shared_if_long_enough(prompt, 129), 0);
+        let other = PrefixView {
+            salt: Some("b"),
+            ..prompt
+        };
+        assert_eq!(candidate.shared_if_long_enough(other, 128), 0);
+        assert_eq!(candidate.shared(prompt), 128);
+    }
+
+"""
 
 
 def once(text, anchor, replacement):
@@ -62,7 +85,9 @@ def emit(src, loop):
         (src / f"restore_{policy}.rs").write_text(code)
     # Keep the original shared() method intact for comparison in the same binary.
     policy = src / "prefix_policy.rs"
-    policy.write_text(once(policy.read_text(), SHARED, SHARED + "\n\n" + FILTERED))
+    if policy.read_text().count(SHARED) != 1:
+        raise ValueError("Unexpected shared prefix implementation")
+    (src / "restore_helper.rs").write_text("impl PrefixView<'_> {\n" + FILTERED + "\n}\n")
 
 
 def patch(repo, policy):
@@ -82,7 +107,9 @@ def patch(repo, policy):
         original = source(ENGINE, POLICY)
         if original != source(AUDITED, POLICY):
             raise ValueError("Prefix policy changed")
-        result += diff(POLICY, original, once(original, SHARED, WRAPPER + "\n\n" + FILTERED))
+        updated = once(original, SHARED, WRAPPER + "\n\n" + FILTERED)
+        anchor = "    #[test]\n    fn compute_shorter_ancestors_isolates_salts()"
+        result += diff(POLICY, original, once(updated, anchor, TEST + anchor))
     return result
 
 

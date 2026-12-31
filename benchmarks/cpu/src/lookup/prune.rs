@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //! BLK-015. Compare the exact L1 scan with two isolated early-out rules.
 use super::*;
+use crate::prefix_policy::longest_common_prefix;
+
+include!("../restore_helper.rs");
 
 impl Cache {
     fn scan(&self, prompt: PrefixView<'_>) -> Decision {
