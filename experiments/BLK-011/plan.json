@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Require identical token IDs and stop reason to non-speculative greedy decoding. Check rollback state and log proposed versus accepted widths on held-out traces.",
+    "reference": "Require identical token IDs and stop reason to non-speculative greedy decoding. Check rollback state and log proposed versus accepted widths on held-out traces. Force first, middle and last rejection plus EOS and cap stops within a draft. Match live KV, position, DSpark window and next step to greedy replay of the committed prefix.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -59,7 +59,7 @@
       "candidate": "Rank eligible widths by estimated committed tokens per measured verification time using prior steps only",
       "workload": "Primary B=1 greedy rewrite with alternating copied spans and edit hunks, 3072 output cap. Include exact and unrelated predictions. Reset the existing 5/15/31 controller for each trace.",
       "metric": "Lower decode milliseconds per additional committed token from first token through last, charging proposal, verification, rollback and controller updates. Require at least two committed tokens for this metric and report shorter completions separately.",
-      "gate": "Require identical token IDs and stop reason to non-speculative greedy decoding. Check rollback state and log proposed versus accepted widths on held-out traces.",
+      "gate": "Require identical token IDs and stop reason to non-speculative greedy decoding. Check rollback state and log proposed versus accepted widths on held-out traces. Force first, middle and last rejection plus EOS and cap stops within a draft. Match live KV, position, DSpark window and next step to greedy replay of the committed prefix.",
       "reject": "Count rejected drafts and rollback. Reject if tokens per step rise but committed tokens per second fall.",
       "boundary": "Greedy single-stream copy already adapts through widths 5, 15 and 31. Compare the largest allowed width with one chosen from measured verification cost and acceptance by depth.",
       "source": "crates/ds-engine/src/dspark_control.rs#L912",
@@ -72,7 +72,7 @@
         "crates/ds-engine/src/scheduler.rs#L6748"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

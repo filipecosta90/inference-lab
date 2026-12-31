@@ -57,7 +57,7 @@
       "kind": "comparison",
       "baseline": "Hopper cuBLASLt FP8 with tensor scales",
       "candidate": "CUTLASS Hopper FP8 with the same represented inputs, scalar scales, output and epilogue",
-      "workload": "Primary NT E4M3 GEMM M=128, N=2304, K=5120 with identical tensor scales. Sweep M=1,16,64,256 and reverse N,K for W2. Use tensor scales of one and bounded normal inputs for the primary case, then non-unit powers of two.",
+      "workload": "Primary NT E4M3 GEMM M=128, N=2304, K=5120 with identical tensor scales. Sweep M=1,16,64,256 and reverse N,K for W2. Use tensor scales of one and bounded normal inputs for the primary case, then non-unit powers of two. Include distinct non-unit operand scales. Freeze physical strides, alignment, output type, accumulator, scale direction and setup amortization.",
       "metric": "Lower microseconds from common input layout through finished output, including required packing and scale transforms. Isolate tuning cost.",
       "gate": "Compare against FP64 dots on decoded inputs under frozen error limits. Reject unmatched scales or hidden fallbacks. Treat checkpoint block scaling separately.",
       "reject": "Charge repacking and workspace. Reject unmatched scale partitions or gains confined to warmed GEMM alone.",
@@ -71,7 +71,7 @@
         "crates/ds-cuda/build.rs#L70"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

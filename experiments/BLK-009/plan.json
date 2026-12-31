@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Require exactly one output per scheduled slot with identical positions, selected rows and token ownership. Check for starvation and compare logits with the existing scheduler.",
+    "reference": "Require exactly one output per scheduled slot with identical positions, selected rows and token ownership. Check for starvation and compare logits with the existing scheduler. Freeze membership before sorting. Assert identical scheduled slot sets each step even with recycled pages, stale hints and cross-rank page ID collisions. Forbid deferred admission.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -59,7 +59,7 @@
       "candidate": "Stable secondary grouping by an additional shared physical page within eligible groups",
       "workload": "Primary C=128 decode with eight interleaved branches sharing page zero and four additional pages within each branch. Include fully shared and disjoint controls over 128 steps. Keep index cascade enabled in both arms.",
       "metric": "Lower wall milliseconds per decode step from grouping through restored request order and output readiness. Include queue delay and regrouping.",
-      "gate": "Require exactly one output per scheduled slot with identical positions, selected rows and token ownership. Check for starvation and compare logits with the existing scheduler.",
+      "gate": "Require exactly one output per scheduled slot with identical positions, selected rows and token ownership. Check for starvation and compare logits with the existing scheduler. Freeze membership before sorting. Assert identical scheduled slot sets each step even with recycled pages, stale hints and cross-rank page ID collisions. Forbid deferred admission.",
       "reject": "Reject if grouping overhead or waiting cancels the device gain. Include divergent branches and deadline misses.",
       "boundary": "slot_prefix_group_id reads a rank-aware page-zero identifier without worker calls. Publish deeper keys on mapping changes and keep them advisory so stale hints cannot authorize KV reuse.",
       "source": "crates/ds-engine/src/model/mod.rs#L5886",
@@ -71,7 +71,7 @@
         "crates/ds-engine/src/model/paged_kv.rs#L1060"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

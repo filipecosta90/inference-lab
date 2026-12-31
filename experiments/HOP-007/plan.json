@@ -57,7 +57,7 @@
       "kind": "comparison",
       "baseline": "Eager launch of one fixed decode schedule",
       "candidate": "Replay that exact schedule on SM90 with persistent buffers",
-      "workload": "Primary B=1 resident decode over 128 fixed steps. Repeat at B=6 and 16 with changed inputs at stable addresses and a separate shape-change test.",
+      "workload": "Primary B=1 resident decode over 128 fixed steps. Repeat at B=6 and 16 with changed inputs at stable addresses and a separate shape-change test. Clear graph caches after warmup. Estimate break-even from paired cumulative times and report if unreached by step 128.",
       "metric": "Lower host wall microseconds per completed step. Divide one capture and instantiation plus all 128 updates, launches and completed steps by 128. Report warm replay and break-even count separately.",
       "gate": "Require the same work, deterministic tokens and KV state as eager. Reject stale reads, invalid buffer lifetimes and unintended recapture.",
       "reject": "Account for captures, misses and recaptures. Reject if total time including setup does not improve.",
@@ -72,7 +72,7 @@
         "README.md#L219"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

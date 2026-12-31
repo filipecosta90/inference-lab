@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Require exact winning IDs and tie rules against exhaustive BF16 scoring on every row. Reject uncertified selections and verify fallback outside eligibility. Agree on one decision across every shard before graph launch, including a coordinated fallback on any workspace failure. Charge coordination time.",
+    "reference": "Require exact winning IDs and tie rules against exhaustive BF16 scoring on every row. Reject uncertified selections and verify fallback outside eligibility. Agree on one decision across every shard before graph launch, including a coordinated fallback on any workspace failure. Charge coordination time. Inject single-shard workspace failure and survivor overflow separately. Check graph selection on every rank and global ties.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -59,7 +59,7 @@
       "candidate": "Use lagged shard survivor costs to bypass the certified path for expensive batches and run the full BF16 head",
       "workload": "Primary sharded greedy M=8 over captured hidden states. Include M=1/16/17, tiny logit margins, tied winners, candidate overflow and unavailable workspace.",
       "metric": "Lower microseconds from normalized hidden states through global winning token, including policy, refinement, shard merge and fallback.",
-      "gate": "Require exact winning IDs and tie rules against exhaustive BF16 scoring on every row. Reject uncertified selections and verify fallback outside eligibility. Agree on one decision across every shard before graph launch, including a coordinated fallback on any workspace failure. Charge coordination time.",
+      "gate": "Require exact winning IDs and tie rules against exhaustive BF16 scoring on every row. Reject uncertified selections and verify fallback outside eligibility. Agree on one decision across every shard before graph launch, including a coordinated fallback on any workspace failure. Charge coordination time. Inject single-shard workspace failure and survivor overflow separately. Check graph selection on every rank and global ties.",
       "reject": "Charge telemetry and graph changes. Reject if no eligible path changes or exact token selection differs.",
       "boundary": "Sharded progressive selection permits stochastic sampling under additional gates. Start with eligible unmasked greedy batches up to 16 and test bypass decisions while preserving exact refinement and overflow fallback.",
       "source": "crates/ds-engine/src/model/dp_attn.rs#L4313",
@@ -74,7 +74,7 @@
         "crates/ds-cuda/csrc/ds_p2p.cu#L4752"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

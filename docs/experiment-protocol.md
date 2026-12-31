@@ -96,19 +96,30 @@ outstanding. No performance result or compute authorization follows from a plan.
   transfers at the stated boundary. For HOP-007 count setup once per sequence.
   Replay a fixed trace per CPU trial and time all mutations. Correctness matrices
   require full coverage of declared cases, with no speed threshold.
-- Use the process median for repeated latency samples, and the complete trace
-  endpoint for serving. Report every sample, failures and timeouts. Compute the
-  median of paired speed ratios, baseline divided by candidate latency or candidate
-  divided by baseline throughput. Use a two-sided 95% percentile bootstrap over
-  whole pairs with 10,000 resamples and seed 17. Require a lower bound above 1.05
-  on the primary case. For protected controls the lower bound must be at least
-  1/1.02 for latency or 0.98 for throughput. Exclude empty, unsupported and
-  fallback-only correctness cases from speed ratios. Protect the
-  specified control cases and end-to-end decode latency for integrated changes.
-  Multiple candidates are exploratory until one is frozen on separate traces.
-  A failed request or zero denominator invalidates a win. Preserve failures and
-  incomplete runs. Report uncertain intervals as inconclusive without optional
-  stopping. These thresholds are lab design choices.
+- Use the process median for repeated latency samples and the complete trace
+  endpoint for serving. Report every sample, failure and timeout. For each pair
+  divide baseline by candidate latency or candidate by baseline throughput.
+  Report the median of the ten ratios. For the interval use the second smallest
+  and second largest ratios. For independent identically distributed pairs this
+  covers the population median with probability at least
+  `1 − 2 × (1 + 10) / 1024 = 97.8515625%`. Each tail misses only if at most one
+  observation lands on its side of the median. Ties make this conservative.
+- Limit inference to the fixed workload and hardware. Reset state between arms.
+  In a separate pilot check order effects, drift, carryover and serial dependence.
+  Balanced order requires the same ratio distribution in either order. If these
+  assumptions are implausible, redesign before confirmation. If they fail during
+  confirmation, publish the samples without a win claim.
+- Freeze the primary workload and enumerate protected controls before sampling.
+  Require a lower endpoint strictly above 1.05 for the primary and at least
+  1/1.02 for latency or 0.98 for throughput on **every** protected control.
+  Protect the specified control cases and end-to-end decode latency for integrated
+  changes. An unavailable required control leaves the claim incomplete. Exclude
+  empty, unsupported and fallback-only correctness cases from speed ratios.
+  A failed request or nonpositive endpoint invalidates a win. Preserve failures
+  and incomplete runs. Report uncertain intervals as inconclusive without optional
+  stopping. These intervals apply per case. Selection across candidates or plans
+  remains exploratory until separately confirmed with a frozen choice on fresh
+  held-out data. These thresholds are lab design choices.
 - Capture Nsight Systems timelines and separate Nsight Compute passes for the
   suspected limiter. Include copy counts and bytes, launch gaps, rank waits,
   cache state and spills where relevant. Use perf for CPU time and page faults.
@@ -116,6 +127,12 @@ outstanding. No performance result or compute authorization follows from a plan.
   samples from primary timings. Save both favorable and negative findings.
 
 ### Numerical and state gates
+
+Before tuning, list each conversion with its input and output types, scale
+layout and direction, rounding, saturation, exceptional values, accumulator,
+reduction order and independent oracle. Test upstream UE8M0 byte 255 mapping to
+zero separately from standard E8M0 NaN semantics. Reject unrepresentable
+intermediates even if each component decodes successfully.
 
 Require exact token and slot ownership, byte-preserving transport and explicitly
 lossless conversions. Freeze per-stage absolute and relative tolerances, rounding,

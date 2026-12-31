@@ -78,8 +78,9 @@ The [26-experiment map](experiments/README.md) connects 16 original Blackwell
 and 10 Hopper designs to the author's benchmarks, negative results and code.
 Each ID links to a manifest with the proposed comparison, primary workload,
 measurement boundary and correctness checks. Start with the
-[prior trials and decision rules](docs/experiment-protocol.md). The
-[design review](docs/plan-review.md) is still open.
+[prior trials and decision rules](docs/experiment-protocol.md). All 23 Astra 6.3
+reviewers [agreed on the revised plans](docs/plan-review.md). Execution and
+performance validation remain pending.
 
 | ID | Experiment | State |
 | --- | --- | --- |

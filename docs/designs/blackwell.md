@@ -162,11 +162,10 @@ and the complete count histogram. Include zero-route experts and output tails.
 Prepare ten independent matched process pairs per fixed case, balanced randomized
 order, 20 initial warmups and 30 timing samples per process. An untimed stability
 pilot must settle warmup before freezing the protocol. Save all samples and use
-paired process medians, not 300 correlated samples as independent trials. Proposed
-promotion: 95% bootstrap lower bound for baseline/candidate latency ratio >1.05 on
-a preregistered primary workload, with no >2% regression on protected cases; noisy
-or underpowered cases remain inconclusive. Freeze primary/protected cases and error
-budgets before tuning; they are not settled by this preparatory design.
+paired process medians. Apply the [shared decision rules](../experiment-protocol.md#controls-and-timing).
+The second smallest of ten baseline/candidate latency ratios must exceed 1.05 on
+the preregistered primary workload. Each protected latency case must reach 1/1.02
+on the same statistic. Freeze all cases and error budgets before tuning.
 
 Time quantization, routing, W13/SwiGLU, W2 and combine individually and together;
 charge conversion/scheduling costs to the full path. Profile separate runs, archive

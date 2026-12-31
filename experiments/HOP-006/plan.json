@@ -57,7 +57,7 @@
       "kind": "comparison",
       "baseline": "Host expansion to BF16 plus PCIe copy",
       "candidate": "Transfer raw MXFP8 and scales then reconstruct identical BF16 on device before the same projection",
-      "workload": "Primary B=256 PCIe Engram gather on pinned local memory with identical row IDs. Sweep B=31/32/33 and 1024, repeated and random rows, remote and pageable controls.",
+      "workload": "Primary B=256 PCIe Engram gather on pinned local memory with identical row IDs. Sweep B=31/32/33 and 1024, repeated and random rows, remote and pageable controls. Match worker counts and affinity across formats. Vary locality and pinning separately.",
       "metric": "Lower host microseconds from hash and gather through H2D, scale layout conversion and synchronized projection. Report link bytes separately.",
       "gate": "Require identical gathered row IDs, BF16 projection inputs and scale interpretation versus CPU decoding. Compare projection outputs for identical compute and trace actual dispatch around B=32.",
       "reject": "Trace gather through projection. Reject if CPU contention or unpack time erases the transfer gain.",
@@ -72,7 +72,7 @@
         "crates/ds-engine/src/model/dp_attn.rs#L359"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

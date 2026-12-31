@@ -94,6 +94,14 @@ def render(upstream=None):
     return "\n".join(lines) + "\n"
 
 
+def review_digest():
+    """Identify the exact plans, generated map and protocol reviewed together."""
+    digest = hashlib.sha256()
+    for path in [*sorted(PLANS.glob("*/plan.json")), INDEX, ROOT / "docs/experiment-protocol.md"]:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate experiments/README.md")
@@ -105,10 +113,12 @@ def main():
             INDEX.write_text(index)
         else:
             check(index == INDEX.read_text(), "Stale experiment map. Run with --write")
+        digest = review_digest()
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Cannot verify experiment map. {error}\n")
     print(f"Checked {len(EXPERIMENT_IDS)} planned experiments" +
           (" and pinned upstream evidence" if args.upstream else " (metadata only)"))
+    print(f"Review packet SHA-256 {digest}")
 
 
 if __name__ == "__main__":

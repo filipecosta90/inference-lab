@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Require matched prompt token IDs per condition, declared cache hits, identical sampling and speculation settings, and HOP-005 quality checks. Count every error and timeout.",
+    "reference": "Require matched prompt token IDs per condition, declared cache hits, identical sampling and speculation settings, and HOP-005 quality checks. Count every error and timeout. Require usage records confirming 1024 generated tokens per timed request. Treat missing counts as incomplete. Require B and C to fit the same capacity budget. No inference about half2 arm A follows from B versus C. Link HOP-009 smoke and integrated HOP-005 checks. Trace dispatch counts by expert batch size and fallback reason separately. Zero candidate dispatch leaves the treatment untested.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -55,11 +55,11 @@
     "trial": {
       "title": "H200 serving transfer",
       "kind": "comparison",
-      "baseline": "Validated H200 compatibility backend",
+      "baseline": "Validated H200 backend using HOP-003 B, fresh bounded BF16 expansion and BF16 GEMM",
       "candidate": "Enable only the winning HOP-003 tile path on the same H200 pool",
-      "workload": "Primary H200 longctx nominal 32K cold at C=16. Add seeded warm and 128K cells separately after capacity checks. Freeze prompts, temperature and top_p at 1, 1024 forced outputs and 900 s timeout. Primary comparison uses a fixed H200 rank count chosen after capacity preflight. Exclude seed requests from timed output.",
+      "workload": "Primary H200 longctx nominal 32K cold at C=16. Add seeded warm and 128K cells separately after capacity checks. Freeze prompts, temperature and top_p at 1, 1024 forced outputs and 900 s timeout. Primary comparison uses a fixed H200 rank count chosen after capacity preflight. Exclude seed requests from timed output. Disable thinking and freeze the prompt tag and actual input token IDs per condition. Verify successful seeding and tier state before warm trials.",
       "metric": "Higher completed output tokens/s from first client launch through last response or timeout. Report TTFT, TPOT, deadline goodput and total cost per arm.",
-      "gate": "Require matched prompt token IDs per condition, declared cache hits, identical sampling and speculation settings, and HOP-005 quality checks. Count every error and timeout.",
+      "gate": "Require matched prompt token IDs per condition, declared cache hits, identical sampling and speculation settings, and HOP-005 quality checks. Count every error and timeout. Require usage records confirming 1024 generated tokens per timed request. Treat missing counts as incomplete. Require B and C to fit the same capacity budget. No inference about half2 arm A follows from B versus C. Link HOP-009 smoke and integrated HOP-005 checks. Trace dispatch counts by expert batch size and fallback reason separately. Zero candidate dispatch leaves the treatment untested.",
       "reject": "Compare within hardware. Reject if errors, queueing or capacity erase gains. SM120 is a workload reference only.",
       "boundary": "Replay identical prompts across H200 backends within each cache condition. Both timed longctx arms force 1024 output tokens. Only the seed request uses a 16-token cap.",
       "source": "scripts/bench_comparable.py#L767",
@@ -73,7 +73,7 @@
         "README.md#L182"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

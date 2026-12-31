@@ -170,7 +170,7 @@
       "residency": "Start fully GPU-resident synthetic selected weights; capacity-check before allocation. Offload-inclusive cases are separate."
     },
     "falsifier": "No predictive crossover or full-MoE improvement after scheduling costs; a faster inner GEMM is insufficient.",
-    "statistics": "Ten independent paired process trials per case, balanced randomized order, 30 samples after stability-validated warmup. Proposed primary win: 95% paired bootstrap lower bound of baseline/candidate latency ratio >1.05. Protected cases must exclude >2% regression with adequate uncertainty; inconclusive cases are not promoted.",
+    "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit.",
     "unresolved": [
       "Standalone CUDA harness and exact GPU commands",
       "Actual runtime kernel dispatch evidence",
@@ -183,7 +183,7 @@
       "kind": "comparison",
       "baseline": "Current swap-AB predicate with explicit cap 256 and load mode 2",
       "candidate": "Select existing kernels using an offline cost table indexed by observed tile waste and expert counts",
-      "workload": "Primary held-out skew at M=256 with 384 resident experts, six unique routes, H=5120 and I=2304. Retain the full plan grid and uniform 64-expert controls. On the primary skew, assign five routes per token cyclically among eight hot experts and one among the remainder. Hold out hot IDs and token order.",
+      "workload": "Primary held-out skew at M=256 with 384 resident experts, six unique routes, H=5120 and I=2304. Retain the full plan grid and uniform 64-expert controls. On the primary skew, assign five routes per token cyclically among eight hot experts and one among the remainder. Hold out hot IDs and token order. Protect uniform M=256 with 384 loaded experts to hold the upstream operand swap fixed while changing skew.",
       "metric": "Lower microseconds from route analysis and quantization through combined MoE output. Include selector costs and trace each one-switch ablation in fresh processes.",
       "gate": "Match every route and checked intermediate to pinned outputs within frozen limits. Verify actual variant changes and exclude over 2% regression on protected cases.",
       "reject": "Reject if histogram handling, synchronization or extra launches consume the gain. Verify actual kernel selection.",
@@ -200,7 +200,7 @@
         "README.md#L337"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

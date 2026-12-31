@@ -57,8 +57,8 @@
       "kind": "comparison",
       "baseline": "Resident decode with two slices for B=128 through 1023 and four slices from B=1024",
       "candidate": "Freeze a topology-specific table over existing legal splits without changing expert reads",
-      "workload": "Primary four PCIe ranks with B=1024 resident decode and 5120 columns. Sweep B=128/256/512/1023/1025/4096 where feasible, holding Q8 communication and route traces fixed. Compare all legal splits on identical fixtures. Use the same graph capture rules per arm.",
-      "metric": "Lower slowest-rank microseconds from W2 readiness through final reduce-scatter join, including slice launches and waits. Verify whole-step latency.",
+      "workload": "Primary four PCIe ranks with B=1024 resident decode and 5120 columns. Sweep B=128/256/512/1023/1025/4096 where feasible, holding Q8 communication and route traces fixed. Compare all legal splits on identical fixtures. Use the same graph capture rules per arm. Protect a diverse temperature 0.6 route trace at B=4096. Record global batch and per-rank token counts. Include uneven and empty shards as correctness fixtures.",
+      "metric": "Lower slowest-rank microseconds from W2 readiness through final reduce-scatter join, including slice launches and waits. Verify whole-step latency. Start at the join immediately before the first W2 slice. Separate logical weight and scale coverage from measured L2 and DRAM traffic. Trace exposed communication to the final join.",
       "gate": "Check all 40 column blocks exactly once and compare reduced shards against the existing split under fixed Q8 error limits. Reject event races and graph reuse across incompatible schedules.",
       "reject": "Reject if additional launches or expert rereads erase gains. Hold quantization, streams and rank ordering fixed.",
       "boundary": "Resident W2 already changes two-slice splits at 256 and 512 rows and uses four slices from 1024. Keep 128-column alignment and identical graph and collective order on every rank.",
@@ -75,7 +75,7 @@
         "crates/ds-engine/src/model/dp_attn.rs#L1565"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

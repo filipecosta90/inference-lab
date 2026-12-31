@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Compare every rank to CPU sums with exact integer fixtures and frozen BF16 bounds. Verify legal algorithm selection, peer buffer capacity and fallback on non-power-of-two counts. Time only multiples of eight BF16 elements. Test unaligned tails as expected harness rejections before launching any rank.",
+    "reference": "Compare every rank to CPU sums with exact integer fixtures and frozen BF16 bounds. Verify legal algorithm selection, peer buffer capacity and fallback on non-power-of-two counts. Time only multiples of eight BF16 elements. Test unaligned tails as expected harness rejections before launching any rank. Before launch verify every rank agrees on the algorithm. Record rank mapping, peer buffer capacity and actual transport for each arm.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -57,9 +57,9 @@
       "kind": "comparison",
       "baseline": "Current size and rank predicates on the same PCIe machine",
       "candidate": "Choose legal algorithms from a frozen size-by-peer-topology table",
-      "workload": "Primary four PCIe ranks at B=6, 60 KiB BF16. Test aligned payloads around 16/32/128/256 KiB, two and three ranks, and alternate root-port layouts.",
+      "workload": "Primary four PCIe ranks at B=6, 60 KiB BF16. Test aligned payloads around 16/32/128/256 KiB, two and three ranks, and alternate root-port layouts. Protect the same payload on an alternate verified root-port topology. Limit conclusions to measured topologies.",
       "metric": "Lower maximum rank microseconds from collective entry to usable output, including policy overhead. Confirm the selected cutover on held-out decode shapes.",
-      "gate": "Compare every rank to CPU sums with exact integer fixtures and frozen BF16 bounds. Verify legal algorithm selection, peer buffer capacity and fallback on non-power-of-two counts. Time only multiples of eight BF16 elements. Test unaligned tails as expected harness rejections before launching any rank.",
+      "gate": "Compare every rank to CPU sums with exact integer fixtures and frozen BF16 bounds. Verify legal algorithm selection, peer buffer capacity and fallback on non-power-of-two counts. Time only multiples of eight BF16 elements. Test unaligned tails as expected harness rejections before launching any rank. Before launch verify every rank agrees on the algorithm. Record rank mapping, peer buffer capacity and actual transport for each arm.",
       "reject": "Validate on held-out sizes. Reject if selection overhead or a real decode trace cancels the collective gain.",
       "boundary": "Recursive doubling takes precedence over ring. The ring threshold is 128 KiB for two ranks and 32 KiB for three or more. Record actual branch selection including one-shot fallback.",
       "source": "crates/ds-cuda/csrc/ds_p2p.cu#L953",
@@ -73,7 +73,7 @@
         "crates/ds-cuda/csrc/ds_p2p.cu#L489"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

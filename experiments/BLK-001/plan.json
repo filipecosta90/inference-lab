@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Check actual prompt lengths, residency and DSpark status. Save deterministic layer and logit controls. Author local changes preclude assuming build identity.",
+    "reference": "Check actual prompt lengths, residency and DSpark status. Save deterministic layer and logit controls. Author local changes preclude assuming build identity. Require usage records confirming 1024 generated tokens per timed request. Treat missing counts as incomplete.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -57,9 +57,9 @@
       "kind": "replication",
       "baseline": "Archived four-GPU long-context workload and output records",
       "candidate": "Replay the recipe with the clean pinned tree on matched Max-Q hardware",
-      "workload": "Primary four RTX PRO 6000 Max-Q GPUs at 300/325/300/325 W, longctx 32K cold C=16. Separate seeded warm. Use temperature and top_p 1 with 1024 forced outputs and 900 s timeout.",
+      "workload": "Primary four RTX PRO 6000 Max-Q GPUs at 300/325/300/325 W, longctx 32K cold C=16. Separate seeded warm. Use temperature and top_p 1 with 1024 forced outputs and 900 s timeout. Disable thinking and freeze the prompt tag and actual input token IDs per condition. Verify successful seeding and tier state before warm trials.",
       "metric": "Characterize completed output tokens/s over the whole client batch, higher is faster. Preserve TTFT, TPOT, cache hits, failures and power.",
-      "gate": "Check actual prompt lengths, residency and DSpark status. Save deterministic layer and logit controls. Author local changes preclude assuming build identity.",
+      "gate": "Check actual prompt lengths, residency and DSpark status. Save deterministic layer and logit controls. Author local changes preclude assuming build identity. Require usage records confirming 1024 generated tokens per timed request. Treat missing counts as incomplete.",
       "reject": "Classify deviations in inputs, clocks, build, capacity or sampling as a new baseline. Never infer a causal speedup from archived rows.",
       "boundary": "The author uses different prompts for cold and seeded runs. Log actual token counts and completion usage. Do not equate server stream frames with tokens.",
       "source": "scripts/bench_comparable.py#L756",

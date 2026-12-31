@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Compare live page bytes, ring, compressor and speculative state with whole upload. Check divergent continuation and ensure omitted pages cannot be read as valid.",
+    "reference": "Compare live page bytes, ring, compressor and speculative state with whole upload. Check divergent continuation and ensure omitted pages cannot be read as valid. Check Engram history and speculative fallback against fresh execution.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -57,9 +57,9 @@
       "kind": "comparison",
       "baseline": "Read and upload the whole selected parked snapshot",
       "candidate": "Keep the full host read and upload only pages needed for a validated partial restore into a transient slot",
-      "workload": "Primary 8192-token match in a 131072-token parked snapshot. Include exact hits and partial matches straddling 256 compressed rows per source, with identical disk reads.",
+      "workload": "Primary 8192-token raw common prefix (8064 after 128-token replay backoff) in a 131072-token parked snapshot. Include exact hits and partial matches straddling 256 compressed rows per source, with identical disk reads. Log both positions and straddle page boundaries after backoff.",
       "metric": "Lower wall milliseconds from restore lookup through usable state after replay. Report H2D bytes, retained pages and subsequent longer-hit costs.",
-      "gate": "Compare live page bytes, ring, compressor and speculative state with whole upload. Check divergent continuation and ensure omitted pages cannot be read as valid.",
+      "gate": "Compare live page bytes, ring, compressor and speculative state with whole upload. Check divergent continuation and ensure omitted pages cannot be read as valid. Check Engram history and speculative fallback against fresh execution.",
       "reject": "Keep promotion choices fixed and never advertise a truncated snapshot as complete. Reject if later recomputation offsets savings.",
       "boundary": "Promotion allocates pages from full payload comp_lens. Limit uploads by validated per-source coverage and avoid registering a full-length snapshot for a truncated restore.",
       "source": "crates/ds-engine/src/model/prefix_cache.rs#L2157",
@@ -71,7 +71,7 @@
         "crates/ds-engine/src/model/prefix_cache.rs#L2203"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

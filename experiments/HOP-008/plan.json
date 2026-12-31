@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Check each rank against a CPU sum with frozen order-aware bounds and exact small integers. Reject hangs, silent transport changes and unsupported doubling paths.",
+    "reference": "Check each rank against a CPU sum with frozen order-aware bounds and exact small integers. Reject hangs, silent transport changes and unsupported doubling paths. Before launch verify every rank agrees on the algorithm. Record rank mapping, peer buffer capacity and actual transport for each arm.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -59,7 +59,7 @@
       "candidate": "Recursive doubling on identical power-of-two rank sets",
       "workload": "Primary four verified NVLink ranks, 60 KiB BF16 AllReduce. Sweep 10 to 512 KiB on two and four ranks. Test three-rank ring fallback separately. Restrict paired tests to legal, aligned sizes above 16 through 256 KiB. Other sizes test fallback only.",
       "metric": "Lower maximum rank microseconds from synchronized release through local output readiness. Treat payload crossovers and overlapping decode as exploratory.",
-      "gate": "Check each rank against a CPU sum with frozen order-aware bounds and exact small integers. Reject hangs, silent transport changes and unsupported doubling paths.",
+      "gate": "Check each rank against a CPU sum with frozen order-aware bounds and exact small integers. Reject hangs, silent transport changes and unsupported doubling paths. Before launch verify every rank agrees on the algorithm. Record rank mapping, peer buffer capacity and actual transport for each arm.",
       "reject": "Verify actual links and rank mapping. Reject topology claims on fallback transport or unstable crossovers.",
       "boundary": "should_use_rhd_bf16 requires power-of-two rank counts, eight-element alignment and peer capacity. Force both algorithms on identical eligible inputs after verifying SM90 peer access and NVLink transport.",
       "source": "crates/ds-cuda/csrc/ds_p2p.cu#L944",
@@ -72,7 +72,7 @@
         "bench/comparable/2026-12-30/REPORT.md#L9"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

@@ -1,50 +1,67 @@
 # Experiment design review
 
-**Draft with the second panel pending.** The [26 plans](../experiments/README.md)
-and [protocol](experiment-protocol.md) have three affirmative Astra 6.3 planning
-reviews. Each reviewer covered every ID. No Fable 5.2 review has run. The two
-panels have yet to reach a joint decision. This review concerns design only.
+**All 23 Astra 6.3 reviewers agreed on the revised design.** Three reviewers
+covered all [26 plans](../experiments/README.md) and the [protocol](experiment-protocol.md).
+Twenty additional reviewers challenged specific aspects. Agreement applies to
+planning only. Shared history, run manifests, correctness evidence and spending
+approval remain separate requirements. No performance gain has been measured.
 
-The reviewed SHA-256 is `e709ebb1c4f20b1c2649d160095547404942cfe1d9a8492fc708a19bf4b17a64`.
-Hash the concatenated file bytes in this order to identify the reviewed revision.
+Run `python3 -m scripts.experiment_catalog` to print the SHA-256 of the current
+packet. The digest covers the concatenated bytes of all 26
+`experiments/*/plan.json` files in lexicographic path order, then
+`experiments/README.md`, then `docs/experiment-protocol.md`.
+A changed digest requires fresh review before carrying these votes forward.
 
-1. All 26 `experiments/*/plan.json` files in lexicographic path order
-2. `experiments/README.md`
-3. `docs/experiment-protocol.md`
+| Packet | SHA-256 |
+| --- | --- |
+| [Draft](https://github.com/filipecosta90/inference-lab/tree/4b0d7feab87b0432bde02dce7b388fa03edeb9a4) | `e709ebb1c4f20b1c2649d160095547404942cfe1d9a8492fc708a19bf4b17a64` |
+| Revised | `68a51e0d9c49e37b40ee4ca120b3036bd50bd3d929f56e3c583474dfa292350c` |
 
-## Astra 6.3 review record
+## Original design reviews
 
-| Reviewer scope | First decision | Changes made | Revised decision |
+Each of the three original reviewers agreed on the draft after the changes below.
+All three checked the revised packet again after the adversarial review and agreed.
+
+| Reviewer scope | First decision | Changes made | Draft decision |
 | --- | --- | --- | --- |
 | Author evidence | Agree with minor corrections | Corrected the long-context script anchors, identified the lower batch bound for W2 slicing and specified matching prompt tokens | Agree |
 | Implementation | Request changes | Required a common head choice across ranks, restricted collective timings to legal alignment, and clarified the platform-specific NUMA call | Agree |
 | Measurement | Request changes | Included graph setup, made the NVLink hypothesis testable on one fabric, separated fallback and primary cases, clarified independent correctness fixtures, and corrected the 2% latency floor | Agree |
 
-## Pending independent reviews
+## Adversarial review
 
-Give each reviewer the full same-revision packet. Ask for the strongest
-counterexample to the design, a decision on planning adequacy, and affected IDs
-with concrete changes for every blocker. Keep dissent visible. Treat failed calls
-and missing replies as outstanding. Recheck the revised packet with both panels
-after substantive changes. An agreement applies only to the reviewed revision.
+Twenty Astra 6.3 subagents reviewed the same draft in groups of up to three.
+Each took one focus area and received the revised packet for another vote.
+These are same-model assessments. No Fable 5.2 reviewer participated.
 
-1. Check reported vs measured scope, duplicate author experiments and missing negative controls.
-2. Review exact archive and serving workload comparability, power, EOS, cache and timeouts.
-3. Assess statistical independence, confidence intervals, false positives and thresholds.
-4. Challenge precision conversion, exceptional values, hidden arithmetic changes and oracles.
-5. Check Hopper build isolation, capabilities and hardware-specific unsupported instructions.
-6. Review HBM and launch timing, L2 controls and graph amortization.
-7. Check FP8 library comparability, layouts, scaling and adapter costs.
-8. Challenge Hopper packed expert decode, FP16 partials and grouped scheduling.
-9. Check SM120 MoE dispatch controls, skew fixtures and selection costs.
-10. Review NVFP4 scale constraints and conditional fallback evidence.
-11. Challenge distributed reduction alignment, buffers, rank order and topology.
-12. Review communication overlap and single-pass weight accounting.
-13. Challenge KV copy-on-write and promotion failure state invariants.
-14. Check KV DMA stage lifetimes, fragmentation and bounded memory.
-15. Review KV promotion cost modeling, partial restore and missing state.
-16. Challenge CacheSlide causal correctness, sharing keys and scheduler fairness.
-17. Check speculative verification, rollback, output head certification and fallback.
-18. Review Engram NUMA locality, transfer controls and host worker confounders.
-19. Check prefix metadata reference semantics, eviction policy and mutation costs.
-20. Review integration, reproducibility, controls, scientific claim limits and execution order.
+The first vote was 19 agreements and one request for changes. Reviewer 03
+identified a false-positive risk in the ten-pair percentile bootstrap. With a
+true median speed ratio of 1.04, a two-point distribution can still place eight
+of ten samples at 1.10 often enough to overstate confidence. The new
+[decision rule](experiment-protocol.md#controls-and-timing) requires at least
+nine of ten independent ratios above 1.05 and protects every required control.
+All 20 reviewers agreed after revision. The other changes address nonblocking
+recommendations.
+
+| Reviewer | Focus | Draft | Revision | Change checked |
+| --- | --- | --- | --- | --- |
+| 01 | Author negatives | Agree | Agree | BLK-013 and BLK-014 protect diverse routes and alternate PCIe topology. |
+| 02 | Serving workload | Agree | Agree | BLK-001 and HOP-010 verify prompt identity, seed state and output counts. |
+| 03 | Statistical inference | Request changes | Agree | All 19 comparisons use the new interval and check order effects and dependence. |
+| 04 | Precision | Agree | Agree | Record every conversion and test both byte-255 interpretations. |
+| 05 | Hopper builds | Agree | Agree | HOP-009 checks SM103, mixed devices, compiler replacement and final device images. |
+| 06 | HBM and launch latency | Agree | Agree | HOP-001 orders initialization and checks each copy arm. HOP-007 includes cold graph setup. |
+| 07 | FP8 GEMM | Agree | Agree | HOP-002 fixes layouts, scale direction, accumulation and amortization. |
+| 08 | Packed experts | Agree | Agree | HOP-010 compares HOP-003 B and C with matching BF16 arithmetic. |
+| 09 | MoE dispatch | Agree | Agree | BLK-002 protects uniform routes at the same 384-expert count. |
+| 10 | NVFP4 fallback | Agree | Agree | BLK-003 tests both boundaries and requires prelaunch checks. |
+| 11 | Collectives | Agree | Agree | BLK-013 records shard sizes. BLK-014 and HOP-008 verify agreement across ranks and transport. |
+| 12 | Overlap | Agree | Agree | BLK-013 distinguishes logical block coverage from measured memory traffic. |
+| 13 | KV ownership | Agree | Agree | BLK-006 retains buffers across upload and synchronization failures. |
+| 14 | KV transfers | Agree | Agree | BLK-004 exercises stage boundaries and accounts for aggregate pinned memory. |
+| 15 | Partial restore | Agree | Agree | BLK-005 and BLK-010 distinguish raw prefix length from usable state after backoff. |
+| 16 | Scheduler | Agree | Agree | BLK-009 fixes batch membership and tests stale hints and page collisions. |
+| 17 | Speculation | Agree | Agree | BLK-011 and BLK-012 test rollback, shard failures and ties. |
+| 18 | Engram locality | Agree | Agree | BLK-016 and HOP-006 control worker placement and page residency. |
+| 19 | Prefix metadata | Agree | Agree | BLK-015 tests nested prefixes, byte limits and full mutation cost. |
+| 20 | Integration | Agree | Agree | HOP-010 requires evidence of actual dispatch and links smoke and correctness records. |

@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Require exact paired scale duplication and inverse swizzle for bytes 114 through 131. Exclude any tensor with other scales from the primary comparison. Test fallback separately. Gate activation, layer, logit and quality error separately.",
+    "reference": "Require exact paired scale duplication and inverse swizzle for bytes 114 through 131. Exclude any tensor with other scales from the primary comparison. Test fallback separately. Gate activation, layer, logit and quality error separately. Test bytes 0, 113, 114, 131, 132 and 255 explicitly. Verify rejection or mode 0 dispatch before launch for invalid scales. The conversion helper alone cannot provide fallback.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -59,7 +59,7 @@
       "candidate": "Mode 1 for W13, then mode 2 including W2 as a separate arm",
       "workload": "Primary resident prefill M=4096, top six of 384, mode 1 versus 0. Test mode 2 separately and repeat at 3071/3072/3073. Scan every weight-scale tensor.",
       "metric": "Lower microseconds from activation preparation through MoE combine, charging scale conversion at measured reuse. Report setup and mode-specific dispatch.",
-      "gate": "Require exact paired scale duplication and inverse swizzle for bytes 114 through 131. Exclude any tensor with other scales from the primary comparison. Test fallback separately. Gate activation, layer, logit and quality error separately.",
+      "gate": "Require exact paired scale duplication and inverse swizzle for bytes 114 through 131. Exclude any tensor with other scales from the primary comparison. Test fallback separately. Gate activation, layer, logit and quality error separately. Test bytes 0, 113, 114, 131, 132 and 255 explicitly. Verify rejection or mode 0 dispatch before launch for invalid scales. The conversion helper alone cannot provide fallback.",
       "reject": "Reject the primary claim if any required weight scale falls outside the exact range or a quality check fails. Report any fallback separately.",
       "boundary": "Only UE8M0 bytes 114 through 131 preserve ordinary power-of-two scales through the shifted conversion. Scan weights first and trace dispatch because modes 1 and 2 also change kernel eligibility.",
       "source": "crates/ds-cuda/csrc/ds_quant_gemm.cu#L4491",
@@ -72,7 +72,7 @@
         "README.md#L216"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

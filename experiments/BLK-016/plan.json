@@ -32,7 +32,7 @@
   },
   "correctness": {
     "status": "pending",
-    "reference": "Verify actual page placement and CPU affinity. Require identical gathered bytes and projection outputs. No locality claim if placement is unchanged or the host has one NUMA node.",
+    "reference": "Verify actual page placement and CPU affinity. Require identical gathered bytes and projection outputs. No locality claim if placement is unchanged or the host has one NUMA node. Trace actual worker CPU residency as well as affinity masks.",
     "tolerances": "Exact invariants require zero violations. Freeze any floating-point or quality budgets before execution.",
     "observed": null
   },
@@ -59,7 +59,7 @@
       "candidate": "Pin gather workers to GPU-local CPUs while fixing table and staging page placement",
       "workload": "Primary B=256 random raw MXFP8 gathers on a verified multi-node NUMA host. Compare default placement with GPU-local binding, B=32/1024, repeated IDs and remote controls. Verify the baseline binding differs from the treatment.",
       "metric": "Lower host microseconds from hash and gather through completed GPU projection with identical worker counts. Separate initial page faults from resident trials.",
-      "gate": "Verify actual page placement and CPU affinity. Require identical gathered bytes and projection outputs. No locality claim if placement is unchanged or the host has one NUMA node.",
+      "gate": "Verify actual page placement and CPU affinity. Require identical gathered bytes and projection outputs. No locality claim if placement is unchanged or the host has one NUMA node. Trace actual worker CPU residency as well as affinity masks.",
       "reject": "Check actual NUMA placement and local capacity. Skip single-node hosts and reject if throughput shifts to another bottleneck.",
       "boundary": "engram_pool sizes its dedicated workers from available parallelism. Hold worker count fixed when changing affinity and verify placement of mapped weights and pinned output buffers separately.",
       "source": "crates/ds-engram/src/lib.rs#L66",
@@ -73,7 +73,7 @@
         "crates/ds-cuda/src/lib.rs#L3577"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

@@ -57,7 +57,7 @@
       "kind": "correctness",
       "baseline": "Clean separate builds and same-backend smoke fixtures",
       "candidate": "Alternate SM120 and SM90 builds sharing the incremental target directory with backend-specific object keys",
-      "workload": "Primary incremental SM120a to SM90a to SM120a rebuild of all eight CUDA units. Include clean builds, changed headers and flags, unsupported and mixed device reports.",
+      "workload": "Primary incremental SM120a to SM90a to SM120a rebuild of all eight CUDA units. Include clean builds, changed headers and flags, unsupported and mixed device reports. Include SM103 alone and mixed with SM90 through both discovery APIs. Replace the compiler while preserving mtimes, then inspect archive members and final device images.",
       "metric": "Minimize failed cases per build matrix from compilation through dispatch and a one-layer smoke test, including expected refusals.",
       "gate": "Require zero stale objects, foreign ISA launches or unsupported allocations. Compare target code with clean builds and SM120 outputs with pristine upstream.",
       "reject": "Fail on stale object reuse, wrong-device launch, unsupported ISA or output drift.",

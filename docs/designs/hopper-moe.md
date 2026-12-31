@@ -158,12 +158,12 @@ an untimed pilot before freezing counts, following [CUTLASS methodology][measure
 Freeze the benchmark implementation and exact commands before GPU execution.
 No HOP-003 CUDA harness exists yet; the plan lists only implemented CPU commands.
 
-Report baseline/candidate latency and paired process-median ratios, plus a 95%
-bootstrap interval across the ten independent pairs. Proposed practical-win rule:
-the lower bound of the baseline/candidate ratio exceeds 1.05 for a predeclared
-primary case. No selective shape reporting: publish every case and regression;
-each mechanism comparison has its own result. Inconclusive means inconclusive,
-not permission to keep sampling until success. A dispatch policy needs validation
+Report baseline and candidate latency and paired process-median ratios. Apply
+the [shared decision rules](../experiment-protocol.md#controls-and-timing) to
+the ten independent pairs. The second smallest ratio must exceed 1.05 for the
+predeclared primary case and every protected control must pass. Publish every
+case and regression separately. Keep the sample count fixed even when results
+are inconclusive. A dispatch policy needs validation
 on held-out routing distributions before engine integration.
 
 Measure CUDA-event intervals around conversion, GEMM and the complete expert

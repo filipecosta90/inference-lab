@@ -57,7 +57,7 @@
       "kind": "correctness",
       "baseline": "Existing best-index fallback across eviction",
       "candidate": "Reselect a surviving same-identity snapshot after mutation or report a miss before touching the slot",
-      "workload": "Primary three L1 snapshots with the best match moved by swap removal before a failed promotion. Also evict the match, exhaust pages, fail each upload and vary salts.",
+      "workload": "Primary three L1 snapshots with the best match moved by swap removal before a failed promotion. Also evict the match, exhaust pages, fail each upload and vary salts. After successful local uploads inject worker upload or final stream sync failure. Retain pending buffers on each rank until safe reclamation and require a subsequent successful restore.",
       "metric": "Minimize unsafe restores per injected case from initial selection through fallback and cleanup. Count stale accesses, panics and leaked pages.",
       "gate": "Require zero violations. Re-scan surviving snapshots independently and allow only an eligible survivor or clean miss. Compare resumed tokens to fresh execution.",
       "reject": "If baseline survives all injected mutations, report unreproduced. Reject a fix that resets existing state on a miss.",

@@ -57,8 +57,8 @@
       "kind": "comparison",
       "baseline": "Recompute all shorter ancestors at eviction",
       "candidate": "Maintain exact ancestor relationships across insertions, removals and swap-removes",
-      "workload": "Primary CPU replay at 64 snapshots with 32768-token common prefixes and repeated insert, evict and swap-remove operations. Add 8/32 entries, disjoint prompts and protected branches. Use 1000 mutations per trial.",
-      "metric": "Lower CPU microseconds per complete mutation and victim decision, including index maintenance. Record allocation and peak metadata bytes.",
+      "workload": "Primary CPU replay at 64 snapshots with 32768-token common prefixes and repeated insert, evict and swap-remove operations. Add 8/32 entries, disjoint prompts and protected branches. Use 1000 mutations per trial. Nest varied lengths. Test empty and all-UserBranch sets plus ties after swap removal. Check the 16 GiB cap at 64 entries and label over-budget cases synthetic.",
+      "metric": "Lower CPU microseconds per complete mutation and victim decision, including index maintenance. Record allocation and peak metadata bytes. Time the entire mutation trace, excluding the differential oracle.",
       "gate": "Require identical ancestor relationships, victim identity and no-victim decisions after every operation against full recomputation, including salt, image and tie cases.",
       "reject": "Include all updates and memory. Reject if savings exist only above the real snapshot cap or change a victim.",
       "boundary": "compute_shorter_ancestors scans all pairs. Maintain strict shorter-prefix, salt and positioned-image equality across insertion and swap removal, then compare every victim with full recomputation.",
@@ -72,7 +72,7 @@
         "crates/ds-engine/src/prefix_policy.rs#L522"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }

@@ -57,7 +57,7 @@
       "kind": "comparison",
       "baseline": "Coalesced 16 MiB single-stage export with chunk waits",
       "candidate": "Two event-guarded 8 MiB stages overlapping DMA and CPU copy at the same pinned budget",
-      "workload": "Primary export of a 262144-token snapshot during decode with contiguous pages (512,512,512,1024). Test fragmented pages, 184/185-page staging boundaries and idle export.",
+      "workload": "Primary export of a 262144-token snapshot during decode with contiguous pages (512,512,512,1024). Test fragmented pages, 184/185-page staging boundaries and idle export. Test 91/92/93 pages, a contiguous run split across stages and failure between main and index enqueues. Record peak pinned bytes across all active sources per rank.",
       "metric": "Lower wall milliseconds from export entry through complete host vectors, including final DMA and CPU drain. Track pinned bytes and concurrent TPOT.",
       "gate": "Require byte identity with coalesced single-buffer export. Inject failures and verify no staging reuse or source release before consumers finish.",
       "reject": "Include an 8 MiB single-stage control to isolate chunk size. Reject hidden-only gains or serving regressions.",
@@ -72,7 +72,7 @@
         "README.md#L213"
       ],
       "protocol": "docs/experiment-protocol.md",
-      "statistics": "Use the paired protocol in docs/experiment-protocol.md. Require a 95% lower bound above 1.05 on the primary speed ratio and protect control cases against losses above 2%."
+      "statistics": "Follow docs/experiment-protocol.md. The second smallest of ten independent paired speed ratios must exceed 1.05 for the primary case. Require every protected control to pass its 2% regression limit."
     }
   }
 }
