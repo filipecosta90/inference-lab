@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-01",
+  "experiment_id": "BLK-015",
+  "git_commit": "c0264c78f4006fa87016dbebb4bee6bf852ca995",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/c0264c78f4006fa87016dbebb4bee6bf852ca995",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-01/manifest.json",
+      "sha256": "ede56a75e8c1440a5fced9ca26b2a5a72e918fe2f81bbabf4d95c8f6acbd1f4d"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-01/summary.json",
+      "sha256": "bd4b882a12f7c5a0c098608f320b1a87acece045777bba963dcdd9a681680d1e"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-01/paired.json.gz",
+      "sha256": "132c5d7909730d7ae7bff89bbd2fc0fab9745a72b75b2c73e6c60fe8da765d7e"
+    }
+  ],
+  "text": "Apple M6 CPU prefix eviction metadata. 8.042x paired median on nested64 at high turnover, all four protected controls passed. Exact victim checks. No inference claim. Risk of regression on low eviction and cold fills. Test sparse eviction and index construction costs.",
+  "schema_version": 1,
+  "author": "codex"
+}
