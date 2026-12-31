@@ -1,0 +1,486 @@
+{
+  "nested-0": {
+    "blocks_us": [
+      {
+        "guarded": 0.6665,
+        "shared": 0.625,
+        "scan": 0.667
+      },
+      {
+        "shared": 0.625,
+        "guarded": 0.584,
+        "scan": 0.666
+      },
+      {
+        "scan": 0.666,
+        "shared": 0.583,
+        "guarded": 0.584
+      },
+      {
+        "scan": 0.625,
+        "guarded": 0.6045,
+        "shared": 0.5835
+      },
+      {
+        "shared": 0.584,
+        "scan": 0.625,
+        "guarded": 0.625
+      },
+      {
+        "guarded": 0.625,
+        "scan": 0.625,
+        "shared": 0.625
+      }
+    ],
+    "median_us": {
+      "scan": 0.6455,
+      "shared": 0.6045,
+      "guarded": 0.61475
+    },
+    "ratio": {
+      "shared": 1.0687027397260276,
+      "guarded": 1.0173312558908958
+    },
+    "peak_logical_bytes": 2268165044
+  },
+  "nested-1": {
+    "blocks_us": [
+      {
+        "guarded": 145.458,
+        "shared": 141.125,
+        "scan": 493.75
+      },
+      {
+        "shared": 142.291,
+        "guarded": 141.291,
+        "scan": 492.916
+      },
+      {
+        "scan": 439.041,
+        "shared": 129.708,
+        "guarded": 129.416
+      },
+      {
+        "scan": 494.25,
+        "guarded": 142.5,
+        "shared": 141.709
+      },
+      {
+        "shared": 144.542,
+        "scan": 493.709,
+        "guarded": 142.583
+      },
+      {
+        "guarded": 142.167,
+        "scan": 492.75,
+        "shared": 142.792
+      }
+    ],
+    "median_us": {
+      "scan": 493.3125,
+      "shared": 142.0,
+      "guarded": 142.33350000000002
+    },
+    "ratio": {
+      "shared": 3.457481981954759,
+      "guarded": 3.4643009811643606
+    },
+    "peak_logical_bytes": 2268165044
+  },
+  "nested-4": {
+    "blocks_us": [
+      {
+        "guarded": 551.125,
+        "shared": 554.292,
+        "scan": 2004.583
+      },
+      {
+        "shared": 550.667,
+        "guarded": 554.25,
+        "scan": 2010.625
+      },
+      {
+        "scan": 1726.958,
+        "shared": 558.375,
+        "guarded": 550.375
+      },
+      {
+        "scan": 1997.542,
+        "guarded": 553.792,
+        "shared": 552.417
+      },
+      {
+        "shared": 550.25,
+        "scan": 1980.0,
+        "guarded": 550.708
+      },
+      {
+        "guarded": 552.875,
+        "scan": 1953.75,
+        "shared": 552.5
+      }
+    ],
+    "median_us": {
+      "scan": 1988.771,
+      "shared": 552.4585,
+      "guarded": 552.0
+    },
+    "ratio": {
+      "shared": 3.6071841159948788,
+      "guarded": 3.6011987592427177
+    },
+    "peak_logical_bytes": 2268165044
+  },
+  "nested-16": {
+    "blocks_us": [
+      {
+        "guarded": 2176.25,
+        "shared": 2212.084,
+        "scan": 7949.875
+      },
+      {
+        "shared": 2249.375,
+        "guarded": 2254.375,
+        "scan": 7958.875
+      },
+      {
+        "scan": 7935.209,
+        "shared": 2270.375,
+        "guarded": 2259.875
+      },
+      {
+        "scan": 7942.583,
+        "guarded": 2268.666,
+        "shared": 2257.917
+      },
+      {
+        "shared": 2212.917,
+        "scan": 7957.083,
+        "guarded": 2198.208
+      },
+      {
+        "guarded": 2200.792,
+        "scan": 7949.791,
+        "shared": 2270.25
+      }
+    ],
+    "median_us": {
+      "scan": 7949.8330000000005,
+      "shared": 2253.6459999999997,
+      "guarded": 2227.5834999999997
+    },
+    "ratio": {
+      "shared": 3.527960022951235,
+      "guarded": 3.571327021279321
+    },
+    "peak_logical_bytes": 2268177504
+  },
+  "nested-64": {
+    "blocks_us": [
+      {
+        "guarded": 9015.417,
+        "shared": 9065.167,
+        "scan": 32027.167
+      },
+      {
+        "shared": 9068.958,
+        "guarded": 9071.583,
+        "scan": 32099.5
+      },
+      {
+        "scan": 32013.084,
+        "shared": 9065.584,
+        "guarded": 9079.375
+      },
+      {
+        "scan": 32047.458,
+        "guarded": 8985.208,
+        "shared": 9056.291
+      },
+      {
+        "shared": 9066.541,
+        "scan": 32087.958,
+        "guarded": 9060.666
+      },
+      {
+        "guarded": 9069.458,
+        "scan": 32098.5,
+        "shared": 9051.875
+      }
+    ],
+    "median_us": {
+      "scan": 32067.708,
+      "shared": 9065.3755,
+      "guarded": 9065.062
+    },
+    "ratio": {
+      "shared": 3.5389288831817316,
+      "guarded": 3.540321510334145
+    },
+    "peak_logical_bytes": 2269592604
+  },
+  "disjoint-64": {
+    "blocks_us": [
+      {
+        "guarded": 194.833,
+        "shared": 195.2915,
+        "scan": 309.729
+      },
+      {
+        "shared": 194.5415,
+        "guarded": 194.896,
+        "scan": 309.5005
+      },
+      {
+        "scan": 314.542,
+        "shared": 194.4585,
+        "guarded": 194.9585
+      },
+      {
+        "scan": 309.125,
+        "guarded": 194.7295,
+        "shared": 195.729
+      },
+      {
+        "shared": 195.1665,
+        "scan": 310.6035,
+        "guarded": 195.0835
+      },
+      {
+        "guarded": 194.8125,
+        "scan": 310.0,
+        "shared": 195.4795
+      }
+    ],
+    "median_us": {
+      "scan": 309.8645,
+      "shared": 195.229,
+      "guarded": 194.8645
+    },
+    "ratio": {
+      "shared": 1.5884528821519583,
+      "guarded": 1.5904944776040038
+    },
+    "peak_logical_bytes": 2271741064
+  },
+  "branches-16": {
+    "blocks_us": [
+      {
+        "guarded": 2298.041,
+        "shared": 2289.167,
+        "scan": 27528.583
+      },
+      {
+        "shared": 2302.041,
+        "guarded": 2304.209,
+        "scan": 27515.75
+      },
+      {
+        "scan": 27492.083,
+        "shared": 2244.375,
+        "guarded": 2268.917
+      },
+      {
+        "scan": 27488.542,
+        "guarded": 2240.958,
+        "shared": 2267.583
+      },
+      {
+        "shared": 2217.208,
+        "scan": 27465.666,
+        "guarded": 2220.041
+      },
+      {
+        "guarded": 2295.917,
+        "scan": 27516.75,
+        "shared": 2237.875
+      }
+    ],
+    "median_us": {
+      "scan": 27503.9165,
+      "shared": 2255.9790000000003,
+      "guarded": 2282.417
+    },
+    "ratio": {
+      "shared": 12.185862078270672,
+      "guarded": 12.050955550000266
+    },
+    "peak_logical_bytes": 2268165044
+  },
+  "late-16": {
+    "blocks_us": [
+      {
+        "guarded": 2288.834,
+        "shared": 2296.917,
+        "scan": 69728.541
+      },
+      {
+        "shared": 2187.292,
+        "guarded": 2231.666,
+        "scan": 70015.792
+      },
+      {
+        "scan": 69737.917,
+        "shared": 2204.125,
+        "guarded": 2236.75
+      },
+      {
+        "scan": 69969.125,
+        "guarded": 2270.166,
+        "shared": 2274.333
+      },
+      {
+        "shared": 2230.125,
+        "scan": 69660.708,
+        "guarded": 2208.583
+      },
+      {
+        "guarded": 2232.959,
+        "scan": 69794.666,
+        "shared": 2267.125
+      }
+    ],
+    "median_us": {
+      "scan": 69766.29149999999,
+      "shared": 2248.625,
+      "guarded": 2234.8545
+    },
+    "ratio": {
+      "shared": 31.010887067406426,
+      "guarded": 31.217408450255004
+    },
+    "peak_logical_bytes": 2269323824
+  },
+  "equal-64": {
+    "blocks_us": [
+      {
+        "guarded": 13161.708,
+        "shared": 21959.917,
+        "scan": 13199.709
+      },
+      {
+        "shared": 21970.042,
+        "guarded": 13079.375,
+        "scan": 13154.25
+      },
+      {
+        "scan": 13165.917,
+        "shared": 21999.125,
+        "guarded": 13132.458
+      },
+      {
+        "scan": 13222.792,
+        "guarded": 13211.0,
+        "shared": 21996.708
+      },
+      {
+        "shared": 22052.792,
+        "scan": 13146.167,
+        "guarded": 13136.416
+      },
+      {
+        "guarded": 13176.333,
+        "scan": 13200.25,
+        "shared": 22036.291
+      }
+    ],
+    "median_us": {
+      "scan": 13182.813,
+      "shared": 21997.9165,
+      "guarded": 13149.062
+    },
+    "ratio": {
+      "shared": 0.5988794948747298,
+      "guarded": 1.0021814789113797
+    },
+    "peak_logical_bytes": 2237661184
+  },
+  "equalearly-64": {
+    "blocks_us": [
+      {
+        "guarded": 73.125,
+        "shared": 116.208,
+        "scan": 127.791
+      },
+      {
+        "shared": 118.209,
+        "guarded": 73.541,
+        "scan": 134.916
+      },
+      {
+        "scan": 128.709,
+        "shared": 115.458,
+        "guarded": 71.334
+      },
+      {
+        "scan": 130.667,
+        "guarded": 70.625,
+        "shared": 115.583
+      },
+      {
+        "shared": 112.708,
+        "scan": 128.833,
+        "guarded": 74.417
+      },
+      {
+        "guarded": 71.209,
+        "scan": 127.875,
+        "shared": 117.75
+      }
+    ],
+    "median_us": {
+      "scan": 128.77100000000002,
+      "shared": 115.8955,
+      "guarded": 72.2295
+    },
+    "ratio": {
+      "shared": 1.122636313843143,
+      "guarded": 1.800042555266061
+    },
+    "peak_logical_bytes": 2237661184
+  },
+  "twolengths-64": {
+    "blocks_us": [
+      {
+        "guarded": 15644.875,
+        "shared": 15523.666,
+        "scan": 147668.292
+      },
+      {
+        "shared": 15609.667,
+        "guarded": 15514.25,
+        "scan": 147619.291
+      },
+      {
+        "scan": 147754.083,
+        "shared": 15593.959,
+        "guarded": 15570.167
+      },
+      {
+        "scan": 147775.583,
+        "guarded": 15528.875,
+        "shared": 15558.959
+      },
+      {
+        "shared": 15613.917,
+        "scan": 147806.834,
+        "guarded": 15607.0
+      },
+      {
+        "guarded": 15640.167,
+        "scan": 147602.375,
+        "shared": 15606.0
+      }
+    ],
+    "median_us": {
+      "scan": 147711.1875,
+      "shared": 15599.979500000001,
+      "guarded": 15588.5835
+    },
+    "ratio": {
+      "shared": 9.470718357901347,
+      "guarded": 9.480055298247514
+    },
+    "peak_logical_bytes": 2246319104
+  }
+}

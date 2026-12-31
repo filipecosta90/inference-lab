@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "On equal-length snapshots, return zeros before scanning tokens. Avoid reading text when strict ancestry is impossible.",
+  "lab_commit": "562108ae1ca8c6a7a7948712793a0dd4e7b3aec0",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "562108ae1ca8c6a7a7948712793a0dd4e7b3aec0",
+  "candidate_commit": "562108ae1ca8c6a7a7948712793a0dd4e7b3aec0",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 562108ae1ca8c6a7a7948712793a0dd4e7b3aec0",
+    "python3 -m scripts.cpu_checks --offline --release",
+    "python3 -m scripts.prefix_patch --test --with-tests --output .cache/lengths.patch",
+    "python3 -m scripts.memory search 'BLK-015 Apple M6 CPU prefix cache same-length snapshot regression no strictly shorter ancestors'",
+    "python3 -m scripts.memory search 'BLK-015 CPU equal length common prefix eviction duplicate lookup failures'",
+    "python3 -m scripts.turnover --lengths --mode explore --output .cache/lengths"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU prefix cache same-length snapshot regression no strictly shorter ancestors",
+    "related_query": "BLK-015 CPU equal length common prefix eviction duplicate lookup failures",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "562108ae1ca8c6a7a7948712793a0dd4e7b3aec0",
+    "evidence_ids": [
+      "blk015-m6-02",
+      "blk015-identity",
+      "blk015-m6-01",
+      "blk015-m6-03",
+      "blk015-design",
+      "blk015-traces",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed local lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned compute_shorter_ancestors and select_prefix_eviction_victim at every mutation, whole lifecycle victim and survivor IDs and 16 GiB logical cap.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All eleven references and 198 fresh process checks passed. All repeated lifecycles in each process agreed. Patched release CPU build passed 73 tests with two upstream timing and scale exclusions."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Equal lengths with late divergence took 13.183 ms for the original, 21.998 ms for the unguarded candidate and 13.149 ms guarded. Duplicate lookup remains expensive. The guard avoids the extra work.",
+    "profiling": "Wall clock per Rust lifecycle. No hardware counters available. Check outputs include logical byte accounting."
+  },
+  "artifacts": [
+    {
+      "role": "measurements",
+      "path": "raw.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/raw.json.gz",
+      "sha256": "e7f1b2c5884d21eab0ffbfc1c126e5cfb38d22712a1ad72e703022a905db7ed4"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/summary.json",
+      "sha256": "51b4ed95a3118896880215da56488fb502cc56706cc35d15cbbc72c0151a4015"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/context.json",
+      "sha256": "5ea9138610bd6b24b77c6bd8d4da35b26eb8d7b3f72f1701332857d1e3483000"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/system.txt",
+      "sha256": "643ace59cd5bfdf22a699b40264f92a5ee68757f50c53dbcb3ca6c6adfc416db"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/protocol.md",
+      "sha256": "2616434dd904297448e43c11948f30988762563a2f7ddfcd366508c6dd2f0dae"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/memory-0.json",
+      "sha256": "b93a78712402b99914a535c0ea8ab08277f6d79a2de762ebe5e233fd96b1d780"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/memory-1.json",
+      "sha256": "5ea7eb0e9aef2a2db16f630702485f05a46385544dbe39c53a1a59f0cfe1ad19"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/checks.json",
+      "sha256": "0ba79a09e2aaf747fccddd635c27e085360d35634cb217882c3c04d9b0f947c2"
+    },
+    {
+      "role": "correctness",
+      "path": "rust.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/rust.txt",
+      "sha256": "33871ed27ebf4d8c0164f77a1858fd52187a71508ac6d7cd627a9d04d6f32a0c"
+    },
+    {
+      "role": "correctness",
+      "path": "patched.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-04/patched.txt",
+      "sha256": "2a8786932fd6f11149748a3eb0f09aaa47805dad57862430abeeef27535c641e"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "The unguarded stateless algorithm regressed when length alone rules out ancestry. Keep the metadata-only guard.",
+  "next_steps": "Confirm the guarded patch on the full repeated eviction comparison with uniform and two-length controls.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "4b369f7a9045442916c7b9f7516888b9580a5f37511dec46d80448b732470ec2",
+    "baseline": "scan",
+    "candidate": [
+      "shared",
+      "guarded"
+    ],
+    "variant": "lengths",
+    "seed": 211,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-03 compared only different lengths. Rebuild that algorithm and the guarded version in this executable."
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}
