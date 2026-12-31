@@ -1,0 +1,12 @@
+{
+  "upstream": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+  "lab": "6f5c139356b9a90d972c0757d73a2ca0fb491c3e",
+  "dirty": false,
+  "binary": "462a7c99087f71d7371f32b15a166d8dc8f190f83cea867b3ac765fc8b634dbd",
+  "modules": {
+    "main.rs": "c6a1cb1c7bd1d655005dff26fd722f4d8341351b4511ab7af3b06a36e724fe62",
+    "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+    "slots.rs": "ea3967d4081821e35ac06127c05f326d715b1fd077c4a21a1ceeed99ac06ef36",
+    "timing.rs": "d66c65ceadd528b9918f989d726d16c0a2c5977480750af8f809452f04fb12c0"
+  }
+}
