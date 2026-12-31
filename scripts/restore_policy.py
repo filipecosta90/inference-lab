@@ -60,20 +60,20 @@ def modify(loop, policy):
     win = "                best_enc_replay = enc_replay;\n"
     if policy == "winner":
         loop = once(loop, "        for (i, snap) in self.prefix_cache.iter().enumerate() {",
-                    """        let mut next = 0;
-        while let Some(snap) = self.prefix_cache.get(next) {
-            let i = next;
-            next += 1;""")
+                    """        let mut remaining = self.prefix_cache.iter();
+        while let Some(snap) = remaining.next() {""")
+        loop = once(loop, "best_idx = Some(i);",
+                    "best_idx = Some(self.prefix_cache.len() - remaining.len() - 1);")
         return once(loop, win, win + """
                 // Only an exact match can displace an equal-length partial match.
                 // Skip consecutive snapshots that cannot improve the selection.
                 let min_len = cand_len + usize::from(is_exact);
-                while self
-                    .prefix_cache
-                    .get(next)
+                while remaining
+                    .as_slice()
+                    .first()
                     .is_some_and(|s| s.prefix_tokens.len() < min_len)
                 {
-                    next += 1;
+                    let _ = remaining.next();
                 }
 """)
     if policy == "perfect":
