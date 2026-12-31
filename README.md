@@ -53,6 +53,11 @@ it downloads no weights. Read [the Hopper audit](docs/hopper-port.md),
 [experiment rules](docs/experiments.md), [memory setup](docs/memory.md),
 and [infrastructure gates](infra/README.md) before starting research.
 
+With Rust and the pinned engine checkout, run `python3 -m scripts.cpu_checks`
+for [host-side KV failure injection and eviction checks](benchmarks/cpu/README.md).
+The harness builds in a temporary directory, uses simulated transfers and needs
+neither a GPU nor checkpoint weights.
+
 GPU experiment design uses the pinned
 [Wafer GPU performance guide](https://github.com/wafer-ai/gpu-perf-engineering-resources/tree/6cf8984ebf70b054bffa5fc418b5325bb0592897),
 the GPU counterpart linked by our CPU performance repository. Use the
