@@ -118,6 +118,10 @@ them with the engine's MXFP4 weights. Files were inspected; no kernel was compil
 
 ## Fourth candidate: remove remaining critical-path stalls (BLK-004)
 
+The follow-up [KV-cache review](kv-cache.md), independently checked with Astra 6.3,
+identifies existing paging/prefix/tier/edited-suffix reuse, failure paths to
+reproduce first, and cost-aware promotion plus pipelined export candidates.
+
 The engine **already captures and replays whole-step CUDA graphs**, including
 [decode graph caches][graphs]. Do not propose adding graphs as though absent.
 Use Nsight Systems to identify remaining recapture/host waits, graph-adjacent work,

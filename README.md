@@ -30,6 +30,9 @@ commit were unavailable; this repository does **not** claim to contain their
   routing-aware MoE dispatch, existing tile/load variants, optional NVFP4 arithmetic
   and remaining pipeline stalls. Its scale-conversion guard is CPU-tested; GPU
   optimization and measurements are pending.
+- The [KV-cache review](docs/designs/kv-cache.md) confirms existing compressed,
+  paged and shared-prefix caching; it prioritizes failure-path checks, tier
+  promotion costs and export/restore overlap, with an independent Astra 6.3 review.
 - Redis Iris is not provisioned or live-tested. Research execution is blocked until
   prior experiments can be searched. Source inventory and scaffold preparation are preparatory work.
 - No GPU has been rented. No measured performance improvement is claimed.
