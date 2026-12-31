@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-06",
+  "experiment_id": "BLK-015",
+  "git_commit": "39b30e84508914bca3ba11781c6c03d7fe2cd51e",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/39b30e84508914bca3ba11781c6c03d7fe2cd51e",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-06/manifest.json",
+      "sha256": "d87215da16176fa43cf7e1624184c385bcc2405e8e9a838053fd6eed29381269"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-06/results.md",
+      "sha256": "37642decc43948e930f2691e0f5cb04fe302c6285c9d7f8e69a894df40631387"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-06/paired.json.gz",
+      "sha256": "795127cf7a7ccf85518032c9090606ace2ca46755950d75c5affcaaa254df858"
+    }
+  ],
+  "text": "Apple M6 CPU prefix lookup. Block LCP for restore selection measured 3.24x on synthetic mixed prompts. Head and tail rejection for exact save duplicate search measured 1.60x. Both missed controls. Early restore misses slowed and short inputs varied by order. No deployment claim. Test skipping restore candidates bounded by length with strict tie preservation.",
+  "schema_version": 1,
+  "author": "codex"
+}
