@@ -149,3 +149,33 @@ cases with the final candidate. The six-pair `--mode stability` pilot keeps
 its output separate from the ten-pair `--mode paired` confirmation.
 For measured trials follow the respective checked-in protocol and manifest.
 The CPU comparison does not compile CUDA or exercise live request handling.
+
+## L1 restore selection
+
+The [restore comparisons](../../experiments/BLK-015/runs/m6-08/results.md)
+use the pinned restore loop. To verify the stored evidence, including
+unsuccessful controls, run the following from the lab root.
+
+```sh
+python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-07
+python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-08
+```
+
+A successful replay means the archived numbers match. The verifier prints
+the failed performance gates separately. For local CPU correctness tests,
+cache the locked Cargo dependencies and both upstream commits in
+`.cache/upstream`. The patch target is
+`5bbc02b665ede77d5773009c64afaeedd4565dff`.
+
+```sh
+python3 -m scripts.cpu_checks --offline --release
+python3 -m scripts.check_restore_patches
+```
+
+The first command tests the original 256-token ring. The second regenerates
+all three diffs, applies each to a temporary copy of the target files,
+checks the selector bodies against the harness and runs the isolated Rust
+tests with the 192-token ring and patched length helper. Neither builds the
+CUDA engine. For new measurements, follow the frozen commit and commands
+in each run manifest. The `--prune` and `--winner` drivers require the
+configured history search even for an untimed check.

@@ -1,0 +1,34 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -2147,7 +2147,8 @@
+         let mut best_exact = false;
+         let mut best_enc_replay = false;
+
+-        for (i, snap) in self.prefix_cache.iter().enumerate() {
++        let mut remaining = self.prefix_cache.iter();
++        while let Some(snap) = remaining.next() {
+             let slen = snap.prefix_tokens.len();
+             let lcp = snap.view().shared(prompt).min(max_strict);
+             if lcp < 64 {
+@@ -2183,9 +2184,20 @@
+             };
+             if cand_len > best_len || (cand_len == best_len && is_exact && !best_exact) {
+                 best_len = cand_len;
+-                best_idx = Some(i);
++                best_idx = Some(self.prefix_cache.len() - remaining.len() - 1);
+                 best_exact = is_exact;
+                 best_enc_replay = enc_replay;
++
++                // Only an exact match can displace an equal-length partial match.
++                // Skip consecutive snapshots that cannot improve the selection.
++                let min_len = cand_len + usize::from(is_exact);
++                while remaining
++                    .as_slice()
++                    .first()
++                    .is_some_and(|s| s.prefix_tokens.len() < min_len)
++                {
++                    let _ = remaining.next();
++                }
+             }
+         }
+         // Check shared DDR5 L2 mirror + persistent L3 Gen-5 NVMe `kvpark` if meaningfully deeper than L1

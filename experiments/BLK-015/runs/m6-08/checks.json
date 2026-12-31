@@ -1,0 +1,326 @@
+{
+  "winner-shuffle": {
+    "case": "winner-shuffle",
+    "arm": "check",
+    "decision": [
+      47,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-nested": {
+    "case": "winner-nested",
+    "arm": "check",
+    "decision": [
+      0,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-ascending": {
+    "case": "winner-ascending",
+    "arm": "check",
+    "decision": [
+      63,
+      32640,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-firstmax": {
+    "case": "winner-firstmax",
+    "arm": "check",
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-middle": {
+    "case": "winner-middle",
+    "arm": "check",
+    "decision": [
+      32,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-last": {
+    "case": "winner-last",
+    "arm": "check",
+    "decision": [
+      63,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-near": {
+    "case": "winner-near",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-tie": {
+    "case": "winner-tie",
+    "arm": "check",
+    "decision": [
+      32,
+      32760,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-odd": {
+    "case": "winner-odd",
+    "arm": "check",
+    "decision": [
+      32,
+      32761,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-headhit": {
+    "case": "winner-headhit",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-late": {
+    "case": "winner-late",
+    "arm": "check",
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-early": {
+    "case": "winner-early",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "winner-first": {
+    "case": "winner-first",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "winner-short": {
+    "case": "winner-short",
+    "arm": "check",
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 128,
+    "samples_ns": []
+  },
+  "winner-salts": {
+    "case": "winner-salts",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4096,
+    "samples_ns": []
+  },
+  "winner-mixed": {
+    "case": "winner-mixed",
+    "arm": "check",
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-offsets": {
+    "case": "winner-offsets",
+    "arm": "check",
+    "decision": [
+      41,
+      31978,
+      false,
+      true
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-branches": {
+    "case": "winner-branches",
+    "arm": "check",
+    "decision": [
+      48,
+      32256,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-sparse": {
+    "case": "winner-sparse",
+    "arm": "check",
+    "decision": [
+      59,
+      29312,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-repeat": {
+    "case": "winner-repeat",
+    "arm": "check",
+    "decision": [
+      17,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-tenant": {
+    "case": "winner-tenant",
+    "arm": "check",
+    "decision": [
+      10,
+      24000,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-tenants": {
+    "case": "winner-tenants",
+    "arm": "check",
+    "decision": [
+      0,
+      5184,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-turns": {
+    "case": "winner-turns",
+    "arm": "check",
+    "decision": [
+      10,
+      24000,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-tenantmiss": {
+    "case": "winner-tenantmiss",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "winner-rounds": {
+    "case": "winner-rounds",
+    "arm": "check",
+    "decision": [
+      18,
+      28288,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-staggered": {
+    "case": "winner-staggered",
+    "arm": "check",
+    "decision": [
+      8,
+      28288,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "winner-small": {
+    "case": "winner-small",
+    "arm": "check",
+    "decision": [
+      6,
+      26752,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  }
+}

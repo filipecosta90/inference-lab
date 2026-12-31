@@ -18,6 +18,12 @@ The [separate lookup study](runs/m6-06/results.md) measured save and restore
 decisions outside the eviction loop. Both follow-up candidates missed control
 thresholds and remain experimental.
 
+Two later studies tested skipping L1 restore work. [Length pruning and
+perfect matches](runs/m6-07/results.md) each missed a short-miss control.
+[Skipping only after a better match](runs/m6-08/results.md) measured
+1.78× on branched prompts and 4.85× on repeated prompts. Three short
+misses remained inconclusive. Keep these changes separate from eviction.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
@@ -216,6 +222,9 @@ python3 -m scripts.turnover --verify experiments/BLK-015/runs/m6-02
 python3 -m scripts.verify_blk015 experiments/BLK-015/runs/m6-03
 python3 -m scripts.turnover --verify experiments/BLK-015/runs/m6-04
 python3 -m scripts.verify_blk015 experiments/BLK-015/runs/m6-05
+python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-06
+python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-07
+python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-08
 ```
 
 For fresh timings use the source commits and commands in each manifest

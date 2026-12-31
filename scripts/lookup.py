@@ -8,7 +8,7 @@ from statistics import median
 
 from scripts.blk015 import ARMS, AUDITED, ROOT, run, schedule, sha, summary, write_json
 from scripts.validate_manifest import validate
-from scripts.restore_policy import POLICIES
+from scripts.restore_policy import ENGINE, POLICIES
 from scripts.verify_blk015 import read_archive, require
 
 QUERIES = (
@@ -32,7 +32,7 @@ FAMILIES = ("shuffle", "nested", "ascending", "firstmax", "middle", "last", "nea
 INITIAL_PRUNE = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
 FAMILIES += ("branches", "sparse", "repeat")
 REVISED_PRUNE = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
-FAMILIES += ("tenant","tenants","turns","tenantmiss")
+FAMILIES += ("tenant", "tenants", "turns", "tenantmiss")
 PRUNE_CASES = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
 
 
@@ -124,28 +124,61 @@ def analyze(raw, cases=CASES):
     return result
 
 
+def selection_failures(results):
+    """Apply the registered paired-ratio gates, including the primary for each policy."""
+    failures = []
+    for case, values in results.items():
+        policy, family = case.split("-", 1)
+        primary = family == ("repeat" if policy == "perfect" else "branches")
+        low = values["interval"][0]
+        if (low <= 1.05 if primary else low < 1 / 1.02):
+            failures.append((case, "lower endpoint"))
+        for key in ("order_ratio", "drift_ratio"):
+            if not 0.90 <= values[key] <= 1.10:
+                failures.append((case, key))
+    return failures
+
+
 def verify_run(folder):
     doc = json.loads((folder / "manifest.json").read_text())
     errors = validate(doc, folder)
     require(not errors, str(errors))
     require(doc["upstream_commit"] == AUDITED and doc["experiment_id"] == "BLK-015",
             "wrong source or experiment")
-    stages = ("initial", "revised", "pilot", "paired")
     files = {"protocol.md", "context.json", "system.txt", "memory-0.json",
              "memory-1.json", "billing.json", "checks.json"}
+    design = doc["design"]
+    if "stages" in design:
+        winner = design["candidate"] == ["winner"]
+        policies = ["winner"] if winner else list(POLICIES)
+        require(design["candidate"] == policies and design["patch_target"] == ENGINE,
+                "unexpected restore patch")
+        stages = ("indexed", "final", "paired") if winner else (
+            "pilot", "revised", "tenant", "filtered", "final", "paired")
+        revisions = design["stages"]
+        require(set(revisions) == set(stages), "wrong tuning history")
+        files.update(policy + ".patch" for policy in policies)
+        stage_cases = {stage: WINNER_CASES if winner else PRUNE_CASES for stage in stages}
+        if not winner:
+            stage_cases.update(pilot=INITIAL_PRUNE, revised=REVISED_PRUNE)
+    else:
+        stages = ("initial", "revised", "pilot", "paired")
+        revisions = {s: design[s + "_commit"] for s in stages}
+        stage_cases = {s: INITIAL if s == "initial" else CASES for s in stages}
     files.update(mode + suffix for mode in stages for suffix in (".json", ".json.gz"))
     require(files == {a["path"] for a in doc["artifacts"]}, "missing artifacts")
     require(json.loads((folder / "billing.json").read_text()) == doc["cost"], "billing mismatch")
     checks = json.loads((folder / "checks.json").read_text())
+    require(set(checks) == set(stage_cases["paired"]), "wrong case inventory")
     for stage in stages:
         raw = read_archive(folder / f"{stage}.json.gz")
         ctx = json.loads(raw["context.json"])
         mode = "paired" if stage == "paired" else "pilot"
-        require(ctx["mode"] == mode and ctx["lab_commit"] == doc["design"][stage + "_commit"],
+        require(ctx["mode"] == mode and ctx["lab_commit"] == revisions[stage],
                 "source mismatch")
-        if stage in ("pilot", "paired"):
+        if stage in stages[-2:]:
             require(ctx["binary_sha256"] == doc["design"]["binary"], "build mismatch")
-        cases = INITIAL if stage == "initial" else CASES
+        cases = stage_cases[stage]
         computed = analyze(raw, cases)
         require(computed == json.loads((folder / f"{stage}.json").read_text()), "summary differs")
         for case in cases:
@@ -171,7 +204,11 @@ def main():
     options.add_argument("--prune", action="store_true", help="Compare L1 restore early-out policies")
     args = parser.parse_args()
     if args.verify:
-        print("Verified", len(verify_run(args.verify)), "lookup cases")
+        results = verify_run(args.verify)
+        print("Verified", len(results), "lookup cases")
+        if results.keys() in (PRUNE_CASES.keys(), WINNER_CASES.keys()):
+            for case, reason in selection_failures(results):
+                print("Failed performance gate", case, reason)
         return
     if not args.output:
         parser.error("--output requires a new directory")

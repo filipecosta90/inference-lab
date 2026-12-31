@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-//! BLK-015. Compare the exact L1 scan with two isolated early-out rules.
+//! BLK-015. Compare the exact L1 scan with three early-out rules.
 use super::*;
 use crate::prefix_policy::longest_common_prefix;
 
@@ -203,6 +203,36 @@ mod tests {
                 assert_eq!(cache.check(prompt), (Some(0), 32760, true, false));
             }
         }
+    }
+
+    #[test]
+    fn replay_depends_on_ring_capacity() {
+        let tokens = vec![17; 512];
+        let prompt = PrefixView {
+            tokens: &tokens,
+            images: &[],
+            salt: None,
+        };
+        let mut snap = Snapshot {
+            prefix_tokens: tokens.clone(),
+            images: vec![],
+            salt: None,
+            window_blocks: vec![],
+        };
+        snap.prefix_tokens[416] = 19;
+        let mut cache = Cache {
+            prefix_cache: vec![snap],
+        };
+        // At position 416 a full 128-token window starts at 288.
+        // The 256-ring starts at 256, the 192-ring at 320.
+        let expected = match WINDOW_RING_CAP {
+            256 => (Some(0), 416, false, false),
+            192 => (Some(0), 288, false, true),
+            _ => panic!("unreviewed window length"),
+        };
+        assert_eq!(cache.check(prompt), expected);
+        cache.prefix_cache[0].window_blocks = vec![(); 4];
+        assert_eq!(cache.check(prompt), (Some(0), 416, false, false));
     }
 
     #[test]

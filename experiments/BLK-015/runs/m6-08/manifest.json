@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "After a better L1 restore match, skip the immediately following run of ineligible lengths without a per-miss test.",
+  "lab_commit": "cd29ff5edbbc624300b27bf505c806740a10d276",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "cd29ff5edbbc624300b27bf505c806740a10d276",
+  "candidate_commit": "cd29ff5edbbc624300b27bf505c806740a10d276",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach e935418b6a141552b65ce24fb93d42bae8267e6c",
+    "python3 -m scripts.lookup --winner --mode pilot --output .cache/winner-indexed",
+    "git checkout --detach 123fa260ebb8d5587eaed2d9ccf698422edeb48b",
+    "python3 -m scripts.lookup --winner --mode pilot --output .cache/winner-final",
+    "git checkout --detach cd29ff5edbbc624300b27bf505c806740a10d276",
+    "python3 -m scripts.lookup --winner --mode paired --output .cache/winner-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU prune only on new winner restore same tenant miss regressions",
+    "related_query": "BLK-015 exact tie strict replay L1 partial restore CPU lookup",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "cd29ff5edbbc624300b27bf505c806740a10d276",
+    "evidence_ids": [
+      "blk015-m6-07",
+      "blk015-m6-03",
+      "blk015-m6-06",
+      "blk015-identity",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-04",
+      "blk015-m6-05",
+      "blk015-traces",
+      "blk015-design"
+    ],
+    "coverage": "Committed public lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned L1 selection, original winner order and replay policy.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All 540 paired-stage processes reproduced the reference slot, length, exact and encoder replay flags."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "1.78x on branched prompts and 4.85x on repeated prompts. Early, first-token and same-tenant misses failed the lower endpoint gate.",
+    "profiling": "Wall clock per warm batch. No PMU counters captured. No device or transfer work."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/protocol.md",
+      "sha256": "62e76239e645a3b2e845a7866268376a81932c6b3e481663488a841514b5f7d0"
+    },
+    {
+      "role": "pilot",
+      "path": "indexed.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/indexed.json.gz",
+      "sha256": "2f9b3fb5f28891ce214d90362007f6ecb41582bd19e917a35ce1314dede89a98"
+    },
+    {
+      "role": "analysis",
+      "path": "indexed.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/indexed.json",
+      "sha256": "4e02bb1be32a2d18bf7db2972a3aa830c398d4c52c0500d903c17088d41f8b82"
+    },
+    {
+      "role": "pilot",
+      "path": "final.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/final.json.gz",
+      "sha256": "ffc4e0b555a9bd343362b7e67b8b9b259bd03e65e69f718b2dbb0a0a310f875c"
+    },
+    {
+      "role": "analysis",
+      "path": "final.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/final.json",
+      "sha256": "c5f94412aca091c51fe8df8aa82fb816448e08338c5c6b22d81252b1be31ac32"
+    },
+    {
+      "role": "measurements",
+      "path": "paired.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/paired.json.gz",
+      "sha256": "02121dfb6e257f5c9e7495dcbd9d816a2a33b61bb429c849b7aeffe61ca1f25e"
+    },
+    {
+      "role": "analysis",
+      "path": "paired.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/paired.json",
+      "sha256": "7d0a7562f060e6d552a2360f8d026003e2cc1fc4f2fbe030a6e880cc40409868"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/system.txt",
+      "sha256": "10004479c2793b909460f5077c852870200b2f322e260452912db14ec0eadac7"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/memory-0.json",
+      "sha256": "c0011ebf651ccb1894c94101377ccd034748eef488916ccb911148289d71bb87"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/memory-1.json",
+      "sha256": "864a97dcf3eb55c8eccf500d8ce2a5987f7283bd97091199ff0968763a481e69"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/context.json",
+      "sha256": "073c8fa8c614b8e82da4b1ec8793426afcb14d890b831e0c9852f514748e2d62"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/checks.json",
+      "sha256": "fd8f9a3a7b988bdb806a879eec6f237859ac09845e026f52fc762e9eabdc87fa"
+    },
+    {
+      "role": "candidate",
+      "path": "winner.patch",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/winner.patch",
+      "sha256": "c6ee164bfa96c0a4e974d3a59add06b7422f0a1ed6904b6014dcf382014d8fab"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-08/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "No selector mismatch. The short miss controls were inconclusive under the registered two percent non-regression criterion. Hold the patch.",
+  "next_steps": "Validate on representative server traces before integration.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "407d49706989ac711a9280174994cf2e5db2cdc7fdae28e25d4071e8e8fe39bc",
+    "baseline": "pinned L1 loop",
+    "candidate": [
+      "winner"
+    ],
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-07",
+    "patch_target": "5bbc02b665ede77d5773009c64afaeedd4565dff",
+    "stages": {
+      "indexed": "e935418b6a141552b65ce24fb93d42bae8267e6c",
+      "final": "123fa260ebb8d5587eaed2d9ccf698422edeb48b",
+      "paired": "cd29ff5edbbc624300b27bf505c806740a10d276"
+    }
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}
