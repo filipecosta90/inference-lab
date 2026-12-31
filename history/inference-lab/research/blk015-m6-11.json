@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-11",
+  "experiment_id": "BLK-015",
+  "git_commit": "b1484ab409b3f6d8462dcf5e8b3c6d701ceb1427",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/b1484ab409b3f6d8462dcf5e8b3c6d701ceb1427",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-11/manifest.json",
+      "sha256": "a3119da27f19221d4406b70b8219b4eda9e27b45a452fed7bc170bd82cd8bf0e"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-11/raw.json.gz",
+      "sha256": "a6c9c0b30c35fe61ae95aebe10c9010baa3e2db76302853ad3fd2f6fd854ba8d"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-11/results.md",
+      "sha256": "fb747e44c915fc0870efb1a1bc03bd7888ac3b8f953f87a26e09325cbfa60e53"
+    }
+  ],
+  "text": "Apple M6 CPU prefix restore 192-token ring with native snapshot layout. Balanced ABBA or BAAB removed the systematic order difference seen in m6-10. All 18 comparisons and six calibrations passed. Primary 1.076x, repeat 2.012x, mixed 1.300x. Worst median 0.992x on first-token miss. No live engine.",
+  "schema_version": 1,
+  "author": "codex"
+}
