@@ -128,3 +128,28 @@ JSON replay, evidence validation, and failure distinct from empty search. Test
 provider-specific transport separately. Mock results do not prove live compatibility.
 New adapters implement `MemoryBackend` and register in `from_environment`; research
 code, records and agent instructions should not change when storage changes.
+
+## Offline research with committed Git history
+
+For the owner-authorized CPU work while Iris is deferred, select the local Git
+corpus explicitly in the current shell. The default provider remains unchanged.
+
+```sh
+export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab
+export LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex
+python3 -m scripts.memory search 'BLK-015 CPU Apple M6 prefix eviction failures'
+```
+
+Search reads only the committed records under `history/OWNER/NAMESPACE/`.
+Each search verifies SHA-256 against the referenced Git blobs and reports
+the history commit and number of records scanned. Fetch full history first
+when using another checkout. Missing history, evidence or checksums fail closed.
+Use `git:/relative/path` artifact URIs. The HTTPS repository URL identifies
+the origin and commit. Unpublished commits are resolvable in the local clone only.
+
+`python3 -m scripts.memory record FILE` creates a JSON file for review. Commit
+the evidence first and the memory file separately. The entry becomes searchable
+after committing. Git permissions and review govern access. This local corpus
+covers indexed lab evidence only, with lexical retrieval and no remote sync.
+Keep private reports and credentials out of the index. Reconcile this history
+explicitly before enabling a hosted provider.
