@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "An eager ancestor index adds costs for short cache lifetimes. Searching longest first on eviction can avoid maintenance and repeated matching.",
+  "lab_commit": "fc6dfb074298663cb0b55a9aad6739c21a6f7b32",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "fc6dfb074298663cb0b55a9aad6739c21a6f7b32",
+  "candidate_commit": "fc6dfb074298663cb0b55a9aad6739c21a6f7b32",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach fc6dfb074298663cb0b55a9aad6739c21a6f7b32",
+    "python3 -m scripts.cpu_checks --offline --release",
+    "python3 -m scripts.memory search 'BLK-015 Apple M6 CPU cold fills sparse eviction index low turnover regression'",
+    "python3 -m scripts.memory search 'BLK-015 Apple M6 CPU longest-first scan sparse eviction regression late divergence'",
+    "python3 -m scripts.turnover --mode explore --output .cache/turnover"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU cold fills sparse eviction index low turnover regression",
+    "related_query": "BLK-015 Apple M6 CPU longest-first scan sparse eviction regression late divergence",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "fc6dfb074298663cb0b55a9aad6739c21a6f7b32",
+    "evidence_ids": [
+      "blk015-m6-01",
+      "blk015-traces",
+      "blk015-identity",
+      "blk015-design",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed local lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned compute_shorter_ancestors and select_prefix_eviction_victim at every mutation, whole lifecycle victim and survivor IDs and 16 GiB logical cap.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All eight references and 144 fresh process checks passed. All repeated lifecycles in each process agreed."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Eager masks cost 4.30 ms on first fill against 0.584 microseconds for the scan. Slower through four nested replacements and faster at 16 and 64. Ordered scan improved one replacement 3.44x but was essentially tied when branches diverged late.",
+    "profiling": "Wall clock per Rust lifecycle. No hardware counters available. Check outputs include logical byte accounting."
+  },
+  "artifacts": [
+    {
+      "role": "measurements",
+      "path": "raw.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/raw.json.gz",
+      "sha256": "b5036b54e3fd3cbda5cd35d47f6bb46e512fa6a5d89e9405322882d234a6e203"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/summary.json",
+      "sha256": "b4e3a3f13d6f31297a3b763dc510746630d74c94f9b26663cdfb4dbacfbe3f74"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/context.json",
+      "sha256": "ad7a4f35b2f758c8477cf8fa6dbdf86cb46507e2517b31128b74dd18e4293d18"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/system.txt",
+      "sha256": "b5270a44bfe050c4182f776d731ca115eaa5973bb6682038d9ea8a78d9d7bcc5"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/protocol.md",
+      "sha256": "92099ccb6dfa6c0a3ac73a8d65fd59578c961d8d32969f43714be2c55adf9f8e"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/memory-0.json",
+      "sha256": "8d44f33157e0b7869d11635ad1aaa1da93831a79b248fd1cf7c624b6f96bb42c"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/memory-1.json",
+      "sha256": "59b9c1bb7a14501229733fb4514b9e235c587db5e8ec34686f59d80393e5df19"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-02/checks.json",
+      "sha256": "1c210d946ef55270bc390b92d1cc0600f1c2991d53a4a2d37a8d3f5f8700a10a"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Reject unconditional eager maintenance on these cold fills. An ordered search on eviction avoids index writes but still rereads long shared text on near misses.",
+  "next_steps": "Test a stateless scan that proves a common token prefix once. Validate salt and positioned image boundaries on held-out traces.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "01704de330324e4ae62605e75694d3ffcc746eab637efd48dc360b42b0e30689",
+    "baseline": "scan",
+    "candidate": [
+      "eager",
+      "ordered"
+    ],
+    "seed": 211,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-01 comparison found high turnover gains. No previous low turnover timing located."
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}

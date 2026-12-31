@@ -1,0 +1,30 @@
+Thu Dec 31 03:31:22 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+hw.perflevel0.name: Super
+hw.perflevel0.physicalcpu: 2
+hw.perflevel1.name: Performance
+hw.perflevel1.physicalcpu: 4
+hw.perflevel2.name: Efficiency
+hw.perflevel2.physicalcpu: 6
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 0.62 0.82 1.07 }
+Thu Dec 31 03:31:29 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+hw.perflevel0.name: Super
+hw.perflevel0.physicalcpu: 2
+hw.perflevel1.name: Performance
+hw.perflevel1.physicalcpu: 4
+hw.perflevel2.name: Efficiency
+hw.perflevel2.physicalcpu: 6
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 0.65 0.82 1.07 }
