@@ -1,0 +1,138 @@
+"""BLK-015 CPU follow-up. Compare exact duplicate detection and L1 restore selection."""
+
+import argparse
+import gzip
+import json
+from pathlib import Path
+from statistics import median
+
+from scripts.blk015 import ARMS, AUDITED, ROOT, run, schedule, sha, summary, write_json
+from scripts.validate_manifest import validate
+from scripts.verify_blk015 import read_archive, require
+
+QUERIES = (
+    "BLK-015 Apple M6 CPU longest_common_prefix shared restore duplicate cache probes early mismatch regression",
+    "BLK-015 common prefix LCP short prompt failures salt image comparison latency CPU",
+)
+CASES = {f"{path}-{family}": 64 for path in ("save", "restore") for family in
+         ("late", "early", "hit", "short", "template", "mixed", "lengths", "salts")}
+
+
+def check(row, case, arm, oracle=None):
+    require(row["case"] == case and row["arm"] == arm, "wrong case or arm")
+    decision = row["decision"]
+    require(len(decision) == 4 and type(decision[0]) is int and -1 <= decision[0] < CASES[case]
+            and type(decision[1]) is int and 0 <= decision[1] < 32768
+            and all(type(b) is bool for b in decision[2:]), "invalid decision")
+    if case.startswith("save-"):
+        hit = case == "save-hit"
+        require(decision == [63 if hit else -1, 0, hit, False], "incorrect duplicate")
+    require(type(row["batch"]) is int and row["batch"] > 0, "invalid batch")
+    values = row["samples_ns"]
+    if arm == "check":
+        require(not values, "timed correctness check")
+        return
+    require(decision == oracle["decision"] and row["batch"] == oracle["batch"], "oracle mismatch")
+    require(len(values) == 30 and all(type(v) is int and v > 0 for v in values), "missing samples")
+    return median(values) / row["batch"]
+
+
+def collect(worker, output, cases, mode):
+    def sample(case, arm, label, oracle=None):
+        row = worker("lookup:" + case, arm)
+        write_json(output / f"{case}-{label}.json", row)
+        check(row, case, arm, oracle)
+        return row
+
+    refs = {case: sample(case, "check", "check") for case in cases}
+    if mode == "check":
+        return
+    orders = schedule(2 if mode == "pilot" else 10)
+    write_json(output / "schedule.json", orders)
+    for case in cases:
+        for i, arms in enumerate(orders):
+            for arm in arms:
+                sample(case, arm, f"{i}-{arm}", refs[case])
+        print(case, "complete", flush=True)
+
+
+def analyze(raw):
+    digests = json.loads(raw["checksums.json"])
+    require(digests == {name: sha(value.encode()) for name, value in raw.items()
+                        if name != "checksums.json"}, "raw checksum mismatch")
+    data = {key: json.loads(value) for key, value in raw.items()}
+    ctx = data.pop("context.json")
+    require(ctx["mode"] in ("pilot", "paired") and ctx["cases"] == CASES and not ctx["dirty"]
+            and ctx["upstream"] == AUDITED, "source or case mismatch")
+    orders = schedule(2 if ctx["mode"] == "pilot" else 10)
+    require(data.pop("schedule.json") == [list(pair) for pair in orders], "wrong order")
+    for i, query in enumerate(QUERIES):
+        name = f"memory-{i}.json"
+        require(data.pop(name)["query"] == query and digests[name] == ctx["memory_searches"][i],
+                "wrong history")
+    result = {}
+    for case in CASES:
+        ref = data.pop(f"{case}-check.json")
+        check(ref, case, "check")
+        pairs = []
+        for i, arms in enumerate(orders):
+            pair = {}
+            for arm in arms:
+                key = f"{case}-{i}-{arm}.json"
+                require(key in data, "missing receipt")
+                pair[arm] = check(data.pop(key), case, arm, ref)
+            pairs.append(pair)
+        ratios = [p["baseline"]/p["candidate"] for p in pairs]
+        values = dict(decision=ref["decision"], batch=ref["batch"], ratios=ratios,
+                      median_ns={a: median(p[a] for p in pairs) for a in ARMS})
+        if len(pairs) == 10:
+            values.update(summary(pairs))
+            ab = median(r for r, order in zip(ratios, orders) if order == ARMS)
+            ba = median(r for r, order in zip(ratios, orders) if order != ARMS)
+            values.update(order_ratio=ab/ba, drift_ratio=median(ratios[5:])/median(ratios[:5]))
+        result[case] = values
+    require(list(data) == ["checksums.json"], "unexpected receipts")
+    return result
+
+
+def verify_run(folder):
+    doc = json.loads((folder / "manifest.json").read_text())
+    errors = validate(doc, folder)
+    require(not errors, str(errors))
+    runs = [read_archive(folder / f"{mode}.json.gz") for mode in ("pilot", "paired")]
+    for mode, raw in zip(("pilot", "paired"), runs):
+        ctx = json.loads(raw["context.json"])
+        require(ctx["mode"] == mode and ctx["binary_sha256"] == doc["design"]["binary"]
+                and ctx["lab_commit"] == doc["design"][mode + "_commit"], "build mismatch")
+        computed = analyze(raw)
+        require(computed == json.loads((folder / f"{mode}.json").read_text()), "summary differs")
+        for case in CASES:
+            name = f"{case}-check.json"
+            require(raw[name] == runs[0][name], "decision changed since pilot")
+    require(ctx["lab_commit"] == doc["lab_commit"] == doc["baseline_commit"]
+            == doc["candidate_commit"], "source mismatch")
+    return computed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
+    parser.add_argument("--mode", choices=["check", "pilot", "paired"], default="check")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+    if args.verify:
+        print("Verified", len(verify_run(args.verify)), "lookup cases")
+        return
+    if not args.output:
+        parser.error("--output requires a new directory")
+    run(args, args.output, cases=CASES, queries=QUERIES, series=collect)
+    if args.mode != "check":
+        raw = {p.name: p.read_text() for p in sorted(args.output.iterdir())}
+        result = analyze(raw)
+        (args.output / "raw.json.gz").write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
+        write_json(args.output / "summary.json", result)
+
+
+if __name__ == "__main__":
+    main()

@@ -7,6 +7,8 @@ fn main() {
     assert!(args.next().is_none());
     if let Some(case) = case.strip_prefix("turnover:") {
         inference_lab_cpu::turnover(case, &arm);
+    } else if let Some(case) = case.strip_prefix("lookup:") {
+        inference_lab_cpu::lookup(case, &arm);
     } else {
         inference_lab_cpu::replay(&case, &arm);
     }

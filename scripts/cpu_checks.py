@@ -54,6 +54,14 @@ def prepare(checkout, dest):
         + "impl HostPages {\n" + lines(paged, 436, 500) + "}\n"
         + lines(paged, 763, 908) + "}\n"
     )
+    prefix = blob(ENGINE + "model/prefix_cache.rs")
+    lookup = lines(prefix, 2075, 2121)
+    if lookup.count("snap.view().shared(prompt)") != 1:
+        raise ValueError("Unexpected L1 lookup loop")
+    (src / "lookup_loop.rs").write_text(
+        "{\n" + lookup.replace("snap.view().shared(prompt)", "shared::<FAST>(snap.view(), prompt)")
+        + "(best_idx, best_len, best_exact, best_enc_replay)\n}\n"
+    )
     # Portable CPU functions only. Compare the pinned Rust implementation to
     # the lab's independent binary64 decoder rounded to IEEE binary32.
     (src / "scalar.rs").write_text(lines(blob(ENGINE + "model/cpu_mxfp4.rs"), 20, 252))
