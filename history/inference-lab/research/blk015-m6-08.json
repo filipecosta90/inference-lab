@@ -1,0 +1,27 @@
+{
+  "id": "blk015-m6-08",
+  "experiment_id": "BLK-015",
+  "git_commit": "48eed5630c9251b215f67252cb2e5c564e3f02c7",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/48eed5630c9251b215f67252cb2e5c564e3f02c7",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-08/manifest.json",
+      "sha256": "d5c24070443f55b8210618fa8a25c25e4c57dd0ec58fdfd1e7f5594a2bda1024"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-08/paired.json.gz",
+      "sha256": "02121dfb6e257f5c9e7495dcbd9d816a2a33b61bb429c849b7aeffe61ca1f25e"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-08/winner.patch",
+      "sha256": "c6ee164bfa96c0a4e974d3a59add06b7422f0a1ed6904b6014dcf382014d8fab"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-08/results.md",
+      "sha256": "cf15649e8661ac2a58052a6c45706e5e8c73235b41dfb3ce64f16a126374f7b1"
+    }
+  ],
+  "text": "Apple M6 CPU L1 prefix restore selection. Prune consecutive slots only after a better match. 1.78x branched, 4.85x repeated at the 256-token ring. Early, first and same-tenant misses failed lower-ratio gates. Test 192-token ring and actual block coverage before integration. Hold patch.",
+  "schema_version": 1,
+  "author": "codex"
+}
