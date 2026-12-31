@@ -5,5 +5,9 @@ fn main() {
     let case = args.next().expect("expected fixture");
     let arm = args.next().expect("expected arm");
     assert!(args.next().is_none());
-    inference_lab_cpu::replay(&case, &arm);
+    if let Some(case) = case.strip_prefix("turnover:") {
+        inference_lab_cpu::turnover(case, &arm);
+    } else {
+        inference_lab_cpu::replay(&case, &arm);
+    }
 }

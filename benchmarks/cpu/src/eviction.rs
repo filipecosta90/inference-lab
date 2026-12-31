@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! BLK-015. One mask per descendant, with bits in the engine's current slot order.
 pub mod trace;
+pub mod turnover;
 use crate::image_prefix::ImageSpan;
 #[cfg(test)]
 use crate::image_prefix::{ImageInterner, sample};
@@ -119,6 +120,7 @@ impl Index {
     fn check(&self) -> Option<usize> {
         let views: Vec<_> = self.entries.iter().map(Entry::view).collect();
         let expected = compute_shorter_ancestors(&views);
+        assert_eq!(turnover::longest_first(&views), expected);
         let actual = self.ancestors();
         assert_eq!(self.masks.len(), views.len());
         // Check even the ancestors hidden by a longer match. A stale shorter

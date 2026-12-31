@@ -26,3 +26,4 @@ pub use eviction::trace::replay;
 mod paged_kv;
 #[cfg(test)]
 mod precision;
+pub use eviction::turnover::replay as turnover;

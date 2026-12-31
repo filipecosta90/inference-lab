@@ -34,10 +34,10 @@ def write_json(path, obj):
         stream.write("\n")
 
 
-def history():
+def history(queries=QUERIES):
     # Keep connection credentials out of the Cargo build and worker environments.
     found = []
-    for query in QUERIES:
+    for query in queries:
         raw = subprocess.check_output(
             [sys.executable, "-m", "scripts.memory", "search", query], cwd=ROOT
         )
@@ -118,11 +118,11 @@ def run_series(worker, output, cases, mode):
     write_json(output / "timings.json", results)
 
 
-def run(args, output):
+def run(args, output, *, cases=CASES, queries=QUERIES, series=run_series):
     lookups = []
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
     if args.mode != "check":
-        lookups = history()
+        lookups = history(queries)
         if dirty:
             raise ValueError("Timing requires a clean source tree")
     output.mkdir(parents=True, mode=0o700, exist_ok=False)
@@ -148,13 +148,13 @@ def run(args, output):
             "cargo": subprocess.check_output([cargo, "-V"], text=True, env=env, cwd=crate).strip(),
             "dirty": dirty,
             "recorded_at": datetime.now(timezone.utc).isoformat(),
-            "cases": CASES, "memory_searches": [sha(raw) for raw in lookups],
+            "cases": cases, "memory_searches": [sha(raw) for raw in lookups],
         })
 
         def worker(case, arm):
             return json.loads(subprocess.check_output([executable, case, arm], env=env, cwd=crate))
 
-        run_series(worker, output, CASES, args.mode)
+        series(worker, output, cases, args.mode)
     write_json(output / "checksums.json", {p.name: sha(p.read_bytes()) for p in sorted(output.iterdir())})
 
 
