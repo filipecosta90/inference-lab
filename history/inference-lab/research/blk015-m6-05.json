@@ -1,0 +1,27 @@
+{
+  "id": "blk015-m6-05",
+  "experiment_id": "BLK-015",
+  "git_commit": "3d622c49d8fd80cb9bbe38a74cb29e3e82b9b422",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/3d622c49d8fd80cb9bbe38a74cb29e3e82b9b422",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/results.md",
+      "sha256": "73dfb5f94deffb9c4b15a3a776dff8d4cd832f481182cbecbb1c1e9c3c8cfda8"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-05/manifest.json",
+      "sha256": "eb02ed048cf75c665781c8b2fe78737b276b2ea35368fd96bd70b0485b14aeb5"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-05/paired.json.gz",
+      "sha256": "11de04cd602a4d5cd72fca839d8f44789f21fe973c014a8fb014c20b8640e489"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-05/prefix-policy.patch",
+      "sha256": "751859ba8122c5089980e6449c8c0f60a4e26b235ad411f08ce032c256f7784c"
+    }
+  ],
+  "text": "Guarded stateless prefix ancestor CPU policy. Apple M6 nested64 median paired speed ratio 8.54x, 13 controls passed. All 65,960 victim decisions per arm matched. No inference speed claim. See m6-02 for the cold fill regression and m6-04 for the equal length regression. Validate real snapshot frequency before adoption.",
+  "schema_version": 1,
+  "author": "codex"
+}
