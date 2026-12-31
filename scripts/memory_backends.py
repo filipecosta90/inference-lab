@@ -114,6 +114,9 @@ def from_environment(environ) -> MemoryBackend:
     agent = environ.get("LAB_AGENT_ID", "").strip()
     if not agent:
         raise MemoryError("LAB_AGENT_ID is required; any agent runtime may supply an identity")
+    if provider == "git":
+        from scripts.git_memory import GitMemory
+        return GitMemory(scope, agent)
     if provider == "sqlite":
         path = environ.get("LAB_MEMORY_SQLITE_PATH", "")
         if not path.strip():

@@ -1,0 +1,19 @@
+{
+  "id": "hop003-numerics",
+  "experiment_id": "HOP-003",
+  "git_commit": "9a32305ddb540692459a490eea65c928767ca658",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/9a32305ddb540692459a490eea65c928767ca658",
+  "artifacts": [
+    {
+      "uri": "git:/docs/validation/2026-12-31-traces/rust-release.txt",
+      "sha256": "f53ef24cd6af7bc453fdf8fd50c3f21e1570e3038715a158c1ee9de206177e08"
+    },
+    {
+      "uri": "git:/benchmarks/cpu/README.md",
+      "sha256": "909c2e64b4a1a4aef893bddf68a910b67052bfe27fbc7142934f75179051b23a"
+    }
+  ],
+  "text": "HOP-005 MXFP4 scalar CPU failures. Scaling before or after accumulation can overflow on synthetic finite dots. Validate numerical range and rounding. No CUDA execution or checkpoint frequency estimate.",
+  "schema_version": 1,
+  "author": "codex"
+}

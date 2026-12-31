@@ -1,0 +1,19 @@
+{
+  "id": "blk015-design",
+  "experiment_id": "BLK-015",
+  "git_commit": "f906066220e7d10ccd31c874e9a685b0d4e097af",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/f906066220e7d10ccd31c874e9a685b0d4e097af",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/plan.json",
+      "sha256": "3f2e54f7a0446a7f1d6da0d0648323627a5244728058a6e99a1607d824400138"
+    },
+    {
+      "uri": "git:/docs/experiment-protocol.md",
+      "sha256": "a321ca86f8fbad86f534f0e7123ac58f17714d1adfe8d067fa50ab7f2931b13c"
+    }
+  ],
+  "text": "CPU prefix cache incremental shorter ancestor index vs pairwise scans. Test long shared prefixes, disjoint IDs, swap_remove, protected branches, salt and image identity. A simpler scan may win for disjoint prompts. No upstream timed trial located.",
+  "schema_version": 1,
+  "author": "codex"
+}

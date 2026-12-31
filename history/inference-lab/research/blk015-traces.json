@@ -1,0 +1,19 @@
+{
+  "id": "blk015-traces",
+  "experiment_id": "BLK-015",
+  "git_commit": "9a32305ddb540692459a490eea65c928767ca658",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/9a32305ddb540692459a490eea65c928767ca658",
+  "artifacts": [
+    {
+      "uri": "git:/docs/validation/2026-12-31-traces/report.json",
+      "sha256": "9831667f1ef6a5ab91b6f88f2cf9de3b6b38cc1b517a767cc8950924be97e3ff"
+    },
+    {
+      "uri": "git:/docs/validation/2026-12-31-traces/replay/checksums.json",
+      "sha256": "bfc7df0ade2ebf31c9c850c47715a0f0cd97e2914d864e6c1c1fe83144450e3e"
+    }
+  ],
+  "text": "CPU Apple M6 prefix eviction metadata. Five untimed workloads, 5000 mutations and 2384 victim decisions matched. Timed evidence absent. Check disjoint regression and order effects. Logical peak under the 16 GiB cap.",
+  "schema_version": 1,
+  "author": "codex"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "blk015-identity",
+  "experiment_id": "BLK-015",
+  "git_commit": "b47c0f56407114e6f43a47a154004ba29721513f",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/b47c0f56407114e6f43a47a154004ba29721513f",
+  "artifacts": [
+    {
+      "uri": "git:/docs/validation/2026-12-31-cpu/report.json",
+      "sha256": "a0585560416b0db458574afa2f1d224324c14b3d5be0328234680b887853742d"
+    }
+  ],
+  "text": "Apple M6 CPU prefix eviction tests for swap_remove, salt isolation, positioned image histories, protected user branches, tie handling and empty cache. No timing conclusions.",
+  "schema_version": 1,
+  "author": "codex"
+}
