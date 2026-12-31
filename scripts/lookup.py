@@ -14,8 +14,12 @@ QUERIES = (
     "BLK-015 Apple M6 CPU longest_common_prefix shared restore duplicate cache probes early mismatch regression",
     "BLK-015 common prefix LCP short prompt failures salt image comparison latency CPU",
 )
-CASES = {f"{path}-{family}": 64 for path in ("save", "restore") for family in
+INITIAL = {f"{path}-{family}": 64 for path in ("save", "restore") for family in
          ("late", "early", "hit", "short", "template", "mixed", "lengths", "salts")}
+
+
+CASES = {**INITIAL, **{f"{path}-{family}": 64 for path in ("save", "restore") for family in
+                     ("first", "headhit", "offsets")}}
 
 
 def check(row, case, arm, oracle=None):
@@ -25,8 +29,8 @@ def check(row, case, arm, oracle=None):
             and type(decision[1]) is int and 0 <= decision[1] < 32768
             and all(type(b) is bool for b in decision[2:]), "invalid decision")
     if case.startswith("save-"):
-        hit = case == "save-hit"
-        require(decision == [63 if hit else -1, 0, hit, False], "incorrect duplicate")
+        hit = case in ("save-hit", "save-headhit")
+        require(decision == [0 if case == "save-headhit" else 63 if hit else -1, 0, hit, False], "incorrect duplicate")
     require(type(row["batch"]) is int and row["batch"] > 0, "invalid batch")
     values = row["samples_ns"]
     if arm == "check":
@@ -56,13 +60,13 @@ def collect(worker, output, cases, mode):
         print(case, "complete", flush=True)
 
 
-def analyze(raw):
+def analyze(raw, cases=CASES):
     digests = json.loads(raw["checksums.json"])
     require(digests == {name: sha(value.encode()) for name, value in raw.items()
                         if name != "checksums.json"}, "raw checksum mismatch")
     data = {key: json.loads(value) for key, value in raw.items()}
     ctx = data.pop("context.json")
-    require(ctx["mode"] in ("pilot", "paired") and ctx["cases"] == CASES and not ctx["dirty"]
+    require(ctx["mode"] in ("pilot", "paired") and ctx["cases"] == cases and not ctx["dirty"]
             and ctx["upstream"] == AUDITED, "source or case mismatch")
     orders = schedule(2 if ctx["mode"] == "pilot" else 10)
     require(data.pop("schedule.json") == [list(pair) for pair in orders], "wrong order")
@@ -71,7 +75,7 @@ def analyze(raw):
         require(data.pop(name)["query"] == query and digests[name] == ctx["memory_searches"][i],
                 "wrong history")
     result = {}
-    for case in CASES:
+    for case in cases:
         ref = data.pop(f"{case}-check.json")
         check(ref, case, "check")
         pairs = []

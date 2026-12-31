@@ -11,8 +11,11 @@ fn block_lcp(a: &[u32], b: &[u32]) -> usize {
     // Keep an early miss cheap. Skip only blocks proven equal, then resolve
     // the first unequal block (or the trailing partial block) exactly.
     let n = a.len().min(b.len());
+    if n < 264 {
+        return crate::prefix_policy::longest_common_prefix(a, b);
+    }
     let mut i = 0;
-    while i < n.min(8) {
+    while i < 8 {
         if a[i] != b[i] {
             return i;
         }
@@ -46,7 +49,8 @@ fn duplicate<const FAST: bool>(a: PrefixView<'_>, b: PrefixView<'_>) -> bool {
         if n != b.tokens.len() || a.salt != b.salt {
             return false;
         }
-        if n >= 256 && (a.tokens[0] != b.tokens[0] || a.tokens[n - 16..] != b.tokens[n - 16..]) {
+        if n >= 256 && (a.tokens[..4] != b.tokens[..4] || a.tokens[n - 16..] != b.tokens[n - 16..])
+        {
             return false;
         }
     }
@@ -106,6 +110,10 @@ fn fixture(family: &str) -> (Cache, Vec<u32>) {
             let pos = match family {
                 "late" => n - 8,
                 "early" => 1,
+                "first" => 0,
+                "headhit" if id == 0 => n,
+                "headhit" => 513,
+                "offsets" => 19 + (id * 2371 + 151) % 32637,
                 "template" => n - 128,
                 "short" => 97,
                 "hit" if id == 63 => n,
@@ -168,8 +176,9 @@ pub fn replay(case: &str, arm: &str) {
         images: &[],
     };
     let batch = match (path, family) {
-        (_, "early" | "short" | "salts") | ("save", "lengths") => 512,
+        (_, "early" | "short" | "salts" | "first") | ("save", "lengths") => 512,
         ("save", "late") => 32,
+        ("save", "headhit") => 16,
         ("save", "hit" | "mixed") => 4,
         _ => 1,
     };
