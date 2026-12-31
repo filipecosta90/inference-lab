@@ -33,9 +33,13 @@ commit were unavailable; this repository does **not** claim to contain their
 - The [KV-cache review](docs/designs/kv-cache.md) confirms existing compressed,
   paged and shared-prefix caching; it prioritizes failure-path checks, tier
   promotion costs and export/restore overlap, with an independent Astra 6.3 review.
-- Redis Iris is not provisioned or live-tested. Research execution is blocked until
-  prior experiments can be searched. Source inventory and scaffold preparation are preparatory work.
-- No GPU has been rented. No measured performance improvement is claimed.
+- [BLK-015 CPU measurements](experiments/BLK-015/results.md) measured an 8.54×
+  median speed ratio for guarded ancestor selection on the 64-snapshot nested
+  trace. The [local Rust patch](experiments/BLK-015/runs/m6-05/prefix-policy.patch)
+  includes a regression test. Full-engine and server tests are pending.
+- [Committed project history](docs/memory.md) supports explicit offline searches.
+  Redis Iris remains unprovisioned. No GPU has been rented or benchmarked.
+  CPU metadata timings do not establish an inference speedup.
 
 ## Start locally
 
@@ -74,10 +78,10 @@ inference-engine dependencies.
 Codex, Claude Code, Mistral Vibe and future runtimes use the same JSON CLI:
 `python3 -m scripts.memory search QUERY` and `python3 -m scripts.memory record FILE`.
 Versioned evidence records, shared owner/namespace scoping and author attribution
-are independent of providers. Redis Iris is the initial service adapter; SQLite
-is an explicitly selected local reference backend. There is no automatic fallback.
+are independent of providers. Git searches checksummed local history, SQLite
+supports local adapter tests and Iris is the initial service adapter. There is no automatic fallback.
 See [the memory contract and setup](docs/memory.md) for portability and limitations.
-The expanded CPU suite covers both adapters, cross-agent access, scope isolation,
+The expanded CPU suite covers all three adapters, cross-agent access, scope isolation,
 portable replay and failure handling. Iris transport tests use a mock service.
 
 ## Research queue
@@ -87,8 +91,8 @@ and 10 Hopper designs to the author's benchmarks, negative results and code.
 Each ID links to a manifest with the proposed comparison, primary workload,
 measurement boundary and correctness checks. Start with the
 [prior trials and decision rules](docs/experiment-protocol.md). All 23 Astra 6.3
-reviewers [agreed on the revised plans](docs/plan-review.md). Execution and
-performance validation remain pending.
+reviewers [agreed on the revised plans](docs/plan-review.md). The BLK-015 CPU follow-ups are
+linked above. GPU validation remains pending.
 
 | ID | Experiment | State |
 | --- | --- | --- |

@@ -35,3 +35,10 @@ class TurnoverTests(unittest.TestCase):
         raw["checksums.json"] = json.dumps(hashes)
         with self.assertRaises(KeyError):
             turnover.analyze(raw)
+
+    def test_equal_length_regression_is_preserved(self):
+        results = turnover.verify_run(self.folder.parent / "m6-04")
+        self.assertEqual(set(results), set(turnover.LENGTH_CASES))
+        late = results["equal-64"]["median_us"]
+        self.assertGreater(late["shared"], late["scan"])
+        self.assertLess(late["guarded"], late["shared"])

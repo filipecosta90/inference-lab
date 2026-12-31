@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "A uniform-length guard and stateless common prefix scan reduce CPU eviction time with no extra work on fills and preserve ancestor decisions for all lengths.",
+  "lab_commit": "8101ddd573cc5c99a8ec1b7ca9680c44267e33c7",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "8101ddd573cc5c99a8ec1b7ca9680c44267e33c7",
+  "candidate_commit": "8101ddd573cc5c99a8ec1b7ca9680c44267e33c7",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 2d254d6442bc7fa692551c803255d9891b05ea2c",
+    "python3 -m scripts.cpu_checks --offline --release",
+    "python3 -m scripts.prefix_patch --test --with-tests --output .cache/guard.patch",
+    "python3 -m scripts.blk015 --variant guarded --mode stability --output .cache/guard-pilot",
+    "git checkout --detach 8101ddd573cc5c99a8ec1b7ca9680c44267e33c7",
+    "python3 -m scripts.memory search 'BLK-015 Apple M6 CPU guarded prefix eviction repeated equal length regression'",
+    "python3 -m scripts.memory search 'BLK-015 CPU late divergence mixed tenants short prompts guarded performance failures'",
+    "python3 -m scripts.blk015 --variant guarded --mode paired --output .cache/guard-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU guarded prefix eviction repeated equal length regression",
+    "related_query": "BLK-015 CPU late divergence mixed tenants short prompts guarded performance failures",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "8101ddd573cc5c99a8ec1b7ca9680c44267e33c7",
+    "evidence_ids": [
+      "blk015-m6-04",
+      "blk015-m6-01",
+      "blk015-m6-03",
+      "blk015-traces",
+      "blk015-identity",
+      "blk015-m6-02",
+      "blk015-design",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed local lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned compute_shorter_ancestors and select_prefix_eviction_victim at every mutation, whole trace victim and survivor IDs and 16 GiB logical cap.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All 14 traces and 280 timed processes agreed, 65960 victim decisions per arm. Maximum logical snapshot charge 2282851824 bytes."
+  },
+  "performance": {
+    "outcome": "improvement",
+    "summary": "8.545x median paired speed ratio on nested64. Second and ninth order statistics 8.536 and 8.600. All controls passed.",
+    "profiling": "Wall clock per Rust CPU trace. No hardware counters available. Check outputs include logical charges and vector payloads. Extra fixed 512 bytes of stack slots on arm64."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/protocol.md",
+      "sha256": "3a70e02d4b322500e428724b2505b1d90c9ba9f8345cbbebde5ac2097fb1d465"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/system.txt",
+      "sha256": "d6f9cfad6fcc32430d0ea0ded4d5774bddc84bb9917d48bc96e1fc8573b95378"
+    },
+    {
+      "role": "pilot",
+      "path": "stability.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/stability.json.gz",
+      "sha256": "3c9563a22dd6ff824f143e2a74121f5124370e899cbe916c94c18f7772241ec2"
+    },
+    {
+      "role": "measurements",
+      "path": "paired.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/paired.json.gz",
+      "sha256": "11de04cd602a4d5cd72fca839d8f44789f21fe973c014a8fb014c20b8640e489"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/summary.json",
+      "sha256": "3afb897e6607a23a32ea998623f038ba50d9ac8d98520c4c0752167845b02f22"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/memory-0.json",
+      "sha256": "fa6d20d552599edf765601f2a963abcea55d7ed116645d70b6e0050be81a871a"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/memory-1.json",
+      "sha256": "a094227c7fe91a76de38ceae6feaf9c87544acefb73479fe8a492ac736877192"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/context.json",
+      "sha256": "9bb4ed0ff5130f7c7b41a2c92ae7b67860c26eff31ec107c4754c80eeb384737"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/checks.json",
+      "sha256": "0b065f029849910e5727f34f7b9ba1a8ffc0e75d2785f92952d041a26fef4108"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "correctness",
+      "path": "rust-release.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/rust-release.txt",
+      "sha256": "1851374eaa827cdf8a6b50aba7fd0a285d48d75a731679fdf164bfcba992606c"
+    },
+    {
+      "role": "correctness",
+      "path": "patch-release.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/patch-release.txt",
+      "sha256": "0cba3314716012264bf9a86b08cd18367ad09cdf056b8712e9763f0dd778d858"
+    },
+    {
+      "role": "candidate",
+      "path": "prefix-policy.patch",
+      "uri": "git:/experiments/BLK-015/runs/m6-05/prefix-policy.patch",
+      "sha256": "751859ba8122c5089980e6449c8c0f60a4e26b235ad411f08ce032c256f7784c"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Common prefix elision passed fixed CPU controls without persistent state.",
+  "next_steps": "Validate on representative server traces including small tenant partitions. Measure wall time in the actual engine before any deployment decision.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "bec1505b6e639fd876405284be583516d6f181ea2e6bafb5c3510d4c417071a0",
+    "baseline": "pinned scan",
+    "candidate": "uniform-length guard, followed by stateless longest-first with exact common-prefix elision",
+    "variant": "guarded",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-03 passed distinct-length controls. m6-04 found a regression for equal-length near misses and tested a guard.",
+    "pilot_commit": "2d254d6442bc7fa692551c803255d9891b05ea2c"
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}

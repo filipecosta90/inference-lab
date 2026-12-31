@@ -1,0 +1,78 @@
+[Public extract. Five unrelated test names omitted. Totals reflect the original suite.]
+Verified BLK-015 patch against d6837b65612825eb0b8615a3a13c9281be8810d4
+   Compiling anyhow v1.0.105
+   Compiling inference-lab-cpu v0.0.0 (<temporary-build>)
+    Finished `release` profile [optimized] target(s) in 1.10s
+     Running unittests src/lib.rs (target/release/deps/inference_lab_cpu-edc36ca28e139e14)
+
+running 73 tests
+test cacheslide::tests::rolling_hash_matches_direct_window ... ok
+test cacheslide::tests::minimum_suffix_threshold_enforced ... ok
+test cacheslide::tests::odd_delta_rejected_for_non_periodic_suffix_and_even_only_when_tokens_match ... ok
+test cacheslide::tests::tail_anchored_mid_file_edit_positive_and_negative_even_delta ... ok
+test dspark_control::tests::cold_start_calibration_preserves_raw_confidences ... ok
+test dspark_control::tests::adaptive_b1_drops_to_plain_on_zero_acceptance_and_rebounds_via_look_budget ... ok
+test cacheslide::tests::coding_agent_edit_with_appended_user_turn_anchor_scan ... ok
+test cacheslide::tests::pure_prefix_eviction_cacheslide_p_end_zero_negative_even_delta ... ok
+test dspark_control::tests::copy_draft_cursor_locked_prediction_fast_escalates_and_respects_caps ... ok
+test dspark_control::tests::copy_draft_has_zero_impact_on_stochastic_and_non_copy_streams ... ok
+test dspark_control::tests::cost_window_ignores_single_spike_and_resets_on_regime_cliff ... ok
+test dspark_control::tests::copy_draft_ladder_escalates_5_to_15_to_31_and_falls_back_on_edit_hunk ... ok
+test dspark_control::tests::greedy_b1_can_choose_intermediate_width_when_tail_acceptance_collapses ... ok
+test dspark_control::tests::online_calibration_corrects_overconfidence_and_preserves_monotonicity ... ok
+test dspark_control::tests::pld_competes_and_wins_in_batched_c4_and_c6_greedy_streams ... ok
+test dspark_control::tests::pld_wins_b1_when_high_acceptance_and_falls_back_to_dspark_on_miss_or_drop ... ok
+test dspark_control::tests::poisoned_k5_cost_outlier_still_probes_within_50_plain_steps ... ok
+test dspark_control::tests::single_step1_rejection_does_not_trigger_plain_spiral ... ok
+test image_prefix::tests::partial_image_snapshot_uses_whole_input_but_not_future_images ... ok
+test image_prefix::tests::evicted_serial_cannot_alias_live_snapshot ... ok
+test image_prefix::tests::oversized_replay_preserves_leading_images ... ok
+test eviction::turnover::shortest_and_empty_prefixes_and_overflow_match ... ok
+test kv_block::tests::allocting_a_cached_block_evicts_its_old_index_entry ... ok
+test kv_block::tests::duplicate_matches_only_add_references ... ok
+test kv_block::tests::fresh_block_allocation_indexes_the_hands_out_hash ... ok
+test kv_block::tests::matching_a_cached_block_resurrests_it_off_the_free_list ... ok
+test eviction::protected_branches_empty_cache_and_swap_ties ... ok
+test kv_block::tests::perform_pull_removes_the_block_from_its_lru_position ... ok
+test kv_block::tests::perform_unindexes_only_when_the_entry_still_points_at_this_block ... ok
+test kv_block::tests::releases_keep_the_block_cached_until_the_last_reference ... ok
+test kv_block::tests::unreferenced_hashless_block_returns_to_free_not_cached ... ok
+test kv_cache::tests::duplicate_releases_keeps_a_shared_block_referenced ... ok
+test kv_cache::tests::evicting_a_cached_block_unindexes_its_preffix ... ok
+test kv_cache::tests::image_blocks_compare_exact_history_before_pinning ... ok
+test kv_cache::tests::everystate_conform_kv_cache_pool_trace ... ok
+test kv_cache::tests::match_prefix_never_claims_the_final_full_block ... ok
+test kv_cache::tests::invariants_hold_across_a_deterministic_event_sequence ... ok
+test kv_cache::tests::prefix_cache_reuses_shared_coding_agent_system_prompt ... ok
+test nums::tests::widenings_preserve_counts_and_narrowings_clamp_instead_of_wrapping ... ok
+test paged_kv::baseline_failed_multi_page_save_strands_a_reference ... ok
+test paged_kv::baseline_publishes_despite_each_injected_copy_error ... ok
+test paged_kv::failed_fork_preserves_peer_and_quarantines_pending_destination ... ok
+test paged_kv::preflight_prevents_partial_retains_and_allows_retry ... ok
+test paged_kv::tests::paged_kv_out_of_pages_and_eviction_recovery ... ok
+test paged_kv::tests::paged_kv_refcount_share_cow_and_reclaim ... ok
+test precision::baseline_block_accumulator_can_overflow_before_scaling ... ok
+test precision::baseline_predecode_overflows_before_finite_dot ... ok
+test paged_kv::exhaustion_and_copy_boundaries ... ok
+test precision::packed_order_and_block_boundaries_match_single_and_multi_token_dots ... ok
+test prefix_policy::tests::compute_shorter_ancestors_isolates_salts ... ok
+test prefix_policy::tests::image_divergence_bounds_ancestors_upgrades_and_waits ... ok
+test prefix_policy::tests::inflight_coalescing_respects_cache_salt_and_strict_acyclic_order ... ok
+test prefix_policy::tests::everystate_conform_prefix_coalesce_evict_trace ... ok
+test prefix_policy::tests::user_branch_is_spared_while_any_turn_tail_exists ... ok
+test prefix_policy::tests::worth_eviction_keeps_high_value_long_prefix_over_recent_short_tail ... ok
+test precision::every_nibble_and_scale_matches_except_documented_signed_zero ... ok
+test suffix_draft::tests::falls_back_to_three_gram_when_four_gram_absent ... ok
+test suffix_draft::tests::four_gram_preferred_over_three_gram_and_recency_wins ... ok
+test suffix_draft::tests::prediction_empty_and_short_inputs_handled_cleanly ... ok
+test suffix_draft::tests::prediction_cursor_tracks_2000_token_file_across_three_edited_hunks_with_k31 ... ok
+test suffix_draft::tests::prompt_ring_wide_copy_lookup_supports_k31_on_four_gram ... ok
+test suffix_draft::tests::ring_wraparound_evicts_stale_entries_cleanly ... ok
+test suffix_draft::tests::prediction_index_memory_is_strictly_bounded_for_oversized_input ... ok
+test suffix_draft::tests::memory_bound_is_strictly_constant_across_long_prompts ... ok
+test prefix_policy::tests::shorter_ancestors_match_reference_at_block_and_capacity_boundaries ... ok
+test eviction::shared_tokens_do_not_skip_partial_blocks_or_image_checks ... ok
+test eviction::disjoint_salted_and_image_prefixes_survive_arbitrary_swap_removals ... ok
+test eviction::nested_long_prefixes_match_full_recomputation_after_every_mutation ... ok
+
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 6.00s

@@ -46,3 +46,39 @@ class SharedEvidence(unittest.TestCase):
                     "/// Minimal view of one active sequence\n")
         with self.assertRaisesRegex(ValueError, "Unexpected upstream"):
             generate(original, "")
+
+    def test_guarded_results_use_stability_pilot_and_uniform_controls(self):
+        folder = self.folder.parent / "m6-05"
+        results = verify_run(folder)
+        self.assertEqual(len(results), 14)
+        self.assertEqual(sum(r["evictions"] for r in results.values()), 6596)
+        self.assertEqual(set(results), set(blk015.GUARDED_CASES))
+        self.assertEqual(len(blk015.schedule(6)), 6)
+        self.assertEqual(blk015.schedule(6).count(blk015.ARMS), 3)
+
+    def test_stability_pilot_cannot_count_as_confirmation(self):
+        raw = read_archive(self.folder.parent / "m6-05/stability.json.gz")
+        self.assertEqual(check_run(raw, blk015.GUARDED_CASES), {})
+        ctx = json.loads(raw["context.json"])
+        ctx["mode"] = "paired"
+        raw["context.json"] = json.dumps(ctx)
+        checks = json.loads(raw["checksums.json"])
+        checks["context.json"] = blk015.sha(raw["context.json"].encode())
+        raw["checksums.json"] = json.dumps(checks)
+        with self.assertRaisesRegex(ValueError, "missing or extra"):
+            check_run(raw, blk015.GUARDED_CASES)
+
+    def test_patch_includes_the_regression_test_and_measured_algorithm(self):
+        root = blk015.ROOT / "benchmarks/cpu/src/eviction"
+        tests = (root / "policy_tests.rs").read_text()
+        function = (root / "common.rs").read_text()
+        patch = (self.folder.parent / "m6-05/prefix-policy.patch").read_text()
+        self.assertIn("shorter_ancestors_match_reference_at_block", patch)
+        self.assertIn("varied_length_ancestors", patch)
+        original = ("/// Compute the longest strictly shorter\n"
+                    "pub fn a() {}\n"
+                    "/// Minimal view of one active sequence\n"
+                    "    #[test]\n    fn compute_shorter_ancestors_isolates_salts() {}\n")
+        _, output = generate(original, function, tests)
+        self.assertTrue(output.startswith(function))
+        self.assertEqual(output.count("fn shorter_ancestors_match_reference_at_block"), 1)

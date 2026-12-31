@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 from statistics import median
 
-from scripts.blk015 import ARMS, AUDITED, CASES, SHARED_CASES, SHARED_QUERIES, schedule, sha, summary, verify
+from scripts.blk015 import (
+    ARMS, AUDITED, CASES, GUARDED_CASES, GUARDED_QUERIES, PAIR_COUNTS,
+    SHARED_CASES, SHARED_QUERIES, schedule, sha, summary, verify,
+)
 from scripts.validate_manifest import validate
 
 
@@ -32,8 +35,8 @@ def check_run(raw, cases=CASES):
     data = {name: json.loads(value) for name, value in raw.items()}
     ctx = data["context.json"]
     require(ctx["upstream"] == AUDITED and not ctx["dirty"], "unverified source")
-    require(ctx["mode"] in ("pilot", "paired") and ctx["cases"] == cases, "unexpected run")
-    count = 10 if ctx["mode"] == "paired" else 2
+    require(ctx["mode"] in PAIR_COUNTS and ctx["cases"] == cases, "unexpected run")
+    count = PAIR_COUNTS[ctx["mode"]]
     expected = {"context.json", "memory-0.json", "memory-1.json", "checksums.json",
                 "timings.json", "schedule.json"}
     expected.update(f"{case}-check.json" for case in cases)
@@ -74,11 +77,12 @@ def check_run(raw, cases=CASES):
             order_ratio = median(ab) / median(ba)
             drift = median(ratios[5:]) / median(ratios[:5])
             lower = stats["interval"][0]
-            threshold = 1.05 if case.removeprefix("shared-") == "nested64" else 1 / 1.02
+            primary = case in ("nested64", "shared-nested64", "guarded-nested64")
+            threshold = 1.05 if primary else 1 / 1.02
             result[case] = dict(
                 **stats, ratios=ratios, order_ratio=order_ratio, drift_ratio=drift,
                 stable=all(0.9 <= v <= 1.1 for v in (order_ratio, drift)),
-                passed=lower > threshold if case.removeprefix("shared-") == "nested64" else lower >= threshold,
+                passed=lower > threshold if primary else lower >= threshold,
                 median_us_per_mutation={arm: median(p[arm] for p in pairs) / 1e6 for arm in ARMS},
                 peak_logical_bytes=ref["peak_logical_bytes"], evictions=len(ref["victims"]),
             )
@@ -89,26 +93,29 @@ def verify_run(folder):
     manifest = json.loads((folder / "manifest.json").read_text())
     errors = validate(manifest, folder)
     require(not errors, str(errors))
-    shared = manifest["design"].get("variant") == "shared"
-    cases = SHARED_CASES if shared else CASES
+    variant = manifest["design"].get("variant", "eager")
+    cases = {"eager": CASES, "shared": SHARED_CASES, "guarded": GUARDED_CASES}[variant]
+    pilot_files = (["stability.json.gz"] if variant == "guarded" else
+                   ["pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz"])
     expected = {"memory-0.json", "memory-1.json", "context.json", "paired.json.gz",
                 "summary.json", "protocol.md", "billing.json", "checks.json", "system.txt",
-                "pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz"}
-    if shared:
-        expected.update({"tune0.json.gz", "tune1.json.gz", "tune2.json.gz",
-                         "prefix-policy.patch", "rust-release.txt", "patch-release.txt"})
-    else:
+                *pilot_files}
+    if variant == "shared":
+        expected.update({"tune0.json.gz", "tune1.json.gz", "tune2.json.gz"})
+    if variant == "eager":
         expected.add("prior.json")
+    else:
+        expected.update({"prefix-policy.patch", "rust-release.txt", "patch-release.txt"})
     require({a["path"] for a in manifest["artifacts"]} == expected
             and len(manifest["artifacts"]) == len(expected), "artifact list mismatch")
     require(manifest["upstream_commit"] == AUDITED and manifest["experiment_id"] == "BLK-015",
             "wrong experiment or pin")
     require(json.loads((folder / "billing.json").read_text()) == manifest["cost"],
             "cost differs from billing evidence")
-    runs = [read_archive(folder / name) for name in
-            ["pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz", "paired.json.gz"]]
+    runs = [read_archive(folder / name) for name in [*pilot_files, "paired.json.gz"]]
     contexts = [json.loads(run["context.json"]) for run in runs]
-    if shared:
+    tuning = []
+    if variant == "shared":
         tuning_cases = {k: v for k, v in SHARED_CASES.items()
                         if k not in ("shared-short64", "shared-siblings64")}
         tuning = [read_archive(folder / f"tune{i}.json.gz") for i in range(3)]
@@ -120,12 +127,15 @@ def verify_run(folder):
             for case in tuning_cases:
                 name = f"{case}-check.json"
                 require(run[name] == runs[-1][name], "tuning oracle differs")
+    if variant != "eager":
+        queries = GUARDED_QUERIES if variant == "guarded" else SHARED_QUERIES
         require(all(c["lab_commit"] == manifest["design"]["pilot_commit"] for c in contexts[:-1]),
                 "incorrect pilot source")
         for run in tuning + runs:
-            for i, query in enumerate(SHARED_QUERIES):
+            for i, query in enumerate(queries):
                 require(json.loads(run[f"memory-{i}.json"])["query"] == query, "unexpected query")
-    require([c["mode"] for c in contexts] == ["pilot"] * 3 + ["paired"], "missing stage")
+    stages = ["stability"] if variant == "guarded" else ["pilot"] * 3
+    require([c["mode"] for c in contexts] == stages + ["paired"], "missing stage")
     require(len({c["binary_sha256"] for c in contexts}) == 1, "binary changed")
     require(contexts[-1]["binary_sha256"] == manifest["design"]["binary"], "wrong executable")
     require(contexts[-1]["lab_commit"] == manifest["lab_commit"], "source changed")

@@ -1,0 +1,175 @@
+--- a/crates/ds-engine/src/prefix_policy.rs
++++ b/crates/ds-engine/src/prefix_policy.rs
+@@ -144,12 +144,82 @@
+ /// Compute the longest strictly shorter, same-salt, image-identical ancestor.
+ #[must_use]
+ pub fn compute_shorter_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
+-    let mut out = vec![0usize; snaps.len()];
+-    for (i, &snap) in snaps.iter().enumerate() {
+-        for &candidate in snaps {
+-            let len = candidate.tokens.len();
+-            if len < snap.tokens.len() && len > out[i] && snap.through(len) == candidate {
++    // With only one length there is no strictly shorter candidate. Avoid
++    // touching prompt storage even when every prompt shares a long prefix.
++    if snaps
++        .windows(2)
++        .all(|p| p[0].tokens.len() == p[1].tokens.len())
++    {
++        return vec![0; snaps.len()];
++    }
++    varied_length_ancestors(snaps)
++}
++
++fn varied_length_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
++    let mut out = vec![0; snaps.len()];
++    let mut slots = [0usize; 64];
++    // The engine caps resident snapshots at 64. Keep the original scan for
++    // larger inputs and small sets where sorting has little room to help.
++    if snaps.len() > slots.len() || snaps.len() < 8 {
++        for (i, &snap) in snaps.iter().enumerate() {
++            for &candidate in snaps {
++                let len = candidate.tokens.len();
++                if len < snap.tokens.len() && len > out[i] && snap.through(len) == candidate {
++                    out[i] = len;
++                }
++            }
++        }
++        return out;
++    }
++
++    // Sort scratch slots only. Keep the original order for eviction tie breaks.
++    let order = &mut slots[..snaps.len()];
++    for (i, slot) in order.iter_mut().enumerate() {
++        *slot = i;
++    }
++    order.sort_unstable_by_key(|&i| snaps[i].tokens.len());
++    let first = snaps[order[0]];
++    let mut shared = first.tokens.len();
++    // A common token prefix says nothing about positioned image identity.
++    // Always compare images from position zero. Do not mix salt partitions.
++    if snaps.iter().any(|s| s.salt != first.salt) {
++        shared = 0;
++    } else {
++        for &i in &order[1..] {
++            let other = snaps[i].tokens;
++            if first.tokens[..shared] != other[..shared] {
++                const BLOCK: usize = 256;
++                // Locate the first mismatch inside the first unequal block.
++                // Repeated comparisons can then reject on that token alone.
++                let start = first.tokens[..shared]
++                    .chunks_exact(BLOCK)
++                    .zip(other.chunks_exact(BLOCK))
++                    .take_while(|(a, b)| a == b)
++                    .count()
++                    * BLOCK;
++                let end = shared.min(start + BLOCK);
++                shared =
++                    start + longest_common_prefix(&first.tokens[start..end], &other[start..end]);
++                if shared == 0 {
++                    break;
++                }
++            }
++        }
++    }
++
++    for (rank, &i) in order.iter().enumerate() {
++        let child = snaps[i];
++        for &j in order[..rank].iter().rev() {
++            let parent = snaps[j];
++            let len = parent.tokens.len();
++            if len < child.tokens.len()
++                && child.salt == parent.salt
++                && (len == shared || child.tokens[shared] == parent.tokens[shared])
++                && child.tokens[shared..len] == parent.tokens[shared..]
++                && child.through(len).images == parent.images
++            {
+                 out[i] = len;
++                break;
+             }
+         }
+     }
+@@ -494,6 +564,84 @@
+     }
+
+     #[test]
++    fn shorter_ancestors_match_reference_at_block_and_capacity_boundaries() {
++        use crate::image_prefix::{ImageInterner, sample};
++
++        let mut ids = ImageInterner::default();
++        let a = ids
++            .identify(&[sample(48, 1), sample(160, 2)])
++            .expect("valid spans");
++        let b = ids
++            .identify(&[sample(48, 1), sample(160, 3)])
++            .expect("valid spans");
++        for divergence in [0, 1, 159, 160, 255, 256, 257, 511, 512, 513] {
++            let tokens = [7; 640];
++            let mut branch = tokens;
++            branch[divergence] = 8;
++            let first = PrefixView {
++                tokens: &tokens,
++                salt: None,
++                images: &a,
++            };
++            let second = PrefixView {
++                tokens: &branch,
++                ..first
++            };
++            let different_image = PrefixView {
++                images: &b,
++                ..first
++            };
++            let equal = [
++                first,
++                second,
++                first,
++                second,
++                first,
++                second,
++                different_image,
++                first,
++            ];
++            assert_eq!(
++                compute_shorter_ancestors(&equal),
++                [0; 8],
++                "strictly shorter only"
++            );
++            for salt in [None, Some("tenant")] {
++                let isolated = PrefixView { salt, ..first };
++                let mut views = Vec::new();
++                for i in 0..65 {
++                    let view = [first, second, different_image, isolated][i % 4];
++                    let end = [512, 513, 518, 640, 519, 514, 615][i % 7];
++                    views.push(view.through(end));
++                    if !matches!(views.len(), 7 | 8 | 32 | 64 | 65) {
++                        continue;
++                    }
++                    let expected: Vec<_> = views
++                        .iter()
++                        .map(|child| {
++                            views
++                                .iter()
++                                .filter_map(|&candidate| {
++                                    let len = candidate.tokens.len();
++                                    (len < child.tokens.len() && child.through(len) == candidate)
++                                        .then_some(len)
++                                })
++                                .max()
++                                .unwrap_or_default()
++                        })
++                        .collect();
++                    assert_eq!(
++                        compute_shorter_ancestors(&views),
++                        expected,
++                        "mismatch at {divergence}, salt {salt:?}, capacity {}",
++                        views.len(),
++                    );
++                }
++            }
++        }
++    }
++
++    #[test]
+     fn compute_shorter_ancestors_isolates_salts() {
+         let a: Vec<u32> = (0..100).collect();
+         let b: Vec<u32> = (0..200).collect();

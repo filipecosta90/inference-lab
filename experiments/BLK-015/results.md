@@ -1,0 +1,222 @@
+# BLK-015 | When does a prefix eviction index pay for itself?
+
+**Prefer the guarded stateless scan for integration testing.** It measured
+8.545× on the primary trace of 64 nested snapshots, with the second and
+ninth paired ratios at 8.536 and 8.600. All 13 controls passed.
+The [local Rust patch with regression test](runs/m6-05/prefix-policy.patch)
+changes ancestor computation only. It adds no persistent state or work to
+inserts without eviction. No upstream submission is part of this run.
+
+The harness measured CPU metadata on one Apple M6. It cannot establish
+inference throughput, first-token latency, GPU speed or the frequency of
+these workloads in a server. Whole-prompt token fixtures are synthetic.
+All results compare against the upstream policy pinned at
+[`d6837b6`](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell/blob/d6837b65612825eb0b8615a3a13c9281be8810d4/crates/ds-engine/src/prefix_policy.rs#L146).
+The reference and candidate use the same Rust victim selector.
+
+## Final comparison
+
+Check the lengths first. If all lengths agree, no strict ancestor exists.
+Otherwise sort scratch slot IDs by length, prove a common token prefix
+when the salts permit it, and search for the longest exact match first.
+Check the full positioned image history. Do not change the stored slot order.
+For varied lengths it retains the original scan below eight or above 64 entries.
+
+Each cell is based on ten pairs of 1,000-mutation traces. A fresh process
+runs each arm. The driver includes the first fill, all eviction decisions
+and swap removals. Token generation, duplicate lookup, the correctness
+oracle and teardown are excluded. Ratios are medians of individual paired
+ratios, so they can differ from ratios of column medians. Higher is better.
+The intervals are per trace, conditional on independent paired observations
+with the same distribution. They do not give simultaneous coverage.
+
+| Trace | Scan µs/mutation | Guarded µs/mutation | Paired speed ratio | 2nd to 9th of 10 |
+| --- | ---: | ---: | ---: | ---: |
+| 64 nested | 570.272 | 66.747 | 8.54× | 8.54–8.60 |
+| 8 nested | 18.099 | 7.852 | 2.30× | 2.30–2.31 |
+| 32 nested | 207.546 | 33.706 | 6.16× | 6.15–6.16 |
+| 64 disjoint | 2.598 | 1.574 | 1.64× | 1.63–1.68 |
+| 64 with protected user branches | 374.065 | 66.052 | 5.66× | 5.66–5.67 |
+| Early divergence | 2.657 | 1.632 | 1.62× | 1.60–1.67 |
+| Late divergence | 2012.445 | 66.019 | 30.48× | 30.46–30.65 |
+| Mixed families | 394.446 | 184.934 | 2.13× | 2.13–2.14 |
+| Three tenant salts | 506.438 | 65.866 | 7.68× | 7.49–7.70 |
+| Short nested | 6.263 | 2.082 | 2.99× | 2.94–3.05 |
+| Shared template | 7.672 | 5.489 | 1.39× | 1.38–1.41 |
+| Equal lengths, late | 0.727 | 0.315 | 2.31× | 2.30–2.36 |
+| Equal lengths, early | 0.728 | 0.315 | 2.33× | 2.24–2.42 |
+| Two lengths | 960.774 | 66.449 | 14.46× | 14.45–14.48 |
+
+All 65,960 victim decisions per arm and final slot orders matched.
+Across the fourteen cases the largest absolute relative difference between
+order medians was 2.75% and between half medians was 2.58%.
+The six-pair stability pilot used the same binary and is excluded here.
+A temporary patched build passed 73 CPU tests, including the additional
+policy regression test. The differential build with the original policy
+passed 72. Both omit two upstream timing and scale tests.
+
+See the [protocol](runs/m6-05/protocol.md), [manifest](runs/m6-05/manifest.json),
+[summary](runs/m6-05/summary.json), [all 280 process outputs](runs/m6-05/paired.json.gz)
+and [patched test log](runs/m6-05/patch-release.txt). To assess deployment
+value, first capture representative counts of saves, exact hits and evictions
+and the share of request time spent in the selector. The next comparison
+should include the engine's full save path and real cache pressure.
+
+## How the design changed
+
+An eager index was fast under sustained eviction but expensive on first fill.
+A stateless alternative removed the insertion cost. A later control uncovered
+a regression when lengths match. This led to the guard in the final version.
+
+### Sustained turnover
+
+The pinned engine compares snapshot views at eviction to find each snapshot's
+longest strictly shorter ancestor. That length affects the eviction score.
+The first candidate maintains a 64-bit ancestor mask per snapshot, repairing
+both rows and columns when Rust swaps the last entry into a removed slot.
+Both arms use the same upstream selector. Every timed process replays 1,000
+mutations, starting empty. There are 468 evictions at capacity 64.
+
+| Trace | Scan µs/mutation | Eager µs/mutation | Paired speed ratio | 2nd to 9th of 10 |
+| --- | ---: | ---: | ---: | ---: |
+| 64 nested | 564.676 | 70.152 | 8.04× | 8.03–8.10 |
+| 8 nested | 17.945 | 7.831 | 2.29× | 2.28–2.29 |
+| 32 nested | 206.310 | 34.906 | 5.91× | 5.89–5.96 |
+| 64 disjoint | 2.493 | 0.448 | 5.54× | 5.46–5.73 |
+| 64 with protected user branches | 371.373 | 70.201 | 5.28× | 5.22–5.31 |
+
+The primary and four control thresholds passed. All 23,840 victim decisions
+per arm and final slot orders matched across ten pairs. At capacity 64, the
+requested peak vector payload went from 10,752 to 11,264 bytes. The number
+of vector allocations counted from the source fell from 1,405 to 938.
+These estimates exclude allocator overhead, fixtures and output buffers.
+The largest logical snapshot charge was 2,280,639,284 bytes, below 16 GiB.
+The harness allocates token vectors and models KV charges. It does not allocate
+the corresponding KV data.
+
+See [m6-01 protocol](runs/m6-01/protocol.md), [manifest](runs/m6-01/manifest.json),
+[summary](runs/m6-01/summary.json) and [raw processes](runs/m6-01/paired.json.gz).
+Three pilot runs are archived separately. The intervals are conditional on
+independent paired ratios with the same distribution. Scheduling and CPU
+frequency were OS-controlled.
+
+### Why the first win does not justify eager indexing
+
+A second run includes a lookup for an exact match on every save. The inputs
+have distinct lengths so these lookups miss cheaply. Each lifecycle starts
+with a fill of 64, then replaces the specified number of entries. The third
+arm sorts scratch slots by length on eviction and stops at the longest exact
+match. There is no change to physical slot order.
+
+| Family | Replacements | Pinned scan µs | Eager µs | Longest first µs |
+| --- | ---: | ---: | ---: | ---: |
+| Nested | 0 | 0.584 | 4,301.719 | 0.625 |
+| Nested | 1 | 502.104 | 4,385.626 | 145.980 |
+| Nested | 4 | 1,962.624 | 4,790.750 | 558.417 |
+| Nested | 16 | 7,715.937 | 6,421.000 | 2,184.563 |
+| Nested | 64 | 31,605.750 | 13,040.521 | 8,835.917 |
+| Disjoint | 64 | 309.292 | 63.698 | 189.562 |
+| Eight branches | 16 | 27,111.333 | 4,998.584 | 12,390.145 |
+| Late divergence | 16 | 69,180.688 | 6,323.834 | 69,042.563 |
+
+These are medians per **whole lifecycle**, with all six arm orderings and 144
+fresh processes. This exploratory comparison bounds the observed nested
+crossover between four and sixteen replacements. It cannot locate a universal
+threshold. At zero replacements the scan and longest-first paths each do
+less than a microsecond of work. Avoid interpreting their small difference.
+When long prompts diverge near the end, searching longest first alone still
+requires repeatedly reading the common text.
+
+See [m6-02 protocol](runs/m6-02/protocol.md), [manifest](runs/m6-02/manifest.json),
+[summary](runs/m6-02/summary.json) and [raw processes](runs/m6-02/raw.json.gz).
+
+### Stateless comparison
+
+The [local patch](runs/m6-03/prefix-policy.patch) changes one function in
+[`prefix_policy.rs`](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell/blob/d6837b65612825eb0b8615a3a13c9281be8810d4/crates/ds-engine/src/prefix_policy.rs#L146).
+It keeps slot order and the eviction selector intact. No additional work runs
+on a save without eviction. On eviction it sorts a scratch array of slot IDs,
+proves the common token prefix across snapshots of the same salt and checks
+the remaining suffixes longest first. Positioned image identities are always
+compared from the beginning. Mixed salts disable the shared-token shortcut.
+The array takes 512 bytes on arm64. The original scan handles counts below
+eight and above 64.
+
+A first version skipped only full blocks of 256 tokens. All six early-divergence
+tuning ratios fell below 1.0. The revised version locates the first difference
+inside the mismatching block, so the first token it tests can rule out a
+candidate. The [protocol](runs/m6-03/protocol.md) gives the complete workload
+definitions and decision rules. These results use the same timed boundary
+as m6-01. The two comparisons each have their own contemporaneous baseline.
+
+| Trace | Scan µs/mutation | Stateless µs/mutation | Paired speed ratio | 2nd to 9th of 10 |
+| --- | ---: | ---: | ---: | ---: |
+| 64 nested | 570.645 | 66.862 | 8.53× | 8.44–8.56 |
+| 8 nested | 18.543 | 8.345 | 2.22× | 2.20–2.23 |
+| 32 nested | 208.191 | 34.145 | 6.10× | 6.08–6.11 |
+| 64 disjoint | 2.608 | 1.594 | 1.64× | 1.63–1.66 |
+| 64 with protected user branches | 374.974 | 66.711 | 5.62× | 5.61–5.63 |
+| Early divergence | 2.684 | 1.653 | 1.63× | 1.62–1.65 |
+| Late divergence | 2012.988 | 66.215 | 30.41× | 29.98–30.44 |
+| Mixed families | 395.652 | 185.046 | 2.14× | 2.13–2.14 |
+| Three tenant salts | 506.634 | 66.102 | 7.67× | 7.66–7.67 |
+| Short nested | 6.175 | 2.027 | 3.03× | 3.02–3.07 |
+| Shared template | 7.621 | 5.408 | 1.41× | 1.40–1.42 |
+
+See [m6-03 manifest](runs/m6-03/manifest.json), [summary](runs/m6-03/summary.json)
+and [raw processes](runs/m6-03/paired.json.gz). The generator applied the patch
+to a temporary copy of the exact source file and checked that the result
+matched the measured function. Both the [original](runs/m6-03/rust-release.txt)
+and [patched](runs/m6-03/patch-release.txt) isolated CPU suites passed 72 tests.
+Two upstream timing and scale tests were filtered in each. The full engine,
+GPU code and physical cache operations remain untested.
+
+### A missing control changed the recommendation
+
+The stateless candidate above passed all ten controls, including shared
+templates, and matched 51,920 eviction decisions per arm. The difference
+between orders on the shared template was 0.2% in confirmation. Every
+insertion within each trace had a unique length.
+
+When all lengths match, the answer for every slot must be zero. Finding
+a common prefix first can needlessly read all the snapshot tokens.
+The next version checks lengths before touching tokens. The lifecycle
+comparison below times filling and replacing entries, including the
+exact duplicate lookup on each save. The elapsed times are medians over
+six permutations of the three implementations.
+
+| Lifecycle | Pinned scan µs | Unguarded µs | Guarded µs |
+| --- | ---: | ---: | ---: |
+| Fill only | 0.645 | 0.605 | 0.615 |
+| One nested replacement | 493.312 | 142.000 | 142.334 |
+| 64 nested replacements | 32,067.708 | 9,065.376 | 9,065.062 |
+| 64 equal lengths, diverge early | 128.771 | 115.895 | 72.230 |
+| 64 equal lengths, diverge late | 13,182.813 | 21,997.916 | 13,149.062 |
+| 64 replacements, two lengths | 147,711.188 | 15,599.980 | 15,588.584 |
+
+**Reject the unguarded patch.** Late divergence with equal lengths made
+it about 67% slower than the original. The guard removed this penalty.
+The exact-lookup cost remains in every arm. This exploratory result
+motivated a fresh confirmation. See the [m6-04 protocol](runs/m6-04/protocol.md),
+[manifest](runs/m6-04/manifest.json), [all eleven cases](runs/m6-04/summary.json)
+and [raw samples](runs/m6-04/raw.json.gz).
+
+## Recheck locally
+
+From the repository root with Python 3.11 or newer, verify the recorded
+checksums and recompute the comparisons without Rust, network or credentials.
+
+```sh
+python3 -m scripts.verify_blk015 experiments/BLK-015/runs/m6-01
+python3 -m scripts.turnover --verify experiments/BLK-015/runs/m6-02
+python3 -m scripts.verify_blk015 experiments/BLK-015/runs/m6-03
+python3 -m scripts.turnover --verify experiments/BLK-015/runs/m6-04
+python3 -m scripts.verify_blk015 experiments/BLK-015/runs/m6-05
+```
+
+For fresh timings use the source commits and commands in each manifest
+from a clean worktree. The [CPU harness](../../benchmarks/cpu/README.md)
+explains the prerequisites. The original plan remains the reviewed design
+snapshot. The run manifests hold the outcomes. Prior searches used the
+committed local Git index, which covers only indexed evidence available in
+that checkout. These runs consumed zero GPU-hours and €0 in cloud services.

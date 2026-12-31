@@ -102,7 +102,7 @@ Reported vector allocation counts and peak metadata bytes are source-level
 estimates of requested payloads, excluding allocator overhead, token storage
 and trace buffers. They are separate from physical resident memory.
 
-The [driver](../../scripts/blk015.py) also supports future `--mode pilot` and
+The [driver](../../scripts/blk015.py) also supports `--mode pilot` and
 `--mode paired` runs with a new private `--output` directory. They require a
 successful shared project search and a clean source tree. Review prior evidence
 and freeze the environment and trial manifest before collecting measurements.
@@ -117,3 +117,35 @@ are outside timing. Durations use whole-trace nanoseconds. Divide by 1,000
 mutations and 1,000 ns/µs for µs per mutation. Every process must reproduce the
 verified identities. Preserve incomplete runs. Search results in measured output
 may be private and require review before publication.
+
+## BLK-015 follow-ups
+
+Read [the evidence and limitations](../../experiments/BLK-015/results.md) first.
+Use new output directories. With cached upstream and Cargo objects, these
+commands run an untimed check, regenerate a patch and exercise it against
+the pinned Rust policy in a temporary tree.
+
+```sh
+python3 -m scripts.turnover --lengths --output .cache/turnover-check
+python3 -m scripts.blk015 --variant guarded --output .cache/guarded-check
+python3 -m scripts.prefix_patch --test --with-tests --output .cache/prefix-policy.patch
+```
+
+The [turnover driver](../../scripts/turnover.py) measures a fill plus a specified
+number of replacements. The default compares the pinned scan, eager masks and
+a longest-first search. With `--lengths` it compares the pinned scan and both
+stateless variants. The [guarded variant](src/eviction/common.rs)
+changes the ancestor function only and retains the original slot order.
+It returns zeros for uniform lengths. Otherwise it proves a common token prefix before comparing the remaining suffixes
+and all positioned image histories. The Rust tests include equality at
+block boundaries, near misses, duplicate lengths, different salts,
+empty inputs and oversized calls. The patch test replaces the policy in
+a temporary CPU build. Run `scripts.cpu_checks` on the original as well
+to preserve the independent differential oracle.
+
+The paired driver defaults to the original eager comparison. Use `--variant
+shared` for the unguarded algorithm or `--variant guarded` for all fourteen
+cases with the final candidate. The six-pair `--mode stability` pilot keeps
+its output separate from the ten-pair `--mode paired` confirmation.
+For measured trials follow the respective checked-in protocol and manifest.
+The CPU comparison does not compile CUDA or exercise live request handling.
