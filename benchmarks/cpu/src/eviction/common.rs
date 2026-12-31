@@ -3,8 +3,9 @@
 pub fn compute_shorter_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
     let mut out = vec![0; snaps.len()];
     let mut slots = [0usize; 64];
-    // The engine caps resident snapshots at 64. Preserve the general API.
-    if snaps.len() > slots.len() {
+    // The engine caps resident snapshots at 64. Keep the original scan for
+    // larger inputs and small sets where sorting has little room to help.
+    if snaps.len() > slots.len() || snaps.len() < 8 {
         for (i, &snap) in snaps.iter().enumerate() {
             for &candidate in snaps {
                 let len = candidate.tokens.len();
@@ -13,9 +14,6 @@ pub fn compute_shorter_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
                 }
             }
         }
-        return out;
-    }
-    if snaps.len() < 2 {
         return out;
     }
 
@@ -27,8 +25,8 @@ pub fn compute_shorter_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
     order.sort_unstable_by_key(|&i| snaps[i].tokens.len());
     let first = snaps[order[0]];
     let mut shared = first.tokens.len();
-    // Only skip tokens proven equal for every snapshot. A mismatching block
-    // remains in the exact comparison below, as do all positioned images.
+    // A common token prefix says nothing about positioned image identity.
+    // Always compare images from position zero. Do not mix salt partitions.
     if snaps.iter().any(|s| s.salt != first.salt) {
         shared = 0;
     } else {
@@ -36,12 +34,17 @@ pub fn compute_shorter_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
             let other = snaps[i].tokens;
             if first.tokens[..shared] != other[..shared] {
                 const BLOCK: usize = 256;
-                shared = first.tokens[..shared]
+                // Locate the first mismatch inside the first unequal block.
+                // Repeated comparisons can then reject on that token alone.
+                let start = first.tokens[..shared]
                     .chunks_exact(BLOCK)
                     .zip(other.chunks_exact(BLOCK))
                     .take_while(|(a, b)| a == b)
                     .count()
                     * BLOCK;
+                let end = shared.min(start + BLOCK);
+                shared =
+                    start + longest_common_prefix(&first.tokens[start..end], &other[start..end]);
                 if shared == 0 {
                     break;
                 }

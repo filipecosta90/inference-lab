@@ -2,6 +2,7 @@
 //! BLK-015. One mask per descendant, with bits in the engine's current slot order.
 mod common {
     use super::PrefixView;
+    use crate::prefix_policy::longest_common_prefix;
     include!("eviction/common.rs");
 }
 pub mod trace;
@@ -226,10 +227,16 @@ fn shared_tokens_do_not_skip_partial_blocks_or_image_checks() {
         entry.images = images.identify(&[sample(96, id)]).unwrap();
         data.push(entry);
     }
+    for _ in 0..3 {
+        let mut extra = Entry::new(1024);
+        extra.salt = None;
+        extra.images = data[4].images.clone();
+        data.push(extra);
+    }
     let views: Vec<_> = data.iter().map(Entry::view).collect();
     assert_eq!(
         common::compute_shorter_ancestors(&views),
-        [0, 0, 256, 513, 257]
+        [0, 0, 256, 513, 257, 257, 257, 257]
     );
     for len in [0, 1, 255, 256, 257, 511, 512, 513, 1024] {
         let mut data: Vec<_> = (0..66).map(|id| Entry::new(len + (17 * id) % 73)).collect();
@@ -239,7 +246,7 @@ fn shared_tokens_do_not_skip_partial_blocks_or_image_checks() {
                     *t = (id % 4) as u32;
                 }
             }
-            for n in [0, 1, 2, 7, 32, 63, 64, 65, 66] {
+            for n in [0, 1, 2, 7, 8, 32, 63, 64, 65, 66] {
                 let views: Vec<_> = data[..n].iter().map(Entry::view).collect();
                 assert_eq!(
                     common::compute_shorter_ancestors(&views),

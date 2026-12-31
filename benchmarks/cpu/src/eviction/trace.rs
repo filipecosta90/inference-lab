@@ -15,8 +15,19 @@ fn inputs(case: &str, capacity: usize) -> Vec<Entry> {
             } else {
                 (id * 17) % 541
             };
-            let mut item = Entry::new(32768 + 2 * offset);
+            let mut item = if case == "short64" {
+                Entry::new(128 + 2 * ((id * 331 + 7) % 541))
+            } else if case == "siblings64" {
+                Entry::new(4096 + 2 * ((id * 331 + 7) % 541))
+            } else {
+                Entry::new(32768 + 2 * offset)
+            };
             match case {
+                "siblings64" => {
+                    // Same leading template, then siblings diverge at different offsets.
+                    item.tokens[39] = (id % 7) as u32;
+                    item.tokens[300 + id % 120] = 100 + id as u32;
+                }
                 "early64" => item.tokens[1] = id as u32,
                 "late64" => item.tokens[32179] = id as u32,
                 "mixed64" => {
@@ -126,6 +137,7 @@ pub fn replay(label: &str, arm: &str) {
         None => (label, false),
     };
     let capacity = match case {
+        "short64" | "siblings64" => 64,
         "nested8" => 8,
         "nested32" => 32,
         "nested64" | "disjoint64" | "protected64" | "early64" | "late64" | "tenants64"

@@ -1,0 +1,63 @@
+"""Generate and validate the stateless BLK-015 patch in a temporary pinned source tree."""
+
+import argparse
+import difflib
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from scripts.cpu_checks import AUDITED, ENGINE, ROOT, SKIP, prepare
+
+TARGET = Path("crates") / ENGINE / "prefix_policy.rs"
+SOURCE = ROOT / "benchmarks/cpu/src/eviction/common.rs"
+
+
+def generate(original, function):
+    start = original.index("/// Compute the longest strictly shorter")
+    end = original.index("/// Minimal view of one active sequence", start)
+    if original[start:end].count("pub fn ") != 1:
+        raise ValueError("Unexpected upstream policy region")
+    updated = original[:start] + function.rstrip() + "\n\n" + original[end:]
+    patch = "".join(difflib.unified_diff(
+        original.splitlines(True), updated.splitlines(True),
+        fromfile=f"a/{TARGET}", tofile=f"b/{TARGET}",
+    ))
+    return patch, updated
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
+    parser.add_argument("--output", type=Path, help="Optional new patch file")
+    parser.add_argument("--test", action="store_true", help="Run release CPU tests with patched policy")
+    args = parser.parse_args()
+    with TemporaryDirectory(prefix="prefix-policy-") as work:
+        root = Path(work)
+        crate = root / "cpu"
+        prepare(args.upstream, crate)
+        policy = crate / "src/prefix_policy.rs"
+        target = root / TARGET
+        target.parent.mkdir(parents=True)
+        shutil.copyfile(policy, target)
+        diff, updated = generate(policy.read_text(), SOURCE.read_text())
+        for options in (["--check"], []):
+            subprocess.run(["git", "apply", *options, "--whitespace=error", "-"],
+                           cwd=root, input=diff, text=True, check=True)
+        if target.read_text() != updated:
+            raise ValueError("Applied patch differs from measured implementation")
+        print(f"Verified BLK-015 patch against {AUDITED}", flush=True)
+        if args.test:
+            # Exercise the actual policy at the extracted model call sites.
+            # Run the unmodified harness separately for differential coverage.
+            shutil.copyfile(target, policy)
+            cargo = shutil.which("cargo") or str(Path.home() / ".cargo/bin/cargo")
+            subprocess.run([cargo, "test", "--lib", "--release", "--locked", "--offline",
+                            "--", "--skip", SKIP[0], "--skip", SKIP[1]], cwd=crate, check=True)
+        if args.output:
+            with args.output.open("x") as f:
+                f.write(diff)
+
+
+if __name__ == "__main__":
+    main()

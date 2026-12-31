@@ -18,7 +18,7 @@ from scripts.cpu_checks import AUDITED, ROOT, prepare
 
 CASES = {"nested64": 64, "nested8": 8, "nested32": 32, "disjoint64": 64, "protected64": 64}
 SHARED_CASES = {"shared-" + case: cap for case, cap in CASES.items()}
-SHARED_CASES.update({"shared-" + case: 64 for case in ("early64", "late64", "mixed64", "tenants64")})
+SHARED_CASES.update({"shared-" + case: 64 for case in ("early64", "late64", "mixed64", "tenants64", "short64", "siblings64")})
 SHARED_QUERIES = (
     "BLK-015 Apple M6 CPU prefix cache common token prefix reuse salt images late divergence regression",
     "BLK-015 stateless ordered longest-first CPU cold-fill regression",

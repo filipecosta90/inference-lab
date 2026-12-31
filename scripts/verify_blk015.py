@@ -88,7 +88,20 @@ def verify_run(folder):
             ["pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz", "paired.json.gz"]]
     contexts = [json.loads(run["context.json"]) for run in runs]
     if shared:
-        for run in runs:
+        tuning_cases = {k: v for k, v in SHARED_CASES.items()
+                        if k not in ("shared-short64", "shared-siblings64")}
+        tuning = [read_archive(folder / f"tune{i}.json.gz") for i in range(3)]
+        for run in tuning:
+            check_run(run, tuning_cases)
+            ctx = json.loads(run["context.json"])
+            require(ctx["mode"] == "pilot" and ctx["lab_commit"] == manifest["design"]["tuning_commit"],
+                    "incorrect tuning run")
+            for case in tuning_cases:
+                name = f"{case}-check.json"
+                require(run[name] == runs[-1][name], "tuning oracle differs")
+        require(all(c["lab_commit"] == manifest["design"]["pilot_commit"] for c in contexts[:-1]),
+                "incorrect pilot source")
+        for run in tuning + runs:
             for i, query in enumerate(SHARED_QUERIES):
                 require(json.loads(run[f"memory-{i}.json"])["query"] == query, "unexpected query")
     require([c["mode"] for c in contexts] == ["pilot"] * 3 + ["paired"], "missing stage")
