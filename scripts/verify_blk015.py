@@ -1,0 +1,116 @@
+"""Recompute the original BLK-015 paired comparison from checksummed process outputs."""
+
+import argparse
+import gzip
+import json
+from pathlib import Path
+from statistics import median
+
+from scripts.blk015 import ARMS, AUDITED, CASES, schedule, sha, summary, verify
+from scripts.validate_manifest import validate
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def archive(folder, target):
+    raw = {p.name: p.read_text() for p in sorted(folder.iterdir())}
+    check_run(raw)
+    target.write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
+
+
+def read_archive(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def check_run(raw):
+    digests = json.loads(raw["checksums.json"])
+    require(digests == {name: sha(text.encode()) for name, text in raw.items()
+                        if name != "checksums.json"}, "raw checksum mismatch")
+    data = {name: json.loads(value) for name, value in raw.items()}
+    ctx = data["context.json"]
+    require(ctx["upstream"] == AUDITED and not ctx["dirty"], "unverified source")
+    require(ctx["mode"] in ("pilot", "paired") and ctx["cases"] == CASES, "unexpected run")
+    count = 10 if ctx["mode"] == "paired" else 2
+    orders = schedule(count)
+    require(data["schedule.json"] == [list(pair) for pair in orders], "wrong order")
+    require(ctx["memory_searches"] == [digests[f"memory-{i}.json"] for i in range(2)],
+            "search evidence mismatch")
+    result = {}
+    for case in CASES:
+        ref = data[f"{case}-check.json"]
+        verify(ref, case, "check")
+        # Independently replay the slot permutations using insertion IDs.
+        slots = list(range(CASES[case]))
+        for i, victim in enumerate(ref["victims"], CASES[case]):
+            slots[slots.index(victim)] = slots[-1]
+            slots[-1] = i
+        require(slots == ref["survivors"], "swap removal order mismatch")
+        pairs = []
+        for i, arms in enumerate(orders):
+            pair = {}
+            for arm in arms:
+                row = data[f"{case}-{i:02}-{arm}.json"]
+                verify(row, case, arm, ref)
+                pair[arm] = row["elapsed_ns"]
+            pairs.append(pair)
+        saved = data["timings.json"][case]
+        require(pairs == saved["pairs_ns"], "paired times do not match raw measurements")
+        if count == 10:
+            stats = summary(pairs)
+            require(saved == dict(pairs_ns=pairs, **stats), "bad saved statistics")
+            ratios = [r["baseline"] / r["candidate"] for r in pairs]
+            ab = [r for order, r in zip(orders, ratios) if order == ARMS]
+            ba = [r for order, r in zip(orders, ratios) if order != ARMS]
+            order_ratio = median(ab) / median(ba)
+            drift = median(ratios[5:]) / median(ratios[:5])
+            lower = stats["interval"][0]
+            threshold = 1.05 if case == "nested64" else 1 / 1.02
+            result[case] = dict(
+                **stats, ratios=ratios, order_ratio=order_ratio, drift_ratio=drift,
+                stable=all(0.9 <= v <= 1.1 for v in (order_ratio, drift)),
+                passed=lower > threshold if case == "nested64" else lower >= threshold,
+                median_us_per_mutation={arm: median(p[arm] for p in pairs) / 1e6 for arm in ARMS},
+                peak_logical_bytes=ref["peak_logical_bytes"], evictions=len(ref["victims"]),
+            )
+    return result
+
+
+def verify_run(folder):
+    manifest = json.loads((folder / "manifest.json").read_text())
+    errors = validate(manifest, folder)
+    require(not errors, str(errors))
+    runs = [read_archive(folder / name) for name in
+            ["pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz", "paired.json.gz"]]
+    contexts = [json.loads(run["context.json"]) for run in runs]
+    require([c["mode"] for c in contexts] == ["pilot"] * 3 + ["paired"], "missing stage")
+    require(len({c["binary_sha256"] for c in contexts}) == 1, "binary changed")
+    require(contexts[-1]["binary_sha256"] == manifest["design"]["binary"], "wrong executable")
+    require(contexts[-1]["lab_commit"] == manifest["lab_commit"], "source changed")
+    require(manifest["baseline_commit"] == manifest["candidate_commit"] == manifest["lab_commit"],
+            "expected one source for both arms")
+    checks = json.loads((folder / "checks.json").read_text())
+    for case in CASES:
+        key = f"{case}-check.json"
+        require(json.loads(runs[-1][key]) == checks[key], "extracted check differs")
+    for key in ["context.json", "memory-0.json", "memory-1.json"]:
+        require((folder / key).read_text() == runs[-1][key], "extracted context differs")
+    for run in runs[:-1]:
+        check_run(run)
+        for case in CASES:
+            key = f"{case}-check.json"
+            require(run[key] == runs[-1][key], "pilot and confirmation traces differ")
+    results = check_run(runs[-1])
+    require(results == json.loads((folder / "summary.json").read_text()), "summary differs")
+    if manifest["performance"]["outcome"] == "improvement":
+        require(all(r["stable"] and r["passed"] for r in results.values()), "claim fails gates")
+    return results
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    for case, row in verify_run(parser.parse_args().folder).items():
+        print(case, round(row["median_ratio"], 3), row["interval"], "stable", row["stable"])

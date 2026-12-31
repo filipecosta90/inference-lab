@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Repeated long-prefix comparisons justify incremental maintenance at the existing cap.",
+  "lab_commit": "6c554e87c9a37de8bc08716a4ef29ce8d78d7087",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "6c554e87c9a37de8bc08716a4ef29ce8d78d7087",
+  "candidate_commit": "6c554e87c9a37de8bc08716a4ef29ce8d78d7087",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 94df468f507e54a981210389132b86eabcf93386",
+    "python3 -m scripts.cpu_checks --release",
+    "for i in 0 1 2; do python3 -m scripts.blk015 --mode pilot --output .cache/blk015-pilot$i; done",
+    "git checkout --detach 6c554e87c9a37de8bc08716a4ef29ce8d78d7087",
+    "python3 -m scripts.memory search 'BLK-015 Incremental prefix eviction metadata prior findings failures'",
+    "python3 -m scripts.memory search 'CPU prefix cache shorter ancestors swap_remove identity eviction regression'",
+    "python3 -m scripts.blk015 --mode paired --output .cache/blk015-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Incremental prefix eviction metadata prior findings failures",
+    "related_query": "CPU prefix cache shorter ancestors swap_remove identity eviction regression",
+    "hardware_query": "BLK-015 Apple M6 CPU incremental eviction metadata prior failures disjoint prefix regression",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "6c554e87c9a37de8bc08716a4ef29ce8d78d7087",
+    "evidence_ids": [
+      "blk015-traces",
+      "blk015-design",
+      "blk015-identity",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed local lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned compute_shorter_ancestors and select_prefix_eviction_victim. Compare masks, lengths, victim sequence, survivor order and logical cap.",
+    "status": "passed",
+    "tolerances": "Exact identity. No performance samples may fail.",
+    "observed": "Five cases passed. 100 timed traces reproduced all expected victims and final slot identities. Maximum logical snapshot charge 2280639284 bytes."
+  },
+  "performance": {
+    "outcome": "improvement",
+    "summary": "8.042x median paired speed ratio on nested64. Second and ninth order statistics 8.027 and 8.095. Four protected controls passed. CPU metadata only.",
+    "profiling": "Untimed oracle and source-based vector payload accounting in check outputs. No device work. CPU counters unavailable in this run. No claim about physical traffic."
+  },
+  "artifacts": [
+    {
+      "role": "measurements",
+      "path": "paired.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/paired.json.gz",
+      "sha256": "132c5d7909730d7ae7bff89bbd2fc0fab9745a72b75b2c73e6c60fe8da765d7e"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/summary.json",
+      "sha256": "bd4b882a12f7c5a0c098608f320b1a87acece045777bba963dcdd9a681680d1e"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/context.json",
+      "sha256": "c2883511e63808df64aed8a0651a0edabca2a59607ace4329f8a31b9b60b9cfd"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/system.txt",
+      "sha256": "596da3d5445ea8f5bf3ec4c0bc598a6f11bcafb1e20376e37b80b7e4b4e78638"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "memory_search",
+      "path": "prior.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/prior.json",
+      "sha256": "5cf6e5a7076ed22879b2337c6803c1fdd0965d231e5038ea349630582b377929"
+    },
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/protocol.md",
+      "sha256": "0bd4f14e7385868d651ded96fb9016134ab648ad81dcb042d65772d96eaa3c22"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/memory-0.json",
+      "sha256": "d22ad51f04bb30186ceeb9fe63364d802c434c994c54304db84ecd01a1643189"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/memory-1.json",
+      "sha256": "e823c05145d8a582432ff47b924066a23d485af46e53f032255498bd6d093843"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot0.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/pilot0.json.gz",
+      "sha256": "9c5126058328e660335aec0238bb29031615b550b57d7c409143d203e73eea6d"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot1.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/pilot1.json.gz",
+      "sha256": "aa1b5043379f847e573f09d4a5ff1254f2ef80cff1a3514cca517700c984fe2c"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot2.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/pilot2.json.gz",
+      "sha256": "e76efb8d901cac11bccbb67b79e743227611af43364c437eca47c95054ae00bc"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-01/checks.json",
+      "sha256": "0a8609abb26837e368ce53e79ba8b98b8ec7a855accfe907f406b86f6cc17f03"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Maintaining exact ancestor masks improved this repeated-eviction CPU trace. The effect on inference and low-turnover caches remains unknown.",
+  "next_steps": "Test infrequent eviction and include index build cost. Check integration against the Rust snapshot mutation sites.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "ef79f98cc35b747879e377d923a627d0222d0a63fa7bf00de68563417f354a30",
+    "baseline": "baseline arm in shared executable",
+    "candidate": "candidate arm in shared executable",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "Original eviction in prefix_cache.rs:956 and prefix_policy.rs:146. No previous timing located."
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}

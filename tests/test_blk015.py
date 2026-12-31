@@ -90,3 +90,19 @@ class TraceDriver(unittest.TestCase):
                                             scope={"owner": "inference-lab", "namespace": "research"}))
         with self.assertRaises(ValueError):
             blk015.history()
+
+
+class ReplayEvidence(unittest.TestCase):
+    def test_confirmed_measurements_and_artifacts(self):
+        from scripts.verify_blk015 import verify_run
+        result = verify_run(blk015.ROOT / "experiments/BLK-015/runs/m6-01")
+        self.assertEqual(len(result), 5)
+        self.assertEqual(sum(r["evictions"] for r in result.values()), 2384)
+        self.assertEqual(round(result["nested64"]["median_ratio"], 3), 8.042)
+
+    def test_modified_worker_output_fails_integrity_check(self):
+        from scripts.verify_blk015 import check_run, read_archive
+        raw = read_archive(blk015.ROOT / "experiments/BLK-015/runs/m6-01/paired.json.gz")
+        raw["nested64-00-baseline.json"] += " "
+        with self.assertRaisesRegex(ValueError, "raw checksum"):
+            check_run(raw)

@@ -1,0 +1,22 @@
+{
+  "mode": "paired",
+  "upstream": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "lab_commit": "6c554e87c9a37de8bc08716a4ef29ce8d78d7087",
+  "binary_sha256": "ef79f98cc35b747879e377d923a627d0222d0a63fa7bf00de68563417f354a30",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "dirty": false,
+  "recorded_at": "2026-12-31T03:26:30.750623+00:00",
+  "cases": {
+    "nested64": 64,
+    "nested8": 8,
+    "nested32": 32,
+    "disjoint64": 64,
+    "protected64": 64
+  },
+  "memory_searches": [
+    "d22ad51f04bb30186ceeb9fe63364d802c434c994c54304db84ecd01a1643189",
+    "e823c05145d8a582432ff47b924066a23d485af46e53f032255498bd6d093843"
+  ]
+}
