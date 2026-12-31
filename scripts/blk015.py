@@ -19,6 +19,13 @@ from scripts.cpu_checks import AUDITED, ROOT, prepare
 CASES = {"nested64": 64, "nested8": 8, "nested32": 32, "disjoint64": 64, "protected64": 64}
 SHARED_CASES = {"shared-" + case: cap for case, cap in CASES.items()}
 SHARED_CASES.update({"shared-" + case: 64 for case in ("early64", "late64", "mixed64", "tenants64", "short64", "siblings64")})
+GUARDED_CASES = {case.replace("shared-", "guarded-"): n for case, n in SHARED_CASES.items()}
+GUARDED_CASES.update({"guarded-" + case: 64 for case in ("uniform64", "uniformearly64", "two64")})
+GUARDED_QUERIES = (
+    "BLK-015 Apple M6 CPU guarded prefix eviction repeated equal length regression",
+    "BLK-015 CPU late divergence mixed tenants short prompts guarded performance failures",
+)
+PAIR_COUNTS = {"pilot": 2, "stability": 6, "paired": 10}
 SHARED_QUERIES = (
     "BLK-015 Apple M6 CPU prefix cache common token prefix reuse salt images late divergence regression",
     "BLK-015 stateless ordered longest-first CPU cold-fill regression",
@@ -58,7 +65,7 @@ def history(queries=QUERIES):
 
 
 def schedule(pairs):
-    if pairs not in (2, 10):
+    if pairs not in PAIR_COUNTS.values():
         raise ValueError("Unsupported number of pairs")
     orders = [ARMS, ARMS[::-1]] * (pairs // 2)
     random.Random(17).shuffle(orders)
@@ -68,7 +75,7 @@ def schedule(pairs):
 def verify(row, case, arm, oracle=None):
     if (row["arm"], row["case"], row["mutations"]) != (arm, case, 1000):
         raise ValueError("Unexpected workload")
-    capacity = (SHARED_CASES if case.startswith("shared-") else CASES)[case]
+    capacity = (CASES | SHARED_CASES | GUARDED_CASES)[case]
     evictions = (1000 - capacity) // 2
     victims, survivors = row["victims"], row["survivors"]
     if (len(victims) != evictions or len(survivors) != capacity
@@ -92,7 +99,7 @@ def summary(pairs):
 
 
 def run_series(worker, output, cases, mode):
-    if mode not in ("check", "pilot", "paired"):
+    if mode not in ("check", *PAIR_COUNTS):
         raise ValueError("Unknown BLK-015 mode")
     checked = {}
     for case in cases:
@@ -106,7 +113,7 @@ def run_series(worker, output, cases, mode):
     if mode == "check":
         return
     results = {}
-    order = schedule(2 if mode == "pilot" else 10)
+    order = schedule(PAIR_COUNTS[mode])
     write_json(output / "schedule.json", order)
     for case in cases:
         samples = []
@@ -167,11 +174,13 @@ def run(args, output, *, cases=CASES, queries=QUERIES, series=run_series):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
-    parser.add_argument("--mode", choices=["check", "pilot", "paired"], default="check")
+    parser.add_argument("--mode", choices=["check", *PAIR_COUNTS], default="check")
     parser.add_argument("--output", type=Path, help="New evidence directory, required for timing")
-    parser.add_argument("--variant", choices=["eager", "shared"], default="eager")
+    parser.add_argument("--variant", choices=["eager", "shared", "guarded"], default="eager")
     args = parser.parse_args()
     settings = dict(cases=SHARED_CASES, queries=SHARED_QUERIES) if args.variant == "shared" else {}
+    if args.variant == "guarded":
+        settings = dict(cases=GUARDED_CASES, queries=GUARDED_QUERIES)
     if args.mode != "check" and not args.output:
         parser.error("Provide a new private --output directory for measured runs")
     try:

@@ -5,6 +5,9 @@ use std::hint::black_box;
 use std::time::Instant;
 
 const MUTATIONS: usize = 1000;
+const SCAN: u8 = 0;
+const SHARED: u8 = 1;
+const GUARDED: u8 = 2;
 
 fn inputs(case: &str, capacity: usize) -> Vec<Entry> {
     (0..(MUTATIONS + capacity) / 2)
@@ -15,7 +18,11 @@ fn inputs(case: &str, capacity: usize) -> Vec<Entry> {
             } else {
                 (id * 17) % 541
             };
-            let mut item = if case == "short64" {
+            let mut item = if matches!(case, "uniform64" | "uniformearly64") {
+                Entry::new(32768)
+            } else if case == "two64" {
+                Entry::new(32768 + 512 * (id % 2))
+            } else if case == "short64" {
                 Entry::new(128 + 2 * ((id * 331 + 7) % 541))
             } else if case == "siblings64" {
                 Entry::new(4096 + 2 * ((id * 331 + 7) % 541))
@@ -28,7 +35,8 @@ fn inputs(case: &str, capacity: usize) -> Vec<Entry> {
                     item.tokens[39] = (id % 7) as u32;
                     item.tokens[300 + id % 120] = 100 + id as u32;
                 }
-                "early64" => item.tokens[1] = id as u32,
+                "uniform64" | "two64" => item.tokens[32621] = id as u32,
+                "early64" | "uniformearly64" => item.tokens[1] = id as u32,
                 "late64" => item.tokens[32179] = id as u32,
                 "mixed64" => {
                     // One unrelated family, plus five branches with long shared text.
@@ -62,7 +70,7 @@ struct Outcome {
 
 // Keep the differential oracle and accounting checks out of the timed specialization.
 // The baseline only computes ancestry at actual eviction, as the engine does.
-fn run<const INDEXED: bool, const AUDIT: bool, const SHARED: bool>(
+fn run<const INDEXED: bool, const AUDIT: bool, const POLICY: u8>(
     case: &str,
     capacity: usize,
     timed: bool,
@@ -82,8 +90,10 @@ fn run<const INDEXED: bool, const AUDIT: bool, const SHARED: bool>(
                 index.ancestors()
             } else {
                 let views: Vec<_> = index.entries.iter().map(Entry::view).collect();
-                if SHARED {
+                if POLICY == GUARDED {
                     common::compute_shorter_ancestors(&views)
+                } else if POLICY == SHARED {
+                    common::unguarded(&views)
                 } else {
                     compute_shorter_ancestors(&views)
                 }
@@ -132,12 +142,15 @@ fn run<const INDEXED: bool, const AUDIT: bool, const SHARED: bool>(
 }
 
 pub fn replay(label: &str, arm: &str) {
-    let (case, shared) = match label.strip_prefix("shared-") {
+    let (case, shared) = match label
+        .strip_prefix("shared-")
+        .or_else(|| label.strip_prefix("guarded-"))
+    {
         Some(name) => (name, true),
         None => (label, false),
     };
     let capacity = match case {
-        "short64" | "siblings64" => 64,
+        "short64" | "siblings64" | "uniform64" | "uniformearly64" | "two64" => 64,
         "nested8" => 8,
         "nested32" => 32,
         "nested64" | "disjoint64" | "protected64" | "early64" | "late64" | "tenants64"
@@ -146,23 +159,30 @@ pub fn replay(label: &str, arm: &str) {
     };
     let (result, elapsed) = match arm {
         "check" => {
-            let (baseline, _) = run::<false, true, false>(case, capacity, false);
-            let (candidate, _) = run::<true, true, false>(case, capacity, false);
+            let (baseline, _) = run::<false, true, SCAN>(case, capacity, false);
+            let (candidate, _) = run::<true, true, SCAN>(case, capacity, false);
             assert_eq!(baseline, candidate);
             // Also cover the exact two loops used in timing, without reading the clock.
             for actual in [
-                run::<false, false, false>(case, capacity, false).0,
-                run::<true, false, false>(case, capacity, false).0,
-                run::<false, false, true>(case, capacity, false).0,
+                run::<false, false, SCAN>(case, capacity, false).0,
+                run::<true, false, SCAN>(case, capacity, false).0,
+                if label.starts_with("guarded-") {
+                    run::<false, false, GUARDED>(case, capacity, false).0
+                } else {
+                    run::<false, false, SHARED>(case, capacity, false).0
+                },
             ] {
                 assert_eq!(actual.victims, baseline.victims);
                 assert_eq!(actual.survivors, baseline.survivors);
             }
             (baseline, None)
         }
-        "baseline" => run::<false, false, false>(case, capacity, true),
-        "candidate" if shared => run::<false, false, true>(case, capacity, true),
-        "candidate" => run::<true, false, false>(case, capacity, true),
+        "baseline" => run::<false, false, SCAN>(case, capacity, true),
+        "candidate" if label.starts_with("guarded-") => {
+            run::<false, false, GUARDED>(case, capacity, true)
+        }
+        "candidate" if shared => run::<false, false, SHARED>(case, capacity, true),
+        "candidate" => run::<true, false, SCAN>(case, capacity, true),
         _ => panic!("unknown BLK-015 arm"),
     };
     // Requested vector payload sizes, excluding allocator overhead and input/output buffers.

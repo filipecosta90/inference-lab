@@ -29,7 +29,8 @@ def generate(original, function, tests=None):
         original.splitlines(True), updated.splitlines(True),
         fromfile=f"a/{TARGET}", tofile=f"b/{TARGET}",
     ))
-    return patch, updated
+    # Empty context lines can omit the space prefix. Keep the patch whitespace-clean in Git.
+    return patch.replace("\n \n", "\n\n"), updated
 
 
 def main():
