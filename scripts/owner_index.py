@@ -8,6 +8,8 @@ from statistics import median
 import subprocess
 from tempfile import TemporaryDirectory
 
+from scripts.validate_manifest import validate
+from scripts.verify_blk015 import require
 from scripts.blk015 import ARMS, ROOT, history, schedule, sha, summary, write_json
 
 ENGINE = "cdcab95dee10a9967e44dd9f575060e669bbf741"
@@ -22,11 +24,11 @@ CASES = {"empty": 4096, "drained": 4096, "sparse": 4096, "small-miss": 4096, "mi
          "wide-miss": 128, "short": 256, "shared": 8, "deep": 8, "update": 512, "middle-update": 512, "long-update": 8}
 
 
-def analyze(raw):
-    if set(raw) != set(CASES):
+def analyze(raw, cases=CASES):
+    if set(raw) != set(cases):
         raise ValueError("Unexpected cases")
     results = {}
-    for case, batch in CASES.items():
+    for case, batch in cases.items():
         pairs = []
         expectation = [0] * 16
         if case in ("short", "shared", "deep"):
@@ -46,6 +48,51 @@ def analyze(raw):
         results[case] = dict(**summary(pairs), pairs_ns=pairs,
                              median_ns={a: median(p[a] for p in pairs) for a in ARMS})
     return results
+
+
+def verify_run(folder):
+    def read(name):
+        return json.loads((folder / name).read_text())
+
+    doc = read("manifest.json")
+    errors = validate(doc, folder)
+    require(not errors, str(errors))
+    required = {"system.txt", "protocol.md", "billing.json", "memory-0.json", "memory-1.json",
+                "source.json", "observations.json", "samples.json", "summary.json"}
+    require(required == {a["path"] for a in doc["artifacts"]}, "missing evidence")
+    context = read("source.json")
+    require(doc["experiment_id"] == "BLK-015" and not context["dirty"]
+            and doc["baseline_commit"] == doc["upstream_commit"] == context["upstream"] == ENGINE
+            and doc["lab_commit"] == doc["candidate_commit"] == context["lab"]
+            and context["binary"] == doc["design"]["binary"], "source mismatch")
+    patch = doc["design"]["candidate"]
+    omitted = {
+        "slots.patch": {"middle-update", "drained", "sparse"},
+        "growth.patch": {"middle-update"},
+        "flat.patch": set(),
+    }
+    name = Path(patch).name
+    require(name in omitted and patch == f"benchmarks/cpu-owners/{name}"
+            and sha((ROOT / patch).read_bytes()) == doc["design"]["patch_sha256"], "wrong patch")
+    require(doc["cost"] == read("billing.json"), "billing mismatch")
+    for i, prefix in enumerate(("", "related_")):
+        prior = read(f"memory-{i}.json")
+        require(prior["query"] == doc["memory_search"][prefix + "query"]
+                and prior["history_commit"] == context["lab"]
+                and [r["id"] for r in prior["records"]] == doc["memory_search"][prefix + "evidence_ids"],
+                "history mismatch")
+    observations = read("observations.json")
+    require(observations[:2] == [
+        dict(len=512, upstream=[64, 512], candidate=[512, 64]),
+        dict(len=513, upstream=[0, 0], candidate=[512, 512])], "wrong counterexample")
+    for row, (ranks, cap) in zip(observations[2:], [(2, 8), (3, 23), (4, 64), (16, 8)], strict=True):
+        require((row["ranks"], row["capacity"]) == (ranks, cap)
+                and row["inserts"] == 4096 and row["evictions"] == 4096 - ranks * cap
+                and row["wrong_vectors"][1] == 0, "wrong trace")
+    cases = {k: v for k, v in CASES.items() if k not in omitted[name]}
+    results = analyze(read("samples.json"), cases)
+    require(results == read("summary.json"), "timing summary mismatch")
+    return [k for k, v in results.items() if v["interval"][0] < 1 / 1.02]
 
 
 def prepare(repo, crate):
@@ -70,9 +117,15 @@ def prepare(repo, crate):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
-    parser.add_argument("--output", type=Path, required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path)
+    action.add_argument("--verify", type=Path)
     parser.add_argument("--paired", action="store_true")
     args = parser.parse_args()
+    if args.verify:
+        failures = verify_run(args.verify)
+        print(args.verify.name, "verified, failed performance controls", failures)
+        return
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
     if args.paired and dirty:
         parser.error("Clean source required for timings")

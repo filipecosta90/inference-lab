@@ -34,6 +34,11 @@ measured 1.076× on the primary and 2.012× on repeated prompts. The first
 trial failed two short-miss calibrations. A separate comparison balanced
 arm order within each process and passed all controls.
 
+The [cross-rank routing study](runs/m6-14/results.md) found two ways in
+which eviction can leave inaccurate ownership hints. Tracking rank-local
+slot numbers eliminated all 4,367 disagreements in a synthetic stress trace
+and passed 13 timing controls.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
