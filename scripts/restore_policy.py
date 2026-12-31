@@ -7,8 +7,7 @@ import subprocess
 
 ENGINE = "5bbc02b665ede77d5773009c64afaeedd4565dff"
 TARGET = "crates/ds-engine/src/model/prefix_cache.rs"
-BOUNDS = """            // An equal-length exact match can still supplant a partial match.
-            if slen < best_len || (slen == best_len && best_exact) {
+BOUNDS = """            if slen < min_candidate_len {
                 continue;
             }
 """
@@ -22,6 +21,15 @@ POLICIES = {"bounds": ("            let slen = snap.prefix_tokens.len();\n", BOU
 
 
 def modify(loop, policy):
+    if policy == "bounds":
+        start = "        let mut best_enc_replay = false;\n"
+        win = "                best_enc_replay = enc_replay;\n"
+        if loop.count(start) != 1 or loop.count(win) != 1:
+            raise ValueError("Unexpected restore state")
+        loop = loop.replace(start, start + "        let mut min_candidate_len = 64;\n")
+        loop = loop.replace(win, win + """                // Only an exact match can displace an equal-length partial match.
+                min_candidate_len = cand_len + usize::from(is_exact);
+""")
     anchor, addition = POLICIES[policy]
     if loop.count(anchor) != 1:
         raise ValueError("Unexpected restore loop")
@@ -46,7 +54,7 @@ def patch(repo, policy):
         raise ValueError("Current engine selection differs from the measured loop")
     candidate = observed.replace(loop, modify(loop, policy))
     return "".join(difflib.unified_diff(observed.splitlines(True), candidate.splitlines(True),
-                                       fromfile="a/" + TARGET, tofile="b/" + TARGET))
+                                       fromfile="a/" + TARGET, tofile="b/" + TARGET)).replace("\n \n", "\n\n")
 
 
 if __name__ == "__main__":

@@ -32,6 +32,7 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
             fixture("lengths")
         }
         "tie" | "odd" => fixture("late"),
+        "branches" | "sparse" | "repeat" => fixture("lengths"),
         _ => fixture(name),
     };
     let slots = &mut cache.prefix_cache;
@@ -47,6 +48,21 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
                 for i in (1..slots.len()).rev() {
                     slots.swap(i, (17 * i + 113) % (i + 1));
                 }
+            }
+        }
+        "branches" | "sparse" | "repeat" => {
+            // Different lengths with one matching branch in four. Repeated
+            // prompts also have a full strict tail, others have none.
+            for (i, snap) in slots.iter_mut().enumerate() {
+                let k = (37 * i + 19) % 64;
+                let n = 32768 - 128 * (1 + k);
+                snap.prefix_tokens = tokens[..n].to_vec();
+                if (name == "sparse" && i != 59) || (name != "sparse" && i % 4 != 0) {
+                    snap.prefix_tokens[16384] = 33000 + i as u32;
+                }
+            }
+            if name == "repeat" {
+                slots[17].prefix_tokens = tokens[..32767].to_vec();
             }
         }
         "middle" => slots.swap(0, 32),
