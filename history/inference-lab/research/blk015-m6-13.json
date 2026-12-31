@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-13",
+  "experiment_id": "BLK-015",
+  "git_commit": "75cde9f98f72d9ea61658f6a69ca3c4e82c3125b",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/75cde9f98f72d9ea61658f6a69ca3c4e82c3125b",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-13/manifest.json",
+      "sha256": "3447bd5f04eb7a90bd2b281133ed156c02f24f9af9906dbad0e58ce0e6d259fc"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-13/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-13/samples.json",
+      "sha256": "d6f47039a0d45a5746a98f2b77507009ce4e7243dd3aa092c3f8aa132c47fc09"
+    }
+  ],
+  "text": "Apple M6 CPU owner hint index DP routing. Dynamic rank slot vectors passed eviction oracle but failed empty, drained, sparse and small miss thresholds. Retain flat query representation.",
+  "schema_version": 1,
+  "author": "codex"
+}
