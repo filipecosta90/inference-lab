@@ -1,0 +1,274 @@
+{
+  "save-late": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 32,
+    "ratios": [
+      1097.377157894737,
+      1071.603714524207
+    ],
+    "median_ns": {
+      "baseline": 161682.2890625,
+      "candidate": 149.09375
+    }
+  },
+  "save-early": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      0.5621496915477576,
+      0.5807927050261674
+    ],
+    "median_ns": {
+      "baseline": 154.154296875,
+      "candidate": 269.7548828125
+    }
+  },
+  "save-hit": {
+    "decision": [
+      63,
+      0,
+      true,
+      false
+    ],
+    "batch": 4,
+    "ratios": [
+      56.99817777777778,
+      57.608354974478374
+    ],
+    "median_ns": {
+      "baseline": 160567.75,
+      "candidate": 2802.125
+    }
+  },
+  "save-short": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      0.9921128441986456,
+      0.9942233843528112
+    ],
+    "median_ns": {
+      "baseline": 532.43017578125,
+      "candidate": 536.09326171875
+    }
+  },
+  "save-template": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      0.9146884480746791,
+      0.9918203848717613
+    ],
+    "median_ns": {
+      "baseline": 153093.5,
+      "candidate": 160604.25
+    }
+  },
+  "save-mixed": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4,
+    "ratios": [
+      1.4538582905881343,
+      1.5228595178719866
+    ],
+    "median_ns": {
+      "baseline": 56153.625,
+      "candidate": 37731.75
+    }
+  },
+  "save-lengths": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      1.0298507462686568,
+      1.0198407983842224
+    ],
+    "median_ns": {
+      "baseline": 16.8056640625,
+      "candidate": 16.3984375
+    }
+  },
+  "save-salts": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      7478.936944032616,
+      7332.794755374352
+    ],
+    "median_ns": {
+      "baseline": 156101.76611328125,
+      "candidate": 21.078125
+    }
+  },
+  "restore-late": {
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      2.8783151790472052,
+      3.024059785829298
+    ],
+    "median_ns": {
+      "baseline": 494323.0,
+      "candidate": 167510.75
+    }
+  },
+  "restore-early": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      1.0077405543121523,
+      1.0772153239257631
+    ],
+    "median_ns": {
+      "baseline": 135.0908203125,
+      "candidate": 128.96728515625
+    }
+  },
+  "restore-hit": {
+    "decision": [
+      63,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      3.424808755393318,
+      3.4466152010952813
+    ],
+    "median_ns": {
+      "baseline": 506875.0,
+      "candidate": 147531.25
+    }
+  },
+  "restore-short": {
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      0.8715497632904675,
+      0.8682900857632934
+    ],
+    "median_ns": {
+      "baseline": 1540.62890625,
+      "candidate": 1771.01611328125
+    }
+  },
+  "restore-template": {
+    "decision": [
+      0,
+      32640,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      3.379820149875104,
+      3.2184009489916963
+    ],
+    "median_ns": {
+      "baseline": 508052.0,
+      "candidate": 154093.75
+    }
+  },
+  "restore-mixed": {
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      3.0219280575539567,
+      2.95258948815965
+    ],
+    "median_ns": {
+      "baseline": 182062.75,
+      "candidate": 60948.0
+    }
+  },
+  "restore-lengths": {
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "ratios": [
+      3.046441888967118,
+      2.8332502759238483
+    ],
+    "median_ns": {
+      "baseline": 465333.0,
+      "candidate": 158468.75
+    }
+  },
+  "restore-salts": {
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "ratios": [
+      0.9866598583008872,
+      0.6648650387671717
+    ],
+    "median_ns": {
+      "baseline": 25.1865234375,
+      "candidate": 30.47705078125
+    }
+  }
+}

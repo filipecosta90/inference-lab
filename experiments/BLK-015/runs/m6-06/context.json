@@ -1,0 +1,39 @@
+{
+  "mode": "paired",
+  "upstream": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "lab_commit": "b695369fc8230ced416ceab45bfc128b59e353f7",
+  "binary_sha256": "7290e2528f60ec4495c7581cf2cebf4898e4178bacfef950e3c4ffce84f326b8",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "dirty": false,
+  "recorded_at": "2026-12-31T12:55:28.510972+00:00",
+  "cases": {
+    "save-late": 64,
+    "save-early": 64,
+    "save-hit": 64,
+    "save-short": 64,
+    "save-template": 64,
+    "save-mixed": 64,
+    "save-lengths": 64,
+    "save-salts": 64,
+    "restore-late": 64,
+    "restore-early": 64,
+    "restore-hit": 64,
+    "restore-short": 64,
+    "restore-template": 64,
+    "restore-mixed": 64,
+    "restore-lengths": 64,
+    "restore-salts": 64,
+    "save-first": 64,
+    "save-headhit": 64,
+    "save-offsets": 64,
+    "restore-first": 64,
+    "restore-headhit": 64,
+    "restore-offsets": 64
+  },
+  "memory_searches": [
+    "d92d484fc58af275e2d9a0f0513e7fc627c3d0a9556929d32fd914cd40fa90bd",
+    "8cae69863b4d550c4b2e472088167b83689dffaf2b29538d96115cb8cd51251f"
+  ]
+}

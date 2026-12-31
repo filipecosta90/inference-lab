@@ -14,6 +14,10 @@ All results compare against the upstream policy pinned at
 [`d6837b6`](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell/blob/d6837b65612825eb0b8615a3a13c9281be8810d4/crates/ds-engine/src/prefix_policy.rs#L146).
 The reference and candidate use the same Rust victim selector.
 
+The [separate lookup study](runs/m6-06/results.md) measured save and restore
+decisions outside the eviction loop. Both follow-up candidates missed control
+thresholds and remain experimental.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

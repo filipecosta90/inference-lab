@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Exact end checks can reject save misses early. Block equality can locate long common prefixes faster in L1 restore selection.",
+  "lab_commit": "b695369fc8230ced416ceab45bfc128b59e353f7",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "b695369fc8230ced416ceab45bfc128b59e353f7",
+  "candidate_commit": "b695369fc8230ced416ceab45bfc128b59e353f7",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach d395c59efdf53ff4aa55b72581c5de3546348276",
+    "python3 -m scripts.lookup --mode pilot --output .cache/probe-pilot",
+    "git checkout --detach 5dd34f94034aa12adef2f5d7cba12d2415ecede6",
+    "python3 -m scripts.lookup --mode pilot --output .cache/probe-revised",
+    "git checkout --detach 36920369f4455d0c1d7c4be1e32170d1f49d23c0",
+    "python3 -m scripts.lookup --mode pilot --output .cache/probe-finalpilot",
+    "git checkout --detach b695369fc8230ced416ceab45bfc128b59e353f7",
+    "python3 -m scripts.lookup --mode paired --output .cache/probe-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU longest_common_prefix shared restore duplicate cache probes early mismatch regression",
+    "related_query": "BLK-015 common prefix LCP short prompt failures salt image comparison latency CPU",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "b695369fc8230ced416ceab45bfc128b59e353f7",
+    "evidence_ids": [
+      "blk015-m6-02",
+      "blk015-m6-04",
+      "blk015-identity",
+      "blk015-m6-01",
+      "blk015-m6-03",
+      "blk015-m6-05",
+      "blk015-traces",
+      "blk015-design",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed local lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned exact PrefixView equality, common-prefix length and L1 restore selection logic.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All 22 fixtures agreed on all 64 per-slot equality and shared length checks. All 440 paired-stage processes reproduced the reference slot, length, exact and encoder replay flags."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Mixed save 1.601x and restore 3.244x median paired baseline/candidate latency. Controls failed. See results.md.",
+    "profiling": "Wall clock per batch with untimed differential checks. No PMU counters available. Warm resident CPU decision cost only."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/protocol.md",
+      "sha256": "a26c3dc31b44f547522a59def8339ff43bc1551c8c6994b5c422f7d72793ac22"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/system.txt",
+      "sha256": "bd5a4077944ab7690ecb0566e4e86dfa2f5476bd77c24ba5f59c144bf10e93cd"
+    },
+    {
+      "role": "pilot",
+      "path": "initial.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/initial.json.gz",
+      "sha256": "354f867050433d70408b3704331b3fa69608409117b55ea2627974fec4ac1053"
+    },
+    {
+      "role": "analysis",
+      "path": "initial.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/initial.json",
+      "sha256": "dc42f0906cddac09fd27927cd3a7f063a1cbd00d5020548e8e9b252522ea89f9"
+    },
+    {
+      "role": "pilot",
+      "path": "revised.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/revised.json.gz",
+      "sha256": "f41b4f3d45694141ac38cf96184d7d49c2b9024282fc5f13d6a05939d31f9b91"
+    },
+    {
+      "role": "analysis",
+      "path": "revised.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/revised.json",
+      "sha256": "e792d2c0e8cd7ba1a1b0fa9804a2d265ec742efc69639955a217764067827355"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/pilot.json.gz",
+      "sha256": "bccf5cc9155c6aa97f56c55c7409c2fda8ed58d69c2df77bdede0cbeb63ec707"
+    },
+    {
+      "role": "analysis",
+      "path": "pilot.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/pilot.json",
+      "sha256": "2f0ca6c2ba752daada303f61d602abaf40c0ffe6756ab9acf8e37239fee88eaf"
+    },
+    {
+      "role": "measurements",
+      "path": "paired.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/paired.json.gz",
+      "sha256": "795127cf7a7ccf85518032c9090606ace2ca46755950d75c5affcaaa254df858"
+    },
+    {
+      "role": "analysis",
+      "path": "paired.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/paired.json",
+      "sha256": "f8911b75dca8b5214d0eaf891dc279aef470eb10db6c009f94c8a19704f17cf4"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/memory-0.json",
+      "sha256": "d92d484fc58af275e2d9a0f0513e7fc627c3d0a9556929d32fd914cd40fa90bd"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/memory-1.json",
+      "sha256": "8cae69863b4d550c4b2e472088167b83689dffaf2b29538d96115cb8cd51251f"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/context.json",
+      "sha256": "d0f88678e04cd1bed8ecdca2e986e9129770a99497b86700acfe28f200bad05c"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/checks.json",
+      "sha256": "39d68db11f4ac587ea5d093eaf142becfd6f81e280451d16d7d683721fbabb72"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-06/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Both candidates remain exploratory. Gains on long comparisons do not warrant a general deployment claim.",
+  "next_steps": "Use representative request distributions. Check short and early mismatch overhead on a controlled host before integration.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "7290e2528f60ec4495c7581cf2cebf4898e4178bacfef950e3c4ffce84f326b8",
+    "baseline": "pinned PrefixView equality and shared",
+    "candidate": "head and tail rejection for saves, 256-token block LCP for restore",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-04 included duplicate lookup and eviction. No isolated comparison recorded.",
+    "initial_commit": "d395c59efdf53ff4aa55b72581c5de3546348276",
+    "revised_commit": "5dd34f94034aa12adef2f5d7cba12d2415ecede6",
+    "pilot_commit": "36920369f4455d0c1d7c4be1e32170d1f49d23c0",
+    "paired_commit": "b695369fc8230ced416ceab45bfc128b59e353f7"
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}

@@ -1,0 +1,266 @@
+{
+  "save-late": {
+    "case": "save-late",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 32,
+    "samples_ns": []
+  },
+  "save-early": {
+    "case": "save-early",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "save-hit": {
+    "case": "save-hit",
+    "arm": "check",
+    "decision": [
+      63,
+      0,
+      true,
+      false
+    ],
+    "batch": 4,
+    "samples_ns": []
+  },
+  "save-short": {
+    "case": "save-short",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "save-template": {
+    "case": "save-template",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "save-mixed": {
+    "case": "save-mixed",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 4,
+    "samples_ns": []
+  },
+  "save-lengths": {
+    "case": "save-lengths",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "save-salts": {
+    "case": "save-salts",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "restore-late": {
+    "case": "restore-late",
+    "arm": "check",
+    "decision": [
+      0,
+      32760,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-early": {
+    "case": "restore-early",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "restore-hit": {
+    "case": "restore-hit",
+    "arm": "check",
+    "decision": [
+      63,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-short": {
+    "case": "restore-short",
+    "arm": "check",
+    "decision": [
+      0,
+      96,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "restore-template": {
+    "case": "restore-template",
+    "arm": "check",
+    "decision": [
+      0,
+      32640,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-mixed": {
+    "case": "restore-mixed",
+    "arm": "check",
+    "decision": [
+      5,
+      32754,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-lengths": {
+    "case": "restore-lengths",
+    "arm": "check",
+    "decision": [
+      0,
+      32767,
+      true,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-salts": {
+    "case": "restore-salts",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "save-first": {
+    "case": "save-first",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "save-headhit": {
+    "case": "save-headhit",
+    "arm": "check",
+    "decision": [
+      0,
+      0,
+      true,
+      false
+    ],
+    "batch": 16,
+    "samples_ns": []
+  },
+  "save-offsets": {
+    "case": "save-offsets",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-first": {
+    "case": "restore-first",
+    "arm": "check",
+    "decision": [
+      -1,
+      0,
+      false,
+      false
+    ],
+    "batch": 512,
+    "samples_ns": []
+  },
+  "restore-headhit": {
+    "case": "restore-headhit",
+    "arm": "check",
+    "decision": [
+      0,
+      32766,
+      false,
+      false
+    ],
+    "batch": 1,
+    "samples_ns": []
+  },
+  "restore-offsets": {
+    "case": "restore-offsets",
+    "arm": "check",
+    "decision": [
+      41,
+      31978,
+      false,
+      true
+    ],
+    "batch": 1,
+    "samples_ns": []
+  }
+}

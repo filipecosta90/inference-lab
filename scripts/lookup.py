@@ -103,18 +103,35 @@ def verify_run(folder):
     doc = json.loads((folder / "manifest.json").read_text())
     errors = validate(doc, folder)
     require(not errors, str(errors))
-    runs = [read_archive(folder / f"{mode}.json.gz") for mode in ("pilot", "paired")]
-    for mode, raw in zip(("pilot", "paired"), runs):
+    require(doc["upstream_commit"] == AUDITED and doc["experiment_id"] == "BLK-015",
+            "wrong source or experiment")
+    stages = ("initial", "revised", "pilot", "paired")
+    files = {"protocol.md", "context.json", "system.txt", "memory-0.json",
+             "memory-1.json", "billing.json", "checks.json"}
+    files.update(mode + suffix for mode in stages for suffix in (".json", ".json.gz"))
+    require(files == {a["path"] for a in doc["artifacts"]}, "missing artifacts")
+    require(json.loads((folder / "billing.json").read_text()) == doc["cost"], "billing mismatch")
+    checks = json.loads((folder / "checks.json").read_text())
+    for stage in stages:
+        raw = read_archive(folder / f"{stage}.json.gz")
         ctx = json.loads(raw["context.json"])
-        require(ctx["mode"] == mode and ctx["binary_sha256"] == doc["design"]["binary"]
-                and ctx["lab_commit"] == doc["design"][mode + "_commit"], "build mismatch")
-        computed = analyze(raw)
-        require(computed == json.loads((folder / f"{mode}.json").read_text()), "summary differs")
-        for case in CASES:
-            name = f"{case}-check.json"
-            require(raw[name] == runs[0][name], "decision changed since pilot")
+        mode = "paired" if stage == "paired" else "pilot"
+        require(ctx["mode"] == mode and ctx["lab_commit"] == doc["design"][stage + "_commit"],
+                "source mismatch")
+        if stage in ("pilot", "paired"):
+            require(ctx["binary_sha256"] == doc["design"]["binary"], "build mismatch")
+        cases = INITIAL if stage == "initial" else CASES
+        computed = analyze(raw, cases)
+        require(computed == json.loads((folder / f"{stage}.json").read_text()), "summary differs")
+        for case in cases:
+            require(json.loads(raw[f"{case}-check.json"]) == checks[case], "oracle mismatch")
     require(ctx["lab_commit"] == doc["lab_commit"] == doc["baseline_commit"]
             == doc["candidate_commit"], "source mismatch")
+    for name in ("context.json", "memory-0.json", "memory-1.json"):
+        require((folder / name).read_text() == raw[name], "extracted context mismatch")
+    prior = json.loads(raw["memory-0.json"])
+    require([r["id"] for r in prior["records"]] == doc["memory_search"]["evidence_ids"],
+            "history mismatch")
     return computed
 
 
