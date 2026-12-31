@@ -1,6 +1,18 @@
 /// Compute the longest strictly shorter, same-salt, image-identical ancestor.
 #[must_use]
 pub fn compute_shorter_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
+    // With only one length there is no strictly shorter candidate. Avoid
+    // touching prompt storage even when every prompt shares a long prefix.
+    if snaps
+        .windows(2)
+        .all(|p| p[0].tokens.len() == p[1].tokens.len())
+    {
+        return vec![0; snaps.len()];
+    }
+    varied_length_ancestors(snaps)
+}
+
+fn varied_length_ancestors(snaps: &[PrefixView<'_>]) -> Vec<usize> {
     let mut out = vec![0; snaps.len()];
     let mut slots = [0usize; 64];
     // The engine caps resident snapshots at 64. Keep the original scan for

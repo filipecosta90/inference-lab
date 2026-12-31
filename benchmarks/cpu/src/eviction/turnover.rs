@@ -7,6 +7,8 @@ use std::time::Instant;
 const SCAN: u8 = 0;
 const EAGER: u8 = 1;
 const ORDERED: u8 = 2;
+const SHARED: u8 = 3;
+const GUARDED: u8 = 4;
 
 // Only the longest *length* is consumed by the selector. No need to reorder
 // live slots or keep an index in sync across inserts, promotions and removals.
@@ -42,13 +44,19 @@ pub(super) fn longest_first(snaps: &[PrefixView<'_>]) -> Vec<usize> {
 fn inputs(family: &str, count: usize) -> Vec<Entry> {
     (0..count)
         .map(|id| {
-            let mut item = Entry::new(32768 + 2 * ((id * 211 + 71) % 541));
+            let len = match family {
+                "equal" | "equalearly" => 32768,
+                "twolengths" => 32768 + 256 * (id % 2),
+                _ => 32768 + 2 * ((id * 211 + 71) % 541),
+            };
+            let mut item = Entry::new(len);
             item.meta.last_used = id as u64;
             item.meta.hit_count = (id % 5) as u64;
             match family {
                 "nested" => (),
                 "disjoint" => item.tokens[0] = id as u32,
-                "late" => item.tokens[32760] = id as u32,
+                "equalearly" => item.tokens[1] = id as u32,
+                "equal" | "twolengths" | "late" => item.tokens[32760] = id as u32,
                 "branches" => {
                     item.tokens[24576] = (id % 8) as u32;
                     if id % 4 == 0 {
@@ -96,7 +104,11 @@ fn lifecycle<const ARM: u8, const AUDIT: bool>(
                 index.ancestors()
             } else {
                 let views: Vec<_> = index.entries.iter().map(Entry::view).collect();
-                if ARM == ORDERED {
+                if ARM == GUARDED {
+                    common::compute_shorter_ancestors(&views)
+                } else if ARM == SHARED {
+                    common::unguarded(&views)
+                } else if ARM == ORDERED {
                     longest_first(&views)
                 } else {
                     compute_shorter_ancestors(&views)
@@ -142,6 +154,8 @@ pub fn replay(case: &str, arm: &str) {
             lifecycle::<SCAN, false>(family, replacements, false),
             lifecycle::<EAGER, false>(family, replacements, false),
             lifecycle::<ORDERED, false>(family, replacements, false),
+            lifecycle::<SHARED, false>(family, replacements, false),
+            lifecycle::<GUARDED, false>(family, replacements, false),
         ] {
             assert_eq!(actual.0, reference);
         }
@@ -153,6 +167,8 @@ pub fn replay(case: &str, arm: &str) {
             let (outcome, _, elapsed) = match arm {
                 "scan" => lifecycle::<SCAN, false>(family, replacements, true),
                 "eager" => lifecycle::<EAGER, false>(family, replacements, true),
+                "shared" => lifecycle::<SHARED, false>(family, replacements, true),
+                "guarded" => lifecycle::<GUARDED, false>(family, replacements, true),
                 "ordered" => lifecycle::<ORDERED, false>(family, replacements, true),
                 _ => panic!("unknown arm"),
             };

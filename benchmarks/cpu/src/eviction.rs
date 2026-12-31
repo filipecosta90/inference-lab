@@ -4,6 +4,10 @@ mod common {
     use super::PrefixView;
     use crate::prefix_policy::longest_common_prefix;
     include!("eviction/common.rs");
+
+    pub(super) fn unguarded(views: &[PrefixView<'_>]) -> Vec<usize> {
+        varied_length_ancestors(views)
+    }
 }
 pub mod trace;
 pub mod turnover;

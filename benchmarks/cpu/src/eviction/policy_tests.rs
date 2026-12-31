@@ -26,6 +26,21 @@ fn shorter_ancestors_match_reference_at_block_and_capacity_boundaries() {
             images: &b,
             ..first
         };
+        let equal = [
+            first,
+            second,
+            first,
+            second,
+            first,
+            second,
+            different_image,
+            first,
+        ];
+        assert_eq!(
+            compute_shorter_ancestors(&equal),
+            [0; 8],
+            "strictly shorter only"
+        );
         for salt in [None, Some("tenant")] {
             let isolated = PrefixView { salt, ..first };
             let mut views = Vec::new();
