@@ -1,0 +1,19 @@
+{
+  "id": "blk015-m6-02",
+  "experiment_id": "BLK-015",
+  "git_commit": "def4de8e8e0967df2781de190f281fc6f9e60ee2",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/def4de8e8e0967df2781de190f281fc6f9e60ee2",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-02/manifest.json",
+      "sha256": "6e20d1a67f5bc36ac427c7163541a4663b9dfeef8f5ec87d8ad2d7c7fca22205"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-02/raw.json.gz",
+      "sha256": "b5036b54e3fd3cbda5cd35d47f6bb46e512fa6a5d89e9405322882d234a6e203"
+    }
+  ],
+  "text": "Apple M6 CPU prefix cache cold fill regression. Eager index time 4.30 ms vs scan 0.584 us. Slower with four nested replacements, faster at 16. Stateless longest-first search helps nested but no gain for late divergence. Test common token prefix reuse, salt and positioned image identity before integration.",
+  "schema_version": 1,
+  "author": "codex"
+}
