@@ -15,7 +15,7 @@ pub fn compare(case: &str, reverse: bool) {
     let before = Before::new();
     let after = After::new();
     let (ranks, slots, len, batch) = match case {
-        "empty" => (0, 0, 512, 4096),
+        "empty" | "drained" | "sparse" => (0, 0, 512, 4096),
         "small-miss" => (2, 8, 512, 4096),
         "miss" | "salt" | "update" => (4, 64, 512, 512),
         "wide-miss" => (16, 64, 512, 128),
@@ -23,6 +23,15 @@ pub fn compare(case: &str, reverse: bool) {
         "shared" | "deep" | "long-update" => (4, 23, 32768, 8),
         _ => panic!("unknown case"),
     };
+    if matches!(case, "drained" | "sparse") {
+        let single = branch(512, 0, 100);
+        before.register(15, &single, None);
+        after.register(15, &single, None);
+        if case == "drained" {
+            before.unregister(15, &single, None);
+            after.unregister(15, 0);
+        }
+    }
     let update = case.ends_with("update");
     let last = (ranks * slots) as u32;
     let shared = matches!(case, "shared" | "short" | "deep");

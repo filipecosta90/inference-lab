@@ -13,12 +13,12 @@ from scripts.blk015 import ARMS, ROOT, history, schedule, sha, summary, write_js
 ENGINE = "cdcab95dee10a9967e44dd9f575060e669bbf741"
 TARGET = "crates/ds-engine/src/model/prefix_cache.rs"
 QUERIES = (
-    "BLK-015 DP L1 owner index stale rank eviction equal length same salt unregister swap_remove Apple M6 CPU",
+    "BLK-015 DP routing rank-local slots empty-index miss regression Apple M6 CPU",
     "BLK-015 first block misses short prompt regression CPU prefix owner index failures rank",
 )
 
 
-CASES = {"empty": 4096, "small-miss": 4096, "miss": 512, "salt": 512,
+CASES = {"empty": 4096, "drained": 4096, "sparse": 4096, "small-miss": 4096, "miss": 512, "salt": 512,
          "wide-miss": 128, "short": 256, "shared": 8, "deep": 8, "update": 512, "long-update": 8}
 
 
@@ -54,7 +54,7 @@ def prepare(repo, crate):
     path.parent.mkdir(parents=True)
     original = subprocess.check_output(["git", "-C", repo, "show", f"{ENGINE}:{TARGET}"], text=True)
     path.write_text(original)
-    subprocess.run(["git", "apply", "--whitespace=error", "slots.patch"], cwd=crate, check=True)
+    subprocess.run(["git", "apply", "--whitespace=error", "growth.patch"], cwd=crate, check=True)
     changed = path.read_text()
     if changed.count("idx.register(") != 2 or changed.count("idx.unregister(self.ep_rank, victim_idx)") != 1:
         raise ValueError("Check snapshot insertion and eviction sites")

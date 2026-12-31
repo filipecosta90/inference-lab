@@ -1,0 +1,175 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -40,15 +40,15 @@
+
+ #[derive(Debug)]
+ struct DpL1Entry {
+-    rank: usize,
+     salt: Option<String>,
+-    len: usize,
+     block_hashes: Vec<u64>,
+ }
+
+ #[derive(Debug)]
+ pub(crate) struct DpL1PrefixIndex {
+-    entries: parking_lot::RwLock<Vec<DpL1Entry>>,
++    // Mirror each rank's prefix_cache slot order, including snapshots
++    // with identical complete blocks but different trailing tokens or images.
++    entries: parking_lot::RwLock<Vec<Vec<DpL1Entry>>>,
+     rank_free_pages: [std::sync::atomic::AtomicUsize; 16],
+     rank_total_pages: [std::sync::atomic::AtomicUsize; 16],
+ }
+@@ -63,43 +63,27 @@
+     }
+
+     pub(crate) fn register(&self, rank: usize, tokens: &[u32], salt: Option<&str>) {
+-        if rank >= 16 || tokens.len() < L1_HASH_BLK {
++        if rank >= 16 {
+             return;
+         }
+-        let block_hashes = l1_compute_block_hashes(tokens);
+-        let Some(&last_h) = block_hashes.last() else {
+-            return;
++        let entry = DpL1Entry {
++            salt: salt.map(str::to_owned),
++            block_hashes: l1_compute_block_hashes(tokens),
+         };
+         let mut entries = self.entries.write();
+-        if entries.iter().any(|e| {
+-            e.rank == rank
+-                && e.len == tokens.len()
+-                && e.salt.as_deref() == salt
+-                && e.block_hashes.last() == Some(&last_h)
+-        }) {
+-            return;
+-        }
+-        entries.push(DpL1Entry {
+-            rank,
+-            salt: salt.map(str::to_owned),
+-            len: tokens.len(),
+-            block_hashes,
+-        });
+-    }
+-
+-    pub(crate) fn unregister(&self, rank: usize, tokens: &[u32], salt: Option<&str>) {
+-        if rank >= 16 || tokens.len() < L1_HASH_BLK {
+-            return;
+-        }
+-        let first_h = l1_hash_block(L1_FNV_OFFSET, &tokens[..L1_HASH_BLK]);
+-        let mut entries = self.entries.write();
+-        if let Some(pos) = entries.iter().position(|e| {
+-            e.rank == rank
+-                && e.len == tokens.len()
+-                && e.salt.as_deref() == salt
+-                && e.block_hashes.first() == Some(&first_h)
+-        }) {
+-            entries.swap_remove(pos);
++        if entries.len() <= rank {
++            entries.resize_with(rank + 1, Vec::new);
++        }
++        entries[rank].push(entry);
++    }
++
++    pub(crate) fn unregister(&self, rank: usize, victim_idx: usize) {
++        if rank < 16 {
++            let mut entries = self.entries.write();
++            entries[rank].swap_remove(victim_idx);
++            while entries.last().is_some_and(Vec::is_empty) {
++                entries.pop();
++            }
+         }
+     }
+
+@@ -135,24 +119,24 @@
+         let entries = self.entries.read();
+         if !entries
+             .iter()
++            .flatten()
+             .any(|e| e.salt.as_deref() == salt && e.block_hashes.first() == Some(&first_h))
+         {
+             return out;
+         }
+         let max_strict = tokens.len() - 1;
+         let prompt_blks = l1_compute_block_hashes(&tokens[..max_strict]);
+-        for e in entries.iter() {
+-            if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
+-                continue;
+-            }
+-            let max_b = prompt_blks.len().min(e.block_hashes.len());
+-            let mut m = 0usize;
+-            while m < max_b && prompt_blks[m] == e.block_hashes[m] {
+-                m += 1;
+-            }
+-            let matched = (m * L1_HASH_BLK).min(max_strict);
+-            if matched > out[e.rank] {
+-                out[e.rank] = matched;
++        for (best, local) in out.iter_mut().zip(entries.iter()) {
++            for e in local {
++                if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
++                    continue;
++                }
++                let max_b = prompt_blks.len().min(e.block_hashes.len());
++                let mut m = 0usize;
++                while m < max_b && prompt_blks[m] == e.block_hashes[m] {
++                    m += 1;
++                }
++                *best = (*best).max(m * L1_HASH_BLK);
+             }
+         }
+         out
+@@ -1008,11 +992,7 @@
+         };
+         let evicted = self.prefix_cache.swap_remove(victim_idx);
+         if let Some(ref idx) = self.dp_l1_index {
+-            idx.unregister(
+-                self.ep_rank,
+-                &evicted.prefix_tokens,
+-                evicted.cache_salt.as_deref(),
+-            );
++            idx.unregister(self.ep_rank, victim_idx);
+         }
+         if let Some(ref mut pool) = self.win_bounce {
+             pool.recycle_blocks(evicted.window_blocks);
+@@ -4166,6 +4146,42 @@
+     use crate::model::paged_kv::{KvPageTableCore, PageEnsureResult};
+     use crate::prefix_policy::PrefixSnapshotKind;
+
++    #[test]
++    fn l1_owners_follow_the_evicted_slot_and_its_replacement() {
++        let index = super::DpL1PrefixIndex::new();
++        let a = [1; 193];
++        let mut b = a;
++        b[64] = 2;
++        let mut c = a;
++        c[128] = 3;
++        for branch in [&a, &b, &c] {
++            index.register(1, branch, None);
++        }
++        index.unregister(1, 1);
++        assert_eq!(index.query_owners(&a, None)[1], 192);
++        assert_eq!(index.query_owners(&b, None)[1], 64);
++        assert_eq!(index.query_owners(&c, None)[1], 192);
++        // C moved into B's slot.
++        index.unregister(1, 1);
++        assert_eq!(index.query_owners(&c, None)[1], 128);
++        assert_eq!(index.query_owners(&a, None)[1], 192);
++    }
++
++    #[test]
++    fn l1_owners_keep_a_live_sibling_with_identical_complete_blocks() {
++        let index = super::DpL1PrefixIndex::new();
++        let a = [1; 129];
++        let mut b = a;
++        b[128] = 2;
++        index.register(0, &a, Some("tenant"));
++        index.register(0, &b, Some("tenant"));
++        index.unregister(0, 0);
++        assert_eq!(index.query_owners(&b, Some("tenant"))[0], 128);
++        assert_eq!(index.query_owners(&b, None)[0], 0);
++        index.unregister(0, 0);
++        assert_eq!(index.query_owners(&b, Some("tenant"))[0], 0);
++    }
++
+     /// Build a deterministic synthetic bounce buffer matching `save_prefix_snapshot`'s layout:
+     /// `[window_kv (win_total)] [mtp_window_kv (mtp_total)] [3 x (comp_kv_state, comp_sc_state)]`.
+     fn make_synthetic_bounce(
