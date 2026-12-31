@@ -9,22 +9,35 @@ from scripts.cpu_checks import ROOT, prepare
 from scripts.restore_policy import ENGINE, POLICIES, POLICY, TARGET, once, patch
 
 
+def prepare_current(repo, crate):
+    prepare(repo, crate)
+    src = crate / "src"
+    # The selection loop is unchanged, but upstream reduced the tail ring.
+    # Test that version separately without rewriting the original timing fixtures.
+    types = src / "types.rs"
+    ring = "pub const WINDOW_RING_CAP: usize = 192;"
+    model = subprocess.check_output(
+        ["git", "-C", repo, "show", f"{ENGINE}:crates/ds-engine/src/model/mod.rs"], text=True)
+    if ring not in model.splitlines() or "const PREFIX_WIN_BLOCK: usize = 128;" not in model:
+        raise ValueError("Recheck upstream window geometry")
+    types.write_text(once(types.read_text(), "pub const WINDOW_RING_CAP: usize = 256;", ring))
+    # Verify the exact restore loop and both selector dependencies at this revision.
+    patch(repo, "winner")
+    for module in ("image_prefix.rs", "prefix_policy.rs"):
+        original = subprocess.check_output(
+            ["git", "-C", repo, "show", f"{ENGINE}:crates/ds-engine/src/{module}"])
+        if original != (src / module).read_bytes():
+            raise ValueError(f"Recheck {module}")
+    return ENGINE
+
+
 def check_patches(repo):
     runs = ROOT / "experiments/BLK-015/runs"
     with TemporaryDirectory(prefix="restore-") as work:
         root = Path(work)
         crate = root / "cpu"
-        prepare(repo, crate)
+        prepare_current(repo, crate)
         src = crate / "src"
-        # The selection loop is unchanged, but upstream reduced the tail ring.
-        # Test that version separately without rewriting the original timing fixtures.
-        types = src / "types.rs"
-        ring = "pub const WINDOW_RING_CAP: usize = 192;"
-        model = subprocess.check_output(
-            ["git", "-C", repo, "show", f"{ENGINE}:crates/ds-engine/src/model/mod.rs"], text=True)
-        if ring not in model.splitlines() or "const PREFIX_WIN_BLOCK: usize = 128;" not in model:
-            raise ValueError("Recheck upstream window geometry")
-        types.write_text(once(types.read_text(), "pub const WINDOW_RING_CAP: usize = 256;", ring))
         for policy in (*POLICIES, "winner"):
             folder = runs / ("m6-08" if policy == "winner" else "m6-07")
             diff = (folder / f"{policy}.patch").read_text()

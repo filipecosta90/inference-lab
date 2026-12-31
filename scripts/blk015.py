@@ -131,7 +131,7 @@ def run_series(worker, output, cases, mode):
     write_json(output / "timings.json", results)
 
 
-def run(args, output, *, cases=CASES, queries=QUERIES, series=run_series):
+def run(args, output, *, cases=CASES, queries=QUERIES, series=run_series, setup=prepare):
     lookups = []
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
     if args.mode != "check":
@@ -147,14 +147,14 @@ def run(args, output, *, cases=CASES, queries=QUERIES, series=run_series):
            if not k.startswith(("IRIS_", "LAB_MEMORY_", "AGENT_MEMORY_"))}
     with tempfile.TemporaryDirectory(prefix="blk015-") as work:
         crate = Path(work) / "cpu"
-        prepare(args.upstream, crate)
+        revision = setup(args.upstream, crate) or AUDITED
         target = Path(work) / "target"
         subprocess.run([cargo, "build", "--release", "--locked", "--offline",
                         "--target-dir", target, "--bin", "inference-lab-cpu"],
                        cwd=crate, env=env, check=True)
         executable = target / "release/inference-lab-cpu"
         write_json(output / "context.json", {
-            "mode": args.mode, "upstream": AUDITED,
+            "mode": args.mode, "upstream": revision,
             "lab_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "binary_sha256": sha(executable.read_bytes()), "platform": platform.platform(),
             "compiler": subprocess.check_output([rustc, "-Vv"], text=True, env=env, cwd=crate),

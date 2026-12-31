@@ -9,6 +9,8 @@ fn main() {
         inference_lab_cpu::turnover(case, &arm);
     } else if let Some(case) = case.strip_prefix("lookup:") {
         inference_lab_cpu::lookup(case, &arm);
+    } else if let Some(case) = case.strip_prefix("occupancy:") {
+        inference_lab_cpu::occupancy(case, &arm);
     } else if let Some(case) = case.strip_prefix("probe:") {
         inference_lab_cpu::probe(case, &arm);
     } else {

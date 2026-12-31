@@ -285,3 +285,6 @@ mod tests {
         }
     }
 }
+
+mod occupancy;
+pub use occupancy::occupancy;

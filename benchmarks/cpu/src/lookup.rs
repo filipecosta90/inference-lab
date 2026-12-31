@@ -71,7 +71,7 @@ fn duplicate<const FAST: bool>(a: PrefixView<'_>, b: PrefixView<'_>) -> bool {
 }
 
 mod prune;
-pub use prune::probe;
+pub use prune::{occupancy, probe};
 
 struct Snapshot {
     prefix_tokens: Vec<u32>,
