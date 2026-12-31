@@ -1,0 +1,66 @@
+Thu Dec 31 03:36:44 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+hw.perflevel0.name: Super
+hw.perflevel0.physicalcpu: 2
+hw.perflevel1.name: Performance
+hw.perflevel1.physicalcpu: 4
+hw.perflevel2.name: Efficiency
+hw.perflevel2.physicalcpu: 6
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 1.07 0.97 1.04 }
+Thu Dec 31 03:37:54 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+hw.perflevel0.name: Super
+hw.perflevel0.physicalcpu: 2
+hw.perflevel1.name: Performance
+hw.perflevel1.physicalcpu: 4
+hw.perflevel2.name: Efficiency
+hw.perflevel2.physicalcpu: 6
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 1.02 0.97 1.04 }
+Thu Dec 31 03:38:48 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+hw.perflevel0.name: Super
+hw.perflevel0.physicalcpu: 2
+hw.perflevel1.name: Performance
+hw.perflevel1.physicalcpu: 4
+hw.perflevel2.name: Efficiency
+hw.perflevel2.physicalcpu: 6
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 1.01 0.97 1.03 }
+Thu Dec 31 03:39:42 UTC 2026
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+hw.perflevel0.name: Super
+hw.perflevel0.physicalcpu: 2
+hw.perflevel1.name: Performance
+hw.perflevel1.physicalcpu: 4
+hw.perflevel2.name: Efficiency
+hw.perflevel2.physicalcpu: 6
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 1.00 0.97 1.03 }
+Thu Dec 31 03:41:23 UTC 2026
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+vm.loadavg: { 1.08 1.00 1.03 }

@@ -34,6 +34,13 @@ def check_run(raw, cases=CASES):
     require(ctx["upstream"] == AUDITED and not ctx["dirty"], "unverified source")
     require(ctx["mode"] in ("pilot", "paired") and ctx["cases"] == cases, "unexpected run")
     count = 10 if ctx["mode"] == "paired" else 2
+    expected = {"context.json", "memory-0.json", "memory-1.json", "checksums.json",
+                "timings.json", "schedule.json"}
+    expected.update(f"{case}-check.json" for case in cases)
+    expected.update(f"{case}-{i:02}-{arm}.json" for case in cases
+                    for i in range(count) for arm in ARMS)
+    require(set(data) == expected, "missing or extra process evidence")
+    require(set(data["timings.json"]) == set(cases), "wrong timing cases")
     orders = schedule(count)
     require(data["schedule.json"] == [list(pair) for pair in orders], "wrong order")
     require(ctx["memory_searches"] == [digests[f"memory-{i}.json"] for i in range(2)],
@@ -84,6 +91,20 @@ def verify_run(folder):
     require(not errors, str(errors))
     shared = manifest["design"].get("variant") == "shared"
     cases = SHARED_CASES if shared else CASES
+    expected = {"memory-0.json", "memory-1.json", "context.json", "paired.json.gz",
+                "summary.json", "protocol.md", "billing.json", "checks.json", "system.txt",
+                "pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz"}
+    if shared:
+        expected.update({"tune0.json.gz", "tune1.json.gz", "tune2.json.gz",
+                         "prefix-policy.patch", "rust-release.txt", "patch-release.txt"})
+    else:
+        expected.add("prior.json")
+    require({a["path"] for a in manifest["artifacts"]} == expected
+            and len(manifest["artifacts"]) == len(expected), "artifact list mismatch")
+    require(manifest["upstream_commit"] == AUDITED and manifest["experiment_id"] == "BLK-015",
+            "wrong experiment or pin")
+    require(json.loads((folder / "billing.json").read_text()) == manifest["cost"],
+            "cost differs from billing evidence")
     runs = [read_archive(folder / name) for name in
             ["pilot0.json.gz", "pilot1.json.gz", "pilot2.json.gz", "paired.json.gz"]]
     contexts = [json.loads(run["context.json"]) for run in runs]
@@ -110,6 +131,12 @@ def verify_run(folder):
     require(contexts[-1]["lab_commit"] == manifest["lab_commit"], "source changed")
     require(manifest["baseline_commit"] == manifest["candidate_commit"] == manifest["lab_commit"],
             "expected one source for both arms")
+    search = json.loads(runs[-1]["memory-0.json"])
+    memory = manifest["memory_search"]
+    require(search["query"] == memory["query"] and search["provider"] == memory["provider"]
+            and search["scope"] == memory["scope"] and search["history_commit"] == memory["history_commit"]
+            and [r["id"] for r in search["records"]] == memory["evidence_ids"],
+            "prior history differs from manifest")
     checks = json.loads((folder / "checks.json").read_text())
     for case in cases:
         key = f"{case}-check.json"

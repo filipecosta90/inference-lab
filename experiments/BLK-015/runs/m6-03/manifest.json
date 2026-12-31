@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "On eviction, comparing only unshared suffixes in decreasing ancestor length order can reduce CPU time without maintaining an insertion index.",
+  "lab_commit": "041ee6bad240f1a4390744811b2c6bb3f388d035",
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": "041ee6bad240f1a4390744811b2c6bb3f388d035",
+  "candidate_commit": "041ee6bad240f1a4390744811b2c6bb3f388d035",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and anyhow 1.0.105, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach e5c690275fb88762634b6d9bea768bf861ebb04d",
+    "for i in 0 1 2; do python3 -m scripts.blk015 --variant shared --mode pilot --output .cache/shared-pilot$i; done",
+    "git checkout --detach 393b2cd9058d28b3d8132bb3a04db87ea80aa4c6",
+    "python3 -m scripts.cpu_checks --offline --release",
+    "python3 -m scripts.prefix_patch --test --output .cache/policy.patch",
+    "for i in 0 1 2; do python3 -m scripts.blk015 --variant shared --mode pilot --output .cache/exact-pilot$i; done",
+    "git checkout --detach 041ee6bad240f1a4390744811b2c6bb3f388d035",
+    "python3 -m scripts.memory search 'BLK-015 Apple M6 CPU prefix cache common token prefix reuse salt images late divergence regression'",
+    "python3 -m scripts.memory search 'BLK-015 stateless ordered longest-first CPU cold-fill regression'",
+    "python3 -m scripts.blk015 --variant shared --mode paired --output .cache/exact-paired"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU prefix cache common token prefix reuse salt images late divergence regression",
+    "related_query": "BLK-015 stateless ordered longest-first CPU cold-fill regression",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "041ee6bad240f1a4390744811b2c6bb3f388d035",
+    "evidence_ids": [
+      "blk015-m6-02",
+      "blk015-identity",
+      "blk015-m6-01",
+      "blk015-traces",
+      "blk015-design",
+      "hop003-numerics"
+    ],
+    "coverage": "Committed local lab index only, top-k"
+  },
+  "correctness": {
+    "reference": "Pinned compute_shorter_ancestors and select_prefix_eviction_victim at every mutation, whole trace victim and survivor IDs and 16 GiB logical cap.",
+    "status": "passed",
+    "tolerances": "Exact identity.",
+    "observed": "All 11 traces and 220 timed processes agreed, 51920 victim decisions per arm. Maximum logical snapshot charge 2282851824 bytes."
+  },
+  "performance": {
+    "outcome": "improvement",
+    "summary": "8.535x median paired speed ratio on nested64. Second and ninth order statistics 8.444 and 8.561. All controls passed.",
+    "profiling": "Wall clock per Rust CPU trace. No hardware counters available. Check outputs include logical charges and vector payloads. Extra fixed 512 bytes of stack slots on arm64."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/protocol.md",
+      "sha256": "d543017484f3049a34f0a4bd6bcabbc068a28ae2dc53c1025ef7138b460a2612"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/system.txt",
+      "sha256": "c839953a508b25c37656a952542d21879868a01b7fe3f3c8e672fbf948738c83"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot0.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/pilot0.json.gz",
+      "sha256": "ac4d90bc1be39af64051054478df5fb9ccac88a5ef95c433e01899fda748dfe5"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot1.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/pilot1.json.gz",
+      "sha256": "092d26546177b0414b9be6afb51c4128f70442b3ab4ca9ab3fcd2135d1036fb5"
+    },
+    {
+      "role": "pilot",
+      "path": "pilot2.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/pilot2.json.gz",
+      "sha256": "5f2e612fabcc333d4e2445e8fe01cc7de4b6d9509ef8ef936cc9b3cfa85da238"
+    },
+    {
+      "role": "measurements",
+      "path": "paired.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/paired.json.gz",
+      "sha256": "3d3532bec3e37cb055b84b56424c9d16e1f1700a7747af64ab349c24f9e5ebb3"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/summary.json",
+      "sha256": "2b5a95dd6426e769a769236086138bcc1096426c7750e0de441e4eb67b0494ba"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/memory-0.json",
+      "sha256": "8dfe45919d4058097a40dc9981d21f7abfe18dfc48187253f2d7adb25895dd83"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/memory-1.json",
+      "sha256": "e6cfed8eb91393fc0b45631131c1df8ea5bc3a8fef3c619828fa968d0e85ffe3"
+    },
+    {
+      "role": "environment",
+      "path": "context.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/context.json",
+      "sha256": "9321efd79b237a531eb20f6831b3a3610d713d4c56ee5d13af770f4b7129118e"
+    },
+    {
+      "role": "correctness",
+      "path": "checks.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/checks.json",
+      "sha256": "97538bbbe3a3dcbd42a643b2d0e695e7ecfe6d631f16f9250a9e150b9a2eb162"
+    },
+    {
+      "role": "pilot",
+      "path": "tune0.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/tune0.json.gz",
+      "sha256": "bcb550d74dd00d88718302c47a5cd65e5b1eea4ca4e0dccf658c8eff704b7c51"
+    },
+    {
+      "role": "pilot",
+      "path": "tune1.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/tune1.json.gz",
+      "sha256": "5c48142bd3cd5b5d992d557b3e52b9ff77791cc64c4c4a1990581d79402a8ba0"
+    },
+    {
+      "role": "pilot",
+      "path": "tune2.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/tune2.json.gz",
+      "sha256": "13f32ce674e0f9a685dc83213d7831365d13900ebddc21a2795cee303a958247"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "correctness",
+      "path": "rust-release.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/rust-release.txt",
+      "sha256": "b664080df4981cba853abe6107fd8c1282002b3211b01a2379e6a13d9fb7fd23"
+    },
+    {
+      "role": "correctness",
+      "path": "patch-release.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/patch-release.txt",
+      "sha256": "e5d16d02c38f923ea469f1c1c2f258086d78995e1da2e7a8324ed32ac50c14d4"
+    },
+    {
+      "role": "candidate",
+      "path": "prefix-policy.patch",
+      "uri": "git:/experiments/BLK-015/runs/m6-03/prefix-policy.patch",
+      "sha256": "311eef1b7e09c42475831d2660579a4cf2f379fdfbaa017580e94266d7f218eb"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Common prefix elision passed fixed CPU controls without persistent state.",
+  "next_steps": "Validate on representative server traces including small tenant partitions. Measure wall time in the actual engine before any deployment decision.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "0b076e49d26b0f2cb9123dcfb97db26108209a2ae4cbd6e12dc7275e73c41876",
+    "baseline": "pinned scan",
+    "candidate": "stateless longest-first after proving the common token prefix",
+    "variant": "shared",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json",
+    "prior": "m6-01 and m6-02. Eager masks penalized cold fills and longest-first alone did little on late divergence.",
+    "tuning_commit": "e5c690275fb88762634b6d9bea768bf861ebb04d",
+    "pilot_commit": "393b2cd9058d28b3d8132bb3a04db87ea80aa4c6"
+  },
+  "publication": "Revision references and checksums describe this public export. Sample values and original executable fingerprints are unchanged. See PUBLICATION.md."
+}
