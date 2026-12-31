@@ -17,7 +17,7 @@ pub fn compare(case: &str, reverse: bool) {
     let (ranks, slots, len, batch) = match case {
         "empty" | "drained" | "sparse" => (0, 0, 512, 4096),
         "small-miss" => (2, 8, 512, 4096),
-        "miss" | "salt" | "update" => (4, 64, 512, 512),
+        "miss" | "salt" | "update" | "middle-update" => (4, 64, 512, 512),
         "wide-miss" => (16, 64, 512, 128),
         "short" => (4, 64, 512, 256),
         "shared" | "deep" | "long-update" => (4, 23, 32768, 8),
@@ -26,10 +26,10 @@ pub fn compare(case: &str, reverse: bool) {
     if matches!(case, "drained" | "sparse") {
         let single = branch(512, 0, 100);
         before.register(15, &single, None);
-        after.register(15, &single, None);
+        after.register(15, 0, &single, None);
         if case == "drained" {
             before.unregister(15, &single, None);
-            after.unregister(15, 0);
+            after.unregister(15, 0, 0);
         }
     }
     let update = case.ends_with("update");
@@ -47,7 +47,7 @@ pub fn compare(case: &str, reverse: bool) {
             let id = (rank * slots + slot) as u32 + 100;
             let s = branch(len, offset, id);
             before.register(rank, &s, None);
-            after.register(rank, &s, None);
+            after.register(rank, slot, &s, None);
         }
     }
     let mut tokens = vec![7; len + 1];
@@ -55,6 +55,17 @@ pub fn compare(case: &str, reverse: bool) {
         tokens[0] = last + 99;
         tokens.pop();
     }
+    let middle = case == "middle-update";
+    let victim = if middle {
+        slots / 2
+    } else {
+        slots.saturating_sub(1)
+    };
+    let alternate = if middle {
+        branch(len, 0, last + 100 - (slots / 2) as u32)
+    } else {
+        Vec::new()
+    };
     let salt = (case == "salt").then_some("other");
     let a = || before.query_owners(black_box(&tokens), black_box(salt));
     let b = || after.query_owners(black_box(&tokens), black_box(salt));
@@ -64,16 +75,21 @@ pub fn compare(case: &str, reverse: bool) {
     for cycle in 0..50 {
         let first = usize::from(reverse) ^ (cycle % 2);
         for arm in [first, 1 - first] {
+            let mut use_middle = middle;
             let ns = match (update, arm) {
                 (false, 0) => measure(batch, a),
                 (false, _) => measure(batch, b),
                 (true, 0) => measure(batch, || {
-                    before.unregister(ranks - 1, black_box(&tokens), None);
-                    before.register(ranks - 1, black_box(&tokens), None);
+                    let s = if use_middle { &alternate } else { &tokens };
+                    use_middle ^= middle;
+                    before.unregister(ranks - 1, black_box(s), None);
+                    before.register(ranks - 1, black_box(s), None);
                 }),
                 (true, _) => measure(batch, || {
-                    after.unregister(ranks - 1, black_box(slots - 1));
-                    after.register(ranks - 1, black_box(&tokens), None);
+                    let s = if use_middle { &alternate } else { &tokens };
+                    use_middle ^= middle;
+                    after.unregister(ranks - 1, black_box(victim), slots - 1);
+                    after.register(ranks - 1, slots - 1, black_box(s), None);
                 }),
             };
             if cycle >= 20 {

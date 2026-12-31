@@ -22,9 +22,9 @@ fn reproduce(len: usize, pos: usize) {
     let after = After::new();
     let a = vec![7; len];
     let b = branch(len, pos, 9);
-    for s in [&a, &b] {
+    for (i, s) in [&a, &b].into_iter().enumerate() {
         before.register(1, s, None);
-        after.register(1, s, None);
+        after.register(1, i, s, None);
     }
     let probe = |tokens: &[u32]| {
         let q = [tokens, &[11]].concat();
@@ -36,7 +36,7 @@ fn reproduce(len: usize, pos: usize) {
     assert_eq!(probe(&a), [512; 2]);
     assert_eq!(probe(&b), [512; 2]);
     before.unregister(1, &b, None);
-    after.unregister(1, 1);
+    after.unregister(1, 1, 1);
     let [old_a, new_a] = probe(&a);
     let [old_b, new_b] = probe(&b);
     assert_eq!([new_a, new_b], [512, pos]);
@@ -84,7 +84,7 @@ fn trace(ranks: usize, cap: usize) {
             let slot = draw(live[r].len());
             let (mut removed, key) = live[r].swap_remove(slot);
             before.unregister(r, &removed, key);
-            after.unregister(r, slot);
+            after.unregister(r, slot, live[r].len());
             removals += 1;
             removed.push(11);
             check(&live, &removed, key);
@@ -99,7 +99,7 @@ fn trace(ranks: usize, cap: usize) {
         let mut tokens = branch(n, at, 10000 + id);
         let key = [None, Some("a"), Some("b")][draw(3)];
         before.register(r, &tokens, key);
-        after.register(r, &tokens, key);
+        after.register(r, live[r].len(), &tokens, key);
         live[r].push((tokens.clone(), key));
         check(&live, &tokens, key);
         tokens.push(11);
@@ -110,7 +110,7 @@ fn trace(ranks: usize, cap: usize) {
         while !cache.is_empty() {
             let (s, key) = cache.swap_remove(0);
             before.unregister(r, &s, key);
-            after.unregister(r, 0);
+            after.unregister(r, 0, cache.len());
         }
     }
     for salt in [None, Some("a"), Some("b")] {
