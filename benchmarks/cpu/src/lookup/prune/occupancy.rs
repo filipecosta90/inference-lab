@@ -205,12 +205,15 @@ mod tests {
 
     #[test]
     fn full_window_capacity() {
-        if WINDOW_RING_CAP == 192 {
-            assert_eq!(charge(32768, 256), 725_671_936);
-            assert_eq!(MAX_PREFIX_SNAPSHOT_BYTES / charge(32768, 256), 23);
-            let residents = populate("late", 24, &vec![17; 32768]);
-            assert_eq!(residents.slots.len(), 23);
-            assert_eq!(residents.victims.len(), 1);
-        }
+        let expected = match WINDOW_RING_CAP {
+            192 => 725_671_936,
+            256 => 727_023_616,
+            _ => panic!("unreviewed capacity"),
+        };
+        assert_eq!(charge(32768, 256), expected);
+        assert_eq!(MAX_PREFIX_SNAPSHOT_BYTES / expected, 23);
+        let residents = populate("late", 24, &vec![17; 32768]);
+        assert_eq!(residents.slots.len(), 23);
+        assert_eq!(residents.victims.len(), 1);
     }
 }

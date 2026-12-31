@@ -1,6 +1,7 @@
 """BLK-015. Compare L1 restore with upstream's 192-token ring and budgeted snapshots."""
 
 import argparse
+from fractions import Fraction
 import gzip
 import json
 from pathlib import Path
@@ -24,6 +25,37 @@ STAGES = {"noise": MISSES, "paired": tuple(CASES)}
 LIMIT = 16 * 1024**3
 
 
+def replay_pressure(family, count):
+    """Independently replay both eviction traces with exact rational worth."""
+    slots, victims = [], []
+    used = peak = 0
+
+    def worth(slot):
+        i, n, _, charge = slots[slot]
+        # Only every fourth insertion is an unmodified prompt prefix.
+        # The rest diverge halfway through with distinct inserted tokens.
+        max_shared = n if i % 4 == 0 else n // 2
+        ancestor = max((k for j, k, _, _ in slots
+                        if j % 4 == 0 and k < n and k <= max_shared), default=0)
+        return (i % 4 == 0, Fraction(n - ancestor, charge), i, slot)
+
+    for i in range(count):
+        n = (32752 - 16 * ((13 * i + 7) % 31) if family == "turnover"
+             else 4096 + 448 * ((17 * i + 7) % 64))
+        blocks = n // 128
+        charge = 4_448_256 + 890 * n + 2_703_360 * blocks
+        while len(slots) >= 64 or used + charge > LIMIT:
+            pos = min(range(len(slots)), key=worth)
+            used -= slots[pos][3]
+            victims.append(slots[pos][0])
+            slots[pos] = slots[-1]
+            slots.pop()
+        slots.append([i, n, blocks, charge])
+        used += charge
+        peak = max(peak, used)
+    return slots, victims, peak
+
+
 def check_state(row, case):
     count = CASES[case]
     family = case.split("-")[0]
@@ -34,6 +66,9 @@ def check_state(row, case):
             sorted(row["victims"] + [s[0] for s in slots]) == list(range(count)), "missing slots")
     require(bool(row["victims"]) == (family in ("turnover", "mixed")), "unexpected eviction")
     require(sum(s[3] for s in slots) == row["used"] <= row["peak"] <= LIMIT, "over budget")
+    if family in ("turnover", "mixed"):
+        require((slots, row["victims"], row["peak"]) == replay_pressure(family, count),
+                "pressure trace mismatch")
     best = [-1, 0, False, False]
     for slot, (i, n, blocks, charge) in enumerate(slots):
         sparse = family in ("sparse", "replay") or case in MISSES and count == 64
@@ -134,12 +169,50 @@ def analyze(raw):
     return results
 
 
+def verify_run(folder):
+    doc = json.loads((folder / "manifest.json").read_text())
+    errors = validate(doc, folder)
+    require(not errors, str(errors))
+    required = {"protocol.md", "raw.json.gz", "summary.json", "context.json", "memory-0.json",
+                "memory-1.json", "system.txt", "checks.json", "billing.json"}
+    require(required == {a["path"] for a in doc["artifacts"]}, "missing artifacts")
+    raw = read_archive(folder / "raw.json.gz")
+    results = analyze(raw)
+    ctx = json.loads(raw["context.json"])
+    require(doc["upstream_commit"] == ENGINE and doc["experiment_id"] == "BLK-015"
+            and doc["lab_commit"] == doc["candidate_commit"] == doc["baseline_commit"]
+            == ctx["lab_commit"] and doc["design"]["binary"] == ctx["binary_sha256"],
+            "source mismatch")
+    for name in ("context.json", "memory-0.json", "memory-1.json"):
+        require(raw[name] == (folder / name).read_text(), "context mismatch")
+    patch = folder.parent / "m6-08/winner.patch"
+    require(sha(patch.read_bytes()) == doc["design"]["patch_sha256"], "patch mismatch")
+    prior = json.loads(raw["memory-0.json"])
+    require([r["id"] for r in prior["records"]] == doc["memory_search"]["evidence_ids"],
+            "wrong history")
+    related = json.loads(raw["memory-1.json"])
+    require([r["id"] for r in related["records"]] == doc["memory_search"]["related_evidence_ids"],
+            "wrong related history")
+    require(doc["cost"] == json.loads((folder / "billing.json").read_text()), "cost mismatch")
+    checks = {case: json.loads(raw[f"{case}.json"]) for case in CASES}
+    require(checks == json.loads((folder / "checks.json").read_text()), "checks mismatch")
+    require(results == json.loads((folder / "summary.json").read_text()), "summary mismatch")
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     parser.add_argument("--mode", choices=["check", "paired"], default="check")
-    parser.add_argument("--output", type=Path, required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path)
+    action.add_argument("--verify", type=Path)
     args = parser.parse_args()
+    if args.verify:
+        for stage, cases in verify_run(args.verify).items():
+            failures = [case for case, stats in cases.items() if not stats["passed"]]
+            print(stage, len(cases), "verified, failed gates", failures)
+        return
     run(args, args.output, cases=CASES, queries=QUERIES, series=collect, setup=prepare_current)
     if args.mode == "paired":
         raw = {p.name: p.read_text() for p in sorted(args.output.iterdir())}

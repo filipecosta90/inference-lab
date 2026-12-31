@@ -179,3 +179,18 @@ tests with the 192-token ring and patched length helper. Neither builds the
 CUDA engine. For new measurements, follow the frozen commit and commands
 in each run manifest. The `--prune` and `--winner` drivers require the
 configured history search even for an untimed check.
+
+The [192-token ring trial](../../experiments/BLK-015/runs/m6-09/results.md)
+charges saved blocks and replays eviction under both occupancy limits.
+The first command verifies the archive offline with Python. The second
+builds the untimed fixtures with cached Cargo dependencies and both Git
+revisions available locally. Use a fresh output directory.
+
+```sh
+python3 -m scripts.occupancy --verify experiments/BLK-015/runs/m6-09
+python3 -m scripts.occupancy --output .cache/occupancy-check
+```
+
+For timings follow the run manifest in a clean checkout. The driver
+calibrates the short misses against the original selector before measuring
+the candidate. Each process runs one pair of interleaved arms.

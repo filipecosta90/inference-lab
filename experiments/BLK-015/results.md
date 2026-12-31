@@ -24,6 +24,11 @@ perfect matches](runs/m6-07/results.md) each missed a short-miss control.
 1.78× on branched prompts and 4.85× on repeated prompts. Three short
 misses remained inconclusive. Keep these changes separate from eviction.
 
+The [192-token follow-up](runs/m6-09/results.md) passed all 18 local
+comparisons and six calibration checks. With saved window blocks and the
+16 GiB limit, the median speedup was 1.074× for 23 branched snapshots
+and 1.300× for 45 mixed-length snapshots after eviction.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
@@ -225,6 +230,7 @@ python3 -m scripts.verify_blk015 experiments/BLK-015/runs/m6-05
 python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-06
 python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-07
 python3 -m scripts.lookup --verify experiments/BLK-015/runs/m6-08
+python3 -m scripts.occupancy --verify experiments/BLK-015/runs/m6-09
 ```
 
 For fresh timings use the source commits and commands in each manifest
