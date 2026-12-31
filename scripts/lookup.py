@@ -31,6 +31,8 @@ FAMILIES = ("shuffle", "nested", "ascending", "firstmax", "middle", "last", "nea
             "tie", "odd", "headhit", "late", "early", "first", "short", "salts", "mixed", "offsets")
 INITIAL_PRUNE = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
 FAMILIES += ("branches", "sparse", "repeat")
+REVISED_PRUNE = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
+FAMILIES += ("tenant","tenants","turns","tenantmiss")
 PRUNE_CASES = {f"{policy}-{name}": 64 for policy in POLICIES for name in FAMILIES}
 
 
@@ -82,7 +84,7 @@ def analyze(raw, cases=CASES):
             and ctx["upstream"] == AUDITED, "source or case mismatch")
     orders = schedule(2 if ctx["mode"] == "pilot" else 10)
     require(data.pop("schedule.json") == [list(pair) for pair in orders], "wrong order")
-    for i, query in enumerate(PRUNE_QUERIES if cases in (PRUNE_CASES, INITIAL_PRUNE) else QUERIES):
+    for i, query in enumerate(PRUNE_QUERIES if cases in (PRUNE_CASES, INITIAL_PRUNE, REVISED_PRUNE) else QUERIES):
         name = f"memory-{i}.json"
         require(data.pop(name)["query"] == query and digests[name] == ctx["memory_searches"][i],
                 "wrong history")

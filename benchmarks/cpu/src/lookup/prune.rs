@@ -26,12 +26,16 @@ impl Cache {
     }
 }
 
+const TENANT: &str = "tenant/cache/test/partition/0001";
+
 fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
     let (mut cache, tokens) = match name {
         "ascending" | "shuffle" | "nested" | "middle" | "last" | "firstmax" | "near" => {
             fixture("lengths")
         }
         "tie" | "odd" => fixture("late"),
+        "tenant" | "tenants" | "turns" => fixture("lengths"),
+        "tenantmiss" => fixture("first"),
         "branches" | "sparse" | "repeat" => fixture("lengths"),
         _ => fixture(name),
     };
@@ -65,6 +69,24 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
                 slots[17].prefix_tokens = tokens[..32767].to_vec();
             }
         }
+        "tenant" | "tenants" | "turns" | "tenantmiss" => {
+            for (i, snap) in slots.iter_mut().enumerate() {
+                if name != "tenantmiss" {
+                    let k = (17 * i + 7) % 64;
+                    snap.prefix_tokens = tokens[..(2048 + 448 * k)].to_vec();
+                    if i % 5 != 0 {
+                        snap.prefix_tokens[1024] = 33000 + i as u32;
+                    }
+                }
+                if name != "turns" {
+                    snap.salt = Some(if name == "tenants" && i % 3 != 0 {
+                        "tenant/cache/test/partition/0002"
+                    } else {
+                        TENANT
+                    });
+                }
+            }
+        }
         "middle" => slots.swap(0, 32),
         "last" => slots.swap(0, 63),
         "near" => {
@@ -81,6 +103,7 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
     }
     let batch = match name {
         "early" | "first" | "salts" => 4096,
+        "tenantmiss" => 512,
         "short" => 128,
         _ => 1,
     };
@@ -90,9 +113,10 @@ fn workload(name: &str) -> (Cache, Vec<u32>, usize) {
 pub fn probe(case: &str, arm: &str) {
     let (kind, family) = case.split_once('-').unwrap();
     let (cache, tokens, batch) = workload(family);
+    let tenant = String::from(TENANT);
     let prompt = PrefixView {
         tokens: &tokens,
-        salt: None,
+        salt: matches!(family, "tenant" | "tenants" | "tenantmiss").then_some(tenant.as_str()),
         images: &[],
     };
     let expected = cache.check(prompt);

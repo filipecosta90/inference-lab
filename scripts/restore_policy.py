@@ -7,7 +7,8 @@ import subprocess
 
 ENGINE = "5bbc02b665ede77d5773009c64afaeedd4565dff"
 TARGET = "crates/ds-engine/src/model/prefix_cache.rs"
-BOUNDS = """            if slen < min_candidate_len {
+BOUNDS = """            let view = snap.view();
+            if view.salt != prompt.salt || slen < min_candidate_len {
                 continue;
             }
 """
@@ -26,6 +27,7 @@ def modify(loop, policy):
         win = "                best_enc_replay = enc_replay;\n"
         if loop.count(start) != 1 or loop.count(win) != 1:
             raise ValueError("Unexpected restore state")
+        loop = loop.replace("snap.view().shared(prompt)", "view.shared(prompt)")
         loop = loop.replace(start, start + "        let mut min_candidate_len = 64;\n")
         loop = loop.replace(win, win + """                // Only an exact match can displace an equal-length partial match.
                 min_candidate_len = cand_len + usize::from(is_exact);
