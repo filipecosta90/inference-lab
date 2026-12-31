@@ -17,6 +17,12 @@ import tempfile
 from scripts.cpu_checks import AUDITED, ROOT, prepare
 
 CASES = {"nested64": 64, "nested8": 8, "nested32": 32, "disjoint64": 64, "protected64": 64}
+SHARED_CASES = {"shared-" + case: cap for case, cap in CASES.items()}
+SHARED_CASES.update({"shared-" + case: 64 for case in ("early64", "late64", "mixed64", "tenants64")})
+SHARED_QUERIES = (
+    "BLK-015 Apple M6 CPU prefix cache common token prefix reuse salt images late divergence regression",
+    "BLK-015 stateless ordered longest-first CPU cold-fill regression",
+)
 ARMS = ("baseline", "candidate")
 QUERIES = (
     "BLK-015 Incremental prefix eviction metadata prior findings failures",
@@ -62,7 +68,7 @@ def schedule(pairs):
 def verify(row, case, arm, oracle=None):
     if (row["arm"], row["case"], row["mutations"]) != (arm, case, 1000):
         raise ValueError("Unexpected workload")
-    capacity = CASES[case]
+    capacity = (SHARED_CASES if case.startswith("shared-") else CASES)[case]
     evictions = (1000 - capacity) // 2
     victims, survivors = row["victims"], row["survivors"]
     if (len(victims) != evictions or len(survivors) != capacity
@@ -163,15 +169,17 @@ def main():
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     parser.add_argument("--mode", choices=["check", "pilot", "paired"], default="check")
     parser.add_argument("--output", type=Path, help="New evidence directory, required for timing")
+    parser.add_argument("--variant", choices=["eager", "shared"], default="eager")
     args = parser.parse_args()
+    settings = dict(cases=SHARED_CASES, queries=SHARED_QUERIES) if args.variant == "shared" else {}
     if args.mode != "check" and not args.output:
         parser.error("Provide a new private --output directory for measured runs")
     try:
         if args.output:
-            run(args, args.output)
+            run(args, args.output, **settings)
         else:
             with tempfile.TemporaryDirectory() as work:
-                run(args, Path(work) / "checks")
+                run(args, Path(work) / "checks", **settings)
     except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"BLK-015 stopped. {error}\n")
 

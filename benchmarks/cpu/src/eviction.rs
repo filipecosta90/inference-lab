@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //! BLK-015. One mask per descendant, with bits in the engine's current slot order.
+mod common {
+    use super::PrefixView;
+    include!("eviction/common.rs");
+}
 pub mod trace;
 pub mod turnover;
 use crate::image_prefix::ImageSpan;
@@ -121,6 +125,7 @@ impl Index {
         let views: Vec<_> = self.entries.iter().map(Entry::view).collect();
         let expected = compute_shorter_ancestors(&views);
         assert_eq!(turnover::longest_first(&views), expected);
+        assert_eq!(common::compute_shorter_ancestors(&views), expected);
         let actual = self.ancestors();
         assert_eq!(self.masks.len(), views.len());
         // Check even the ancestors hidden by a longer match. A stale shorter
@@ -209,5 +214,41 @@ fn disjoint_salted_and_image_prefixes_survive_arbitrary_swap_removals() {
             index.insert(entry);
         }
         index.check();
+    }
+}
+
+#[test]
+fn shared_tokens_do_not_skip_partial_blocks_or_image_checks() {
+    let mut images = ImageInterner::default();
+    let mut data = Vec::new();
+    for (len, id) in [(256, 1), (257, 2), (513, 1), (514, 1), (1024, 2)] {
+        let mut entry = Entry::new(len);
+        entry.images = images.identify(&[sample(96, id)]).unwrap();
+        data.push(entry);
+    }
+    let views: Vec<_> = data.iter().map(Entry::view).collect();
+    assert_eq!(
+        common::compute_shorter_ancestors(&views),
+        [0, 0, 256, 513, 257]
+    );
+    for len in [0, 1, 255, 256, 257, 511, 512, 513, 1024] {
+        let mut data: Vec<_> = (0..66).map(|id| Entry::new(len + (17 * id) % 73)).collect();
+        for pos in [0, 1, 254, 255, 256, 257, 510, 511, 512, 513, 1023] {
+            for (id, item) in data.iter_mut().enumerate() {
+                if let Some(t) = item.tokens.get_mut(pos) {
+                    *t = (id % 4) as u32;
+                }
+            }
+            for n in [0, 1, 2, 7, 32, 63, 64, 65, 66] {
+                let views: Vec<_> = data[..n].iter().map(Entry::view).collect();
+                assert_eq!(
+                    common::compute_shorter_ancestors(&views),
+                    compute_shorter_ancestors(&views)
+                );
+            }
+            for item in &mut data {
+                item.tokens.fill(17);
+            }
+        }
     }
 }
