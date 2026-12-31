@@ -42,6 +42,13 @@ ISA, CUTLASS GEMM measurement methodology, Nsight Systems/Compute guides, Comput
 Sanitizer, OCP format specifications and DeepGEMM. The existing pinned kernel
 candidates remain in `sources.lock.json`; the guide does not replace those pins.
 
+For original SM120 optimization, use the [Blackwell design](designs/blackwell.md):
+BLK-001 draws on correctness/verification; BLK-002 on MoE serving, matrix
+multiplication, compilation and profiling; BLK-003 on low precision and correctness;
+BLK-004 on kernel boundaries, profiling and production systems. Read the Blackwell
+tuning/compatibility guides, distinguish SM120 from SM100/SM103, and profile existing
+graphs and kernel variants before proposing replacements.
+
 ## Design worksheet
 
 Complete these fields in a run's design artifact before measurement. `design` in

@@ -35,6 +35,23 @@ HOP-008 requires suitable multi-GPU hardware; a rented H100 does not imply NVLin
 HOP-010 must budget weights, Engram host tables, KV cache, runtime buffers and
 conversion workspaces before selecting instance count.
 
+## Improve the original Blackwell SM120 backend
+
+The [source-linked design](designs/blackwell.md) makes original-architecture
+performance an explicit track alongside Hopper. No GPU optimization is implemented
+or measured yet; the BLK-003 scale contract/guard has CPU preparation tests.
+
+| ID | Work | Gate / falsifier |
+| --- | --- | --- |
+| BLK-001 | Establish pinned SM120 intermediate/layer/logit and latency references | Same-SKU, same-input baseline; protects both porting and optimization |
+| BLK-002 | Improve MoE dispatch using route counts; ablate existing dual-M64/M128 and PRMT/ldmatrix paths | Full-path improvement after scheduling overhead, held-out routing validation, protected-case regressions checked |
+| BLK-003 | Evaluate optional NVFP4 activation modes with checked weight scale conversion | Actual checkpoint scale histogram, explicit activation/layer/quality budget; CPU scalar checks alone are insufficient |
+| BLK-004 | Remove measured graph-adjacent or transfer stalls | Engine already has whole-step graphs; change only a timeline-proven gap and preserve dependencies |
+
+Start with the [BLK-002 plan](../experiments/BLK-002/plan.json). Reuse original
+kernels before replacements. SM100/SM103 bring-up is secondary and has its own
+capability/build/correctness gates; no Blackwell GPU spend is approved.
+
 ## Shared memory evaluation
 
 Later, compare matched research tasks with and without retrieval. Track duplicate

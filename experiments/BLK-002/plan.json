@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-002",
+  "status": "planned",
+  "hypothesis": "Actual per-expert counts and padded tile work predict better SM120 routed-MoE kernel choices than fixed global-batch/average-count thresholds, after including scheduling costs.",
+  "lab_commit": null,
+  "upstream_commit": "d6837b65612825eb0b8615a3a13c9281be8810d4",
+  "baseline_commit": null,
+  "candidate_commit": null,
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": null,
+    "cpu": null,
+    "ram": null,
+    "topology": null
+  },
+  "software": {
+    "os": null,
+    "driver": null,
+    "cuda": null,
+    "compiler": null,
+    "libraries": null
+  },
+  "reproduction_commands": [
+    "python3 -m scripts.memory search \"BLK-002 BLK-003 BLK-004 SM120 MoE swap AB dual M64 ldmatrix NVFP4 graph transfer optimization failures\"",
+    "python3 -m unittest tests.test_blackwell_scales -v",
+    "python3 -m scripts.blackwell_scales --all-cases",
+    "python3 -m scripts.validate_manifest experiments/BLK-002/plan.json"
+  ],
+  "memory_search": {
+    "status": "blocked",
+    "query": "BLK-002 BLK-003 BLK-004 SM120 MoE swap AB dual M64 ldmatrix NVFP4 graph transfer optimization failures",
+    "reason": "Shared memory backend not configured; preparation only"
+  },
+  "correctness": {
+    "status": "pending",
+    "reference": "Pinned SM120 upstream intermediate/layer/logit outputs and independent format references; device artifacts not collected",
+    "tolerances": "Freeze path-specific numerical budgets and bitwise obligations before tuning. Reject unexplained nonfinite outputs, lost routes and sanitizer failures.",
+    "observed": null
+  },
+  "performance": {
+    "outcome": "pending",
+    "summary": null,
+    "profiling": "Nsight Systems full pipeline, then separate Nsight Compute counter passes for exercised variants"
+  },
+  "artifacts": [],
+  "cost": {
+    "gpu_hours": null,
+    "actual_total": null,
+    "currency": "EUR",
+    "approval_reference": null
+  },
+  "conclusion": null,
+  "next_steps": "Extract existing SM120 kernels into a reproducible synthetic-weight harness, freeze input/error contracts and collect default versus one-knob ablations before implementing routing-aware dispatch.",
+  "design": {
+    "document": "docs/designs/blackwell.md",
+    "target": "Original upstream SM120 backend; other Blackwell targets are separate work",
+    "guide": {
+      "repository": "https://github.com/wafer-ai/gpu-perf-engineering-resources",
+      "revision": "6cf8984ebf70b054bffa5fc418b5325bb0592897",
+      "sections": [
+        "Tensor cores and low precision",
+        "Matrix multiplication",
+        "Profiling and benchmarking",
+        "Correctness and verification"
+      ]
+    },
+    "scope": "CPU preparation only; no CUDA optimization/harness or timed execution exists in this change",
+    "baseline_environment": {
+      "DS_SM120_SWAP_AB_MAX_M": "256",
+      "SAGE_MOE_DUAL_M64": "1",
+      "SAGE_LDMATRIX_FP4": "2",
+      "SAGE_MOE_NVFP4_ACT": "0"
+    },
+    "initial_ablations": [
+      {
+        "name": "swap-ab-disabled",
+        "environment": {
+          "DS_SM120_SWAP_AB_MAX_M": "0",
+          "SAGE_MOE_DUAL_M64": "1",
+          "SAGE_LDMATRIX_FP4": "2",
+          "SAGE_MOE_NVFP4_ACT": "0"
+        },
+        "fresh_process_required": true
+      },
+      {
+        "name": "dual-m64-disabled",
+        "environment": {
+          "DS_SM120_SWAP_AB_MAX_M": "256",
+          "SAGE_MOE_DUAL_M64": "0",
+          "SAGE_LDMATRIX_FP4": "2",
+          "SAGE_MOE_NVFP4_ACT": "0"
+        },
+        "fresh_process_required": true
+      },
+      {
+        "name": "prmt-both",
+        "environment": {
+          "DS_SM120_SWAP_AB_MAX_M": "256",
+          "SAGE_MOE_DUAL_M64": "1",
+          "SAGE_LDMATRIX_FP4": "0",
+          "SAGE_MOE_NVFP4_ACT": "0"
+        },
+        "fresh_process_required": true
+      },
+      {
+        "name": "ldmatrix-both",
+        "environment": {
+          "DS_SM120_SWAP_AB_MAX_M": "256",
+          "SAGE_MOE_DUAL_M64": "1",
+          "SAGE_LDMATRIX_FP4": "1",
+          "SAGE_MOE_NVFP4_ACT": "0"
+        },
+        "fresh_process_required": true
+      }
+    ],
+    "candidate_after_characterization": "Whole-batch dispatch using actual count/padded-work information and a measured per-SKU cost table; avoid new host synchronization. Mixed queues are a separate later candidate.",
+    "workload": {
+      "hidden": 5120,
+      "intermediate": 2304,
+      "topk": 6,
+      "loaded_experts": [
+        64,
+        384
+      ],
+      "global_m": [
+        1,
+        2,
+        6,
+        16,
+        17,
+        255,
+        256,
+        257,
+        511,
+        512,
+        513,
+        3071,
+        3072,
+        3073,
+        4096
+      ],
+      "expert_count_boundaries": [
+        7,
+        8,
+        9,
+        63,
+        64,
+        65,
+        127,
+        128,
+        129
+      ],
+      "routing": [
+        "uniform",
+        "concentrated, preserving unique top-k IDs per token"
+      ],
+      "seed": 17,
+      "residency": "Start fully GPU-resident synthetic selected weights; capacity-check before allocation. Offload-inclusive cases are separate."
+    },
+    "falsifier": "No predictive crossover or full-MoE improvement after scheduling costs; a faster inner GEMM is insufficient.",
+    "statistics": "Ten independent paired process trials per case, balanced randomized order, 30 samples after stability-validated warmup. Proposed primary win: 95% paired bootstrap lower bound of baseline/candidate latency ratio >1.05. Protected cases must exclude >2% regression with adequate uncertainty; inconclusive cases are not promoted.",
+    "unresolved": [
+      "Standalone CUDA harness and exact GPU commands",
+      "Actual runtime kernel dispatch evidence",
+      "Primary/protected workloads and numerical budgets frozen before tuning",
+      "Baseline/candidate clean source and compiler/library pins",
+      "Shared history and explicit GPU approval, cleanup and expiry watchdog"
+    ]
+  }
+}

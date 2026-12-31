@@ -34,6 +34,19 @@ class ManifestTests(unittest.TestCase):
     def test_plan_is_valid(self):
         self.assertEqual(validate(plan()), [])
 
+    def test_blackwell_ids_and_prepared_plan(self):
+        for index in range(1, 5):
+            doc = plan()
+            doc['experiment_id'] = f'BLK-{index:03d}'
+            self.assertEqual(validate(doc), [])
+        self.assertEqual(validate(json.loads((ROOT / 'experiments/BLK-002/plan.json').read_text())), [])
+
+    def test_unknown_or_malformed_experiment_ids(self):
+        for value in ('BLK-000', 'BLK-005', 'BLK-2', 'HOP-011', 'blk-002', None, [], {}):
+            doc = plan()
+            doc['experiment_id'] = value
+            self.assertTrue(validate(doc))
+
     def test_complete_metadata_is_valid(self):
         self.assertEqual(validate(completed()), [])
 

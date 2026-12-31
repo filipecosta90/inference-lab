@@ -26,6 +26,10 @@ commit were unavailable; this repository does **not** claim to contain their
 - A [packed-expert Hopper design](docs/designs/hopper-moe.md) traces the original
   dispatch and precision paths, evaluates reuse candidates and supplies CPU format
   checks plus a storage/traffic model. It does not claim a GPU speedup.
+- The [original SM120 optimization plan](docs/designs/blackwell.md) targets
+  routing-aware MoE dispatch, existing tile/load variants, optional NVFP4 arithmetic
+  and remaining pipeline stalls. Its scale-conversion guard is CPU-tested; GPU
+  optimization and measurements are pending.
 - Redis Iris is not provisioned or live-tested. Research execution is blocked until
   prior experiments can be searched. Source inventory and scaffold preparation are preparatory work.
 - No GPU has been rented. No measured performance improvement is claimed.
@@ -38,6 +42,7 @@ Python 3.11+ is sufficient; CPU tooling has no third-party dependencies.
 python3 -m unittest discover -s tests -v
 python3 -m scripts.validate_manifest experiments/HOP-001/plan.json
 python3 -m scripts.validate_manifest experiments/HOP-003/plan.json
+python3 -m scripts.validate_manifest experiments/BLK-002/plan.json
 python3 -m scripts.mxfp4_reference
 python3 -m scripts.verify_sources
 ```
@@ -85,6 +90,11 @@ See [the roadmap](docs/roadmap.md) for acceptance gates. Operational memory uses
 agent- and provider-neutral contract, initially backed by Redis Iris. A local SQLite
 adapter supports explicit development/testing; Git commits and checksummed artifacts
 remain the scientific record.
+
+Blackwell work also aims to improve the existing SM120 engine. The first
+[performance experiment plan](experiments/BLK-002/plan.json) compares its existing
+MoE dispatch/tile/load variants before adding a routing-aware selector. SM100/SM103
+support is a separate secondary track, not a substitute for SM120 optimization.
 
 ## Stack and scope
 
