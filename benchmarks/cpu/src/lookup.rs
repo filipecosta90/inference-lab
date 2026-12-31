@@ -21,6 +21,15 @@ fn block_lcp(a: &[u32], b: &[u32]) -> usize {
         }
         i += 1;
     }
+    block_tail(a, b)
+}
+
+// Keep the long scan out of the hot paths for short prompts, different
+// tenants and unrelated requests. The caller has checked the first 8 tokens.
+#[inline(never)]
+fn block_tail(a: &[u32], b: &[u32]) -> usize {
+    let n = a.len().min(b.len());
+    let mut i = 8;
     const BLOCK: usize = 256;
     while n - i >= BLOCK && a[i..i + BLOCK] == b[i..i + BLOCK] {
         i += BLOCK;
@@ -31,7 +40,7 @@ fn block_lcp(a: &[u32], b: &[u32]) -> usize {
     i
 }
 
-#[inline]
+#[inline(always)]
 fn shared<const FAST: bool>(a: PrefixView<'_>, b: PrefixView<'_>) -> usize {
     if !FAST {
         return a.shared(b);
@@ -46,10 +55,13 @@ fn shared<const FAST: bool>(a: PrefixView<'_>, b: PrefixView<'_>) -> usize {
 fn duplicate<const FAST: bool>(a: PrefixView<'_>, b: PrefixView<'_>) -> bool {
     if FAST {
         let n = a.tokens.len();
-        if n != b.tokens.len() || a.salt != b.salt {
+        if n != b.tokens.len() {
             return false;
         }
-        if n >= 256 && (a.tokens[..4] != b.tokens[..4] || a.tokens[n - 16..] != b.tokens[n - 16..])
+        if n >= 256
+            && (a.salt != b.salt
+                || a.tokens[..4] != b.tokens[..4]
+                || a.tokens[n - 16..] != b.tokens[n - 16..])
         {
             return false;
         }
