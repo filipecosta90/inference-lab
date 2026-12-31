@@ -1,0 +1,27 @@
+{
+  "id": "blk015-m6-09",
+  "experiment_id": "BLK-015",
+  "git_commit": "f123b0fa6481424ad123e9e366f6224ef28dcf6b",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/f123b0fa6481424ad123e9e366f6224ef28dcf6b",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-09/manifest.json",
+      "sha256": "2b8464ed440c52b6bcc3e166c30ecaca2053ce1359dfd1a417650e920a6f3342"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-09/raw.json.gz",
+      "sha256": "22a13960c1d725046c5dd39a22f706e61d9dabfbca456145691cd21d0b8b85cc"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-09/summary.json",
+      "sha256": "1e4a7c705fa1470e9496060b3f12231ef95e3a6b1f4cfd2c77fa4f6f9cd21e86"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-09/results.md",
+      "sha256": "502868aa776a2cb6ef2043f18a293a48cfb0110e81875eb1cf7ae1d05a46267d"
+    }
+  ],
+  "text": "Apple M6 CPU L1 prefix restore selection 192-token ring with saved window blocks. Consecutive pruning 1.074x on 23 branched slots, 2.001x repeat, 1.300x after 64 mixed inserts left 45 slots. Worst median was 0.994x on the 64-slot second-token miss. All six A/A and 18 A/B gates passed. Synthetic occupancy, no live inference.",
+  "schema_version": 1,
+  "author": "codex"
+}
