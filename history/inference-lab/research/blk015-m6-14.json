@@ -1,0 +1,27 @@
+{
+  "id": "blk015-m6-14",
+  "experiment_id": "BLK-015",
+  "git_commit": "12c2fc70129a63a5f983b1f2a17e961be3482b99",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/12c2fc70129a63a5f983b1f2a17e961be3482b99",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-14/manifest.json",
+      "sha256": "6b99000fa3c5a57296944fd978d9bb0e720301777179f44e936bda2ba99330e9"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-14/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-14/results.md",
+      "sha256": "ccfb419451358d55169cfee4980864a8a380ca1c022b58b65d60626436823288"
+    },
+    {
+      "uri": "git:/benchmarks/cpu-owners/flat.patch",
+      "sha256": "c82974ae244164c41e7c09a25fd544da7f76e88d0471f8186300d06f779d4794"
+    }
+  ],
+  "text": "Apple M6 CPU DP rank ownership after eviction. Flat slot numbers fixed all 4367 stale owner vectors across 79737 synthetic queries. 1.275x last slot and 1.139x middle update for 512 tokens. All 13 controls passed. Shared 64-token header on 32769-token queries still takes 27.59 us, consider lazy prompt block hashes.",
+  "schema_version": 1,
+  "author": "codex"
+}
