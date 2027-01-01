@@ -1,0 +1,47 @@
+{
+  "baseline": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "lab": "e2b18da558432022e9eb35284ac0a0b0e372c4fb",
+  "dirty": false,
+  "binary": "c0eed2ddc2d2c976be7f19c85e780d99fc5ce306d860e8e542f43ac70296c46b",
+  "builds": {
+    "plain": {
+      "binary": "e3603dd008dfe18e0ea068b486e13e8f95d8ec2fd5d02ef49b648a3394036705",
+      "modules": {
+        "lookup.rs": "a4d748e4b4edb6c26b75add38f14dc04fd53ac92c5ac84a41041cfb56e18a100",
+        "slots.rs": "08a74532a9ac589a3102d7f43bf939854a7512f7e6d74800913a18a95fc8dbf9",
+        "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+        "main.rs": "7e68f9d495e294a2ac87c97c68f9ea1b55e82557064d3b988db026ca8a4fa703",
+        "lazy.rs": "3319a243d565a738a7785379148f885db0cde40d82da4153667945e6a9ff70f0",
+        "scheduled.rs": "b630b57d8d5bc15cae4f610f0d99a82fb1e6000476b49d077ea3a6fd43983eab",
+        "timing.rs": "a646eeb7796319b1385e6b4cd4c232cdd88f11211b2bbbbac72831e6d46d344f"
+      }
+    },
+    "trace": {
+      "binary": "c0eed2ddc2d2c976be7f19c85e780d99fc5ce306d860e8e542f43ac70296c46b",
+      "modules": {
+        "lookup.rs": "a4d748e4b4edb6c26b75add38f14dc04fd53ac92c5ac84a41041cfb56e18a100",
+        "slots.rs": "0ce60a79476384ce2d4fc9a300c2097ddfa64a1c5c90c5c58db695f6b876e440",
+        "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+        "probes.rs": "e445765f840010e74c396d43cafb8aaccb80d64cc7b3028ecccf5fbcceb99aa8",
+        "main.rs": "bca89118d968f0f406f5d9a4a05f83c71f4b558f43f76396aaab216abae5a05c",
+        "lazy.rs": "ff2b2ca35905f85850b02de3f66de5bd0a7f0def7aec949da8aa76f4a38d59d8",
+        "scheduled.rs": "7dbe83f9cd65ac00b134439c829eaec24179e6edb30f88a72a7b671360db0a05",
+        "timing.rs": "a646eeb7796319b1385e6b4cd4c232cdd88f11211b2bbbbac72831e6d46d344f"
+      }
+    }
+  },
+  "topology": {
+    "0": "E",
+    "1": "E",
+    "2": "E",
+    "3": "E",
+    "4": "E",
+    "5": "E",
+    "6": "P",
+    "7": "P",
+    "8": "M",
+    "9": "M",
+    "10": "M",
+    "11": "M"
+  }
+}
