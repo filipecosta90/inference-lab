@@ -1,0 +1,139 @@
+"""BLK-015. Compare eager and demand-driven rank ownership queries on the same slot fix."""
+
+import argparse
+import gzip
+import json
+from pathlib import Path
+import shutil
+from statistics import median
+import subprocess
+from tempfile import TemporaryDirectory
+
+from scripts.blk015 import ARMS, ROOT, history, schedule, sha, write_json
+from scripts.owner_index import TARGET, analyze, prepare
+from scripts.verify_blk015 import require
+
+BASE = "d681761e2a134bed303a4d61bde2afd5bfbbafc1"
+QUERIES = (
+    "BLK-015 lazy hash blocks routing query_owners long prompts deep matches Apple M6 CPU shared miss failure",
+    "BLK-015 CPU rank slot owner index lock contention concurrent writers regression slow misses",
+)
+CASES = {"empty": 4096, "miss": 1024, "salt": 1024, "short": 512, "one": 16,
+         "one-deep": 16, "million": 1, "million-deep": 1, "shared": 16, "deep": 16,
+         "mixed": 16, "hit": 16, "shallow": 16, "tenants": 16}
+LOCKS = ("shared-0", "shared-1", "shared-4", "deep-1", "deep-4")
+
+
+def decisions():
+    answers = {k: [0]*16 for k in CASES}
+    for k in ("short", "shared", "tenants", "shallow"):
+        answers[k][:4] = [64]*4
+    answers["one"][0] = 64
+    answers["one-deep"][0] = 32704
+    answers["million"][:2] = [64]*2
+    answers["million-deep"][:2] = [1048512]*2
+    answers["mixed"][:4] = [64, 512, 4096, 16384]
+    answers["deep"][:4] = [32704]*4
+    answers["hit"][:4] = [64, 64, 64, 32768]
+    return answers
+
+
+def build(repo, crate):
+    prepare(repo, crate)
+    path = crate / TARGET
+    source = subprocess.check_output(["git", "-C", repo, "show", f"{BASE}:{TARGET}"], text=True)
+
+    def index(text):
+        return text[text.index("const L1_HASH_BLK:"):text.index("impl PrefixSnapshot {")]
+
+    require(index(source) == index(path.read_text()), "slot implementation changed")
+    path.write_text(source)
+    subprocess.run(["git", "apply", "--whitespace=error", "lazy.patch"], cwd=crate, check=True)
+    modified = path.read_text()
+    test = modified[modified.index("    #[test]\n    fn l1_owners_extend"):
+                    modified.index("    #[test]\n    fn l1_owners_follow")]
+    (crate / "src/lazy.rs").write_text(index(modified) + "#[cfg(test)]\nmod tests {\n" + test + "}\n")
+    cargo = shutil.which("cargo") or Path.home() / ".cargo/bin/cargo"
+    for cmd in ("test", "build"):
+        subprocess.run([cargo, cmd, "--release", "--features", "lookup", "--offline", "--locked"],
+                       cwd=crate, check=True)
+    return crate / "target/release/inference-lab-owners"
+
+
+def lock_stats(raw):
+    require(set(raw) == set(LOCKS), "missing contention controls")
+    results = {}
+    for case, rows in raw.items():
+        readers = int(case[-1])
+        pairs = []
+        for row, order in zip(rows, schedule(10), strict=True):
+            require(row["name"] == case, "wrong case")
+            pair = {}
+            for run, arm in zip(row["runs"], order, strict=True):
+                counts, ns, elapsed = run["reads"], run["writes_ns"], run["elapsed_ns"]
+                require(run["arm"] == ARMS.index(arm) and len(counts) == readers and len(ns) == 256
+                        and all(type(v) is int and v > 0 for v in ns + counts)
+                        and elapsed >= sum(ns), "invalid contention run")
+                pair[arm] = dict(reads_per_s=sum(counts)*1e9/elapsed, p50_ns=median(ns),
+                                 p95_ns=sorted(ns)[243], p99_ns=sorted(ns)[253])
+            pairs.append(pair)
+        stats = {}
+        for metric in pairs[0]["baseline"]:
+            a, b = ([p[arm][metric] for p in pairs] for arm in ARMS)
+            if not readers and metric == "reads_per_s":
+                continue
+            ratios = sorted((y/x if metric == "reads_per_s" else x/y) for x, y in zip(a, b))
+            stats[metric] = dict(baseline=median(a), candidate=median(b), median_ratio=median(ratios),
+                                 interval=[ratios[1], ratios[-2]])
+        results[case] = stats
+    return results
+
+
+def stats(raw):
+    return dict(queries=analyze(raw["queries"], CASES, decisions()), locks=lock_stats(raw["locks"]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--paired", action="store_true")
+    args = parser.parse_args()
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
+    if args.paired and dirty:
+        parser.error("clean lab checkout required")
+    prior = history(QUERIES)
+    out = args.output
+    out.mkdir(parents=True, exist_ok=False)
+    for i, receipt in enumerate(prior):
+        (out / f"memory-{i}.json").write_bytes(receipt)
+    with TemporaryDirectory() as work:
+        crate = Path(work) / "owners"
+        exe = build(args.upstream, crate)
+        observations = [json.loads(row) for row in subprocess.check_output([exe], cwd=crate).splitlines()]
+        require(observations == json.loads((ROOT / "experiments/BLK-015/runs/m6-14/observations.json").read_text()),
+                "owner trace changed")
+        write_json(out / "observations.json", observations)
+        write_json(out / "source.json", dict(
+            baseline=BASE, lab=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            dirty=dirty, binary=sha(exe.read_bytes()),
+            modules={p.name: sha(p.read_bytes()) for p in sorted((crate / "src").glob("*.rs"))}))
+
+        def invoke(case, order):
+            return json.loads(subprocess.check_output([exe, case, "abba" if order == ARMS else "baab"], cwd=crate))
+
+        if not args.paired:
+            print("Passed token oracle, slot regression tests and branch extension checks")
+            return
+        readings = {}
+        for label, cases, prefix in (("queries", CASES, ""), ("locks", LOCKS, "lock-")):
+            readings[label] = {}
+            for case in cases:
+                readings[label][case] = [invoke(prefix + case, order) for order in schedule(10)]
+                print(case, "complete", flush=True)
+        (out / "samples.json.gz").write_bytes(gzip.compress(json.dumps(readings).encode(), mtime=0))
+        write_json(out / "summary.json", stats(readings))
+
+
+if __name__ == "__main__":
+    main()

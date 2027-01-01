@@ -2,6 +2,10 @@
 //! BLK-015. Compare DP routing hints to a live, token-based cache model.
 #![allow(dead_code)]
 mod baseline;
+#[cfg(feature = "lookup")]
+mod lazy;
+#[cfg(feature = "lookup")]
+mod lookup;
 mod slots;
 mod timing;
 
@@ -59,6 +63,8 @@ fn oracle(live: &[Vec<(Vec<u32>, Salt)>], tokens: &[u32], salt: Salt) -> Owners 
 fn trace(ranks: usize, cap: usize) {
     let before = Before::new();
     let after = After::new();
+    #[cfg(feature = "lookup")]
+    let candidate = lazy::DpL1PrefixIndex::new();
     let mut live = vec![Vec::<(Vec<u32>, Salt)>::new(); ranks];
     let mut x = 17u64;
     let mut draw = |n: usize| {
@@ -76,6 +82,8 @@ fn trace(ranks: usize, cap: usize) {
         {
             *bad += usize::from(seen != expected);
         }
+        #[cfg(feature = "lookup")]
+        assert_eq!(candidate.query_owners(q, salt), expected);
         queries += 1;
     };
     for id in 1..=4096 {
@@ -85,6 +93,8 @@ fn trace(ranks: usize, cap: usize) {
             let (mut removed, key) = live[r].swap_remove(slot);
             before.unregister(r, &removed, key);
             after.unregister(r, slot, live[r].len());
+            #[cfg(feature = "lookup")]
+            candidate.unregister(r, slot, live[r].len());
             removals += 1;
             removed.push(11);
             check(&live, &removed, key);
@@ -100,6 +110,8 @@ fn trace(ranks: usize, cap: usize) {
         let key = [None, Some("a"), Some("b")][draw(3)];
         before.register(r, &tokens, key);
         after.register(r, live[r].len(), &tokens, key);
+        #[cfg(feature = "lookup")]
+        candidate.register(r, live[r].len(), &tokens, key);
         live[r].push((tokens.clone(), key));
         check(&live, &tokens, key);
         tokens.push(11);
@@ -111,6 +123,8 @@ fn trace(ranks: usize, cap: usize) {
             let (s, key) = cache.swap_remove(0);
             before.unregister(r, &s, key);
             after.unregister(r, 0, cache.len());
+            #[cfg(feature = "lookup")]
+            candidate.unregister(r, 0, cache.len());
         }
     }
     for salt in [None, Some("a"), Some("b")] {
@@ -125,7 +139,11 @@ fn trace(ranks: usize, cap: usize) {
 fn main() {
     let mut args = std::env::args().skip(1);
     if let Some(case) = args.next() {
-        timing::compare(&case, args.next().as_deref() == Some("baab"));
+        let reverse = args.next().as_deref() == Some("baab");
+        #[cfg(feature = "lookup")]
+        lookup::compare(&case, reverse);
+        #[cfg(not(feature = "lookup"))]
+        timing::compare(&case, reverse);
         return;
     }
     reproduce(512, 64);

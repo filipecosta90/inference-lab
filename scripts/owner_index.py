@@ -24,7 +24,7 @@ CASES = {"empty": 4096, "drained": 4096, "sparse": 4096, "small-miss": 4096, "mi
          "wide-miss": 128, "short": 256, "shared": 8, "deep": 8, "update": 512, "middle-update": 512, "long-update": 8}
 
 
-def analyze(raw, cases=CASES):
+def analyze(raw, cases=CASES, decisions=None):
     if set(raw) != set(cases):
         raise ValueError("Unexpected cases")
     results = {}
@@ -35,6 +35,8 @@ def analyze(raw, cases=CASES):
             expectation[:4] = [32704 if case == "deep" else 64] * 4
         if case.endswith("update"):
             expectation[3] = 32704 if case == "long-update" else 448
+        if decisions is not None:
+            expectation = decisions[case]
         for row, order in zip(raw[case], schedule(10), strict=True):
             if (row["case"] != case or row["reverse"] != (order != ARMS) or row["batch"] != batch
                     or row["decision"] != expectation):
