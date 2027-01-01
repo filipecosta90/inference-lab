@@ -1,0 +1,929 @@
+{
+  "queries": {
+    "empty": {
+      "median_ratio": 0.9997682260527898,
+      "interval": [
+        0.9985521179618454,
+        1.001448569971724
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 10.5234375,
+          "candidate": 10.5386962890625
+        },
+        {
+          "baseline": 10.5284423828125,
+          "candidate": 10.5335693359375
+        },
+        {
+          "baseline": 10.5438232421875,
+          "candidate": 10.5386962890625
+        },
+        {
+          "baseline": 10.5489501953125,
+          "candidate": 10.528564453125
+        },
+        {
+          "baseline": 10.5235595703125,
+          "candidate": 10.5438232421875
+        },
+        {
+          "baseline": 10.5438232421875,
+          "candidate": 10.5335693359375
+        },
+        {
+          "baseline": 10.5286865234375,
+          "candidate": 10.53369140625
+        },
+        {
+          "baseline": 10.5335693359375,
+          "candidate": 10.5438232421875
+        },
+        {
+          "baseline": 10.538818359375,
+          "candidate": 10.5386962890625
+        },
+        {
+          "baseline": 10.5489501953125,
+          "candidate": 10.53369140625
+        }
+      ],
+      "median_ns": {
+        "baseline": 10.53619384765625,
+        "candidate": 10.53619384765625
+      }
+    },
+    "miss": {
+      "median_ratio": 1.0069548965056412,
+      "interval": [
+        1.0064060009376465,
+        1.0083332390232493
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 130.24853515625,
+          "candidate": 129.39453125
+        },
+        {
+          "baseline": 131.0634765625,
+          "candidate": 130.16796875
+        },
+        {
+          "baseline": 129.9033203125,
+          "candidate": 129.435546875
+        },
+        {
+          "baseline": 130.89990234375,
+          "candidate": 129.94384765625
+        },
+        {
+          "baseline": 131.14404296875,
+          "candidate": 130.228515625
+        },
+        {
+          "baseline": 130.513671875,
+          "candidate": 129.43505859375
+        },
+        {
+          "baseline": 131.06298828125,
+          "candidate": 130.18798828125
+        },
+        {
+          "baseline": 131.02197265625,
+          "candidate": 130.18798828125
+        },
+        {
+          "baseline": 130.47314453125,
+          "candidate": 129.41455078125
+        },
+        {
+          "baseline": 130.5341796875,
+          "candidate": 129.43505859375
+        }
+      ],
+      "median_ns": {
+        "baseline": 130.717041015625,
+        "candidate": 129.689697265625
+      }
+    },
+    "salt": {
+      "median_ratio": 1.0080125597172171,
+      "interval": [
+        1.0067559432852684,
+        1.0125396060701515
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 106.72998046875,
+          "candidate": 105.408203125
+        },
+        {
+          "baseline": 106.28271484375,
+          "candidate": 105.46875
+        },
+        {
+          "baseline": 106.16064453125,
+          "candidate": 105.44873046875
+        },
+        {
+          "baseline": 106.18115234375,
+          "candidate": 105.44873046875
+        },
+        {
+          "baseline": 106.16064453125,
+          "candidate": 105.4482421875
+        },
+        {
+          "baseline": 106.201171875,
+          "candidate": 105.326171875
+        },
+        {
+          "baseline": 106.201171875,
+          "candidate": 105.224609375
+        },
+        {
+          "baseline": 106.201171875,
+          "candidate": 105.46875
+        },
+        {
+          "baseline": 107.421875,
+          "candidate": 105.4482421875
+        },
+        {
+          "baseline": 106.2216796875,
+          "candidate": 105.265625
+        }
+      ],
+      "median_ns": {
+        "baseline": 106.201171875,
+        "candidate": 105.4482421875
+      }
+    },
+    "short": {
+      "median_ratio": 1.6198775170611337,
+      "interval": [
+        1.615809624537282,
+        1.6209020943969648
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 748.005859375,
+          "candidate": 461.62890625
+        },
+        {
+          "baseline": 747.3955078125,
+          "candidate": 461.7109375
+        },
+        {
+          "baseline": 745.970703125,
+          "candidate": 461.669921875
+        },
+        {
+          "baseline": 748.2509765625,
+          "candidate": 461.7509765625
+        },
+        {
+          "baseline": 747.8837890625,
+          "candidate": 461.5478515625
+        },
+        {
+          "baseline": 748.0869140625,
+          "candidate": 461.955078125
+        },
+        {
+          "baseline": 745.890625,
+          "candidate": 460.1650390625
+        },
+        {
+          "baseline": 745.7685546875,
+          "candidate": 462.1171875
+        },
+        {
+          "baseline": 745.9716796875,
+          "candidate": 460.65234375
+        },
+        {
+          "baseline": 748.453125,
+          "candidate": 461.7509765625
+        }
+      ],
+      "median_ns": {
+        "baseline": 747.6396484375,
+        "candidate": 461.6904296875
+      }
+    },
+    "one": {
+      "median_ratio": 292.639,
+      "interval": [
+        234.64862703279127,
+        293.36133333333333
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 27501.28125,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27505.21875,
+          "candidate": 117.21875
+        },
+        {
+          "baseline": 27502.625,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27420.5625,
+          "candidate": 118.46875
+        },
+        {
+          "baseline": 27433.59375,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27502.59375,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27436.21875,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27503.90625,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27427.0625,
+          "candidate": 93.75
+        },
+        {
+          "baseline": 27436.21875,
+          "candidate": 95.0625
+        }
+      ],
+      "median_ns": {
+        "baseline": 27468.75,
+        "candidate": 93.75
+      }
+    },
+    "one-deep": {
+      "median_ratio": 1.6783226444171917,
+      "interval": [
+        1.6738276252267417,
+        1.6798492121791915
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 27613.28125,
+          "candidate": 16488.28125
+        },
+        {
+          "baseline": 27651.03125,
+          "candidate": 16470.03125
+        },
+        {
+          "baseline": 27708.34375,
+          "candidate": 16486.96875
+        },
+        {
+          "baseline": 27662.75,
+          "candidate": 16476.5625
+        },
+        {
+          "baseline": 27653.625,
+          "candidate": 16468.75
+        },
+        {
+          "baseline": 27656.25,
+          "candidate": 16463.53125
+        },
+        {
+          "baseline": 27587.21875,
+          "candidate": 16473.9375
+        },
+        {
+          "baseline": 27596.34375,
+          "candidate": 16486.96875
+        },
+        {
+          "baseline": 27578.125,
+          "candidate": 16479.15625
+        },
+        {
+          "baseline": 27654.9375,
+          "candidate": 16483.09375
+        }
+      ],
+      "median_ns": {
+        "baseline": 27652.328125,
+        "candidate": 16477.859375
+      }
+    },
+    "million": {
+      "median_ratio": 4687.002666666667,
+      "interval": [
+        4683.442666666667,
+        4702.540106951872
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 878145.5,
+          "candidate": 187.5
+        },
+        {
+          "baseline": 878146.0,
+          "candidate": 187.5
+        },
+        {
+          "baseline": 879541.5,
+          "candidate": 187.5
+        },
+        {
+          "baseline": 878146.0,
+          "candidate": 187.5
+        },
+        {
+          "baseline": 878208.5,
+          "candidate": 187.0
+        },
+        {
+          "baseline": 879375.0,
+          "candidate": 187.0
+        },
+        {
+          "baseline": 878146.0,
+          "candidate": 166.5
+        },
+        {
+          "baseline": 879459.0,
+          "candidate": 187.5
+        },
+        {
+          "baseline": 878167.0,
+          "candidate": 187.5
+        },
+        {
+          "baseline": 878125.5,
+          "candidate": 187.5
+        }
+      ],
+      "median_ns": {
+        "baseline": 878156.5,
+        "candidate": 187.5
+      }
+    },
+    "million-deep": {
+      "median_ratio": 1.6670458706655356,
+      "interval": [
+        1.665830850190011,
+        1.6698738916739093
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 885312.5,
+          "candidate": 531229.0
+        },
+        {
+          "baseline": 885125.0,
+          "candidate": 530792.0
+        },
+        {
+          "baseline": 885250.0,
+          "candidate": 531416.5
+        },
+        {
+          "baseline": 885729.5,
+          "candidate": 530417.0
+        },
+        {
+          "baseline": 885146.0,
+          "candidate": 531479.0
+        },
+        {
+          "baseline": 885166.5,
+          "candidate": 530708.5
+        },
+        {
+          "baseline": 885125.0,
+          "candidate": 531125.0
+        },
+        {
+          "baseline": 885166.5,
+          "candidate": 530604.0
+        },
+        {
+          "baseline": 885166.5,
+          "candidate": 531145.5
+        },
+        {
+          "baseline": 886437.5,
+          "candidate": 530520.5
+        }
+      ],
+      "median_ns": {
+        "baseline": 885166.5,
+        "candidate": 530958.5
+      }
+    },
+    "shared": {
+      "median_ratio": 119.29481501976785,
+      "interval": [
+        118.94889428263215,
+        121.26251542998217
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 27628.90625,
+          "candidate": 227.84375
+        },
+        {
+          "baseline": 27641.9375,
+          "candidate": 231.75
+        },
+        {
+          "baseline": 27634.09375,
+          "candidate": 229.15625
+        },
+        {
+          "baseline": 27644.53125,
+          "candidate": 231.75
+        },
+        {
+          "baseline": 27641.9375,
+          "candidate": 233.0625
+        },
+        {
+          "baseline": 27652.34375,
+          "candidate": 231.78125
+        },
+        {
+          "baseline": 27644.53125,
+          "candidate": 231.8125
+        },
+        {
+          "baseline": 27645.84375,
+          "candidate": 230.46875
+        },
+        {
+          "baseline": 27566.40625,
+          "candidate": 231.75
+        },
+        {
+          "baseline": 27634.09375,
+          "candidate": 226.5625
+        }
+      ],
+      "median_ns": {
+        "baseline": 27641.9375,
+        "candidate": 231.75
+      }
+    },
+    "deep": {
+      "median_ratio": 1.4054267634471695,
+      "interval": [
+        1.401663013642741,
+        1.4087812703299156
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 38625.0,
+          "candidate": 27445.34375
+        },
+        {
+          "baseline": 38640.625,
+          "candidate": 27428.40625
+        },
+        {
+          "baseline": 38649.75,
+          "candidate": 27755.1875
+        },
+        {
+          "baseline": 38669.28125,
+          "candidate": 27476.59375
+        },
+        {
+          "baseline": 38649.71875,
+          "candidate": 27574.1875
+        },
+        {
+          "baseline": 38649.75,
+          "candidate": 27528.65625
+        },
+        {
+          "baseline": 38944.0,
+          "candidate": 27558.59375
+        },
+        {
+          "baseline": 38648.40625,
+          "candidate": 27501.28125
+        },
+        {
+          "baseline": 38644.53125,
+          "candidate": 27494.78125
+        },
+        {
+          "baseline": 38630.25,
+          "candidate": 27519.53125
+        }
+      ],
+      "median_ns": {
+        "baseline": 38649.0625,
+        "candidate": 27510.40625
+      }
+    },
+    "mixed": {
+      "median_ratio": 2.872360431403423,
+      "interval": [
+        2.8643772023385665,
+        2.8761836266258607
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 29350.25,
+          "candidate": 10208.34375
+        },
+        {
+          "baseline": 29378.90625,
+          "candidate": 10302.0625
+        },
+        {
+          "baseline": 29358.09375,
+          "candidate": 10204.40625
+        },
+        {
+          "baseline": 29355.46875,
+          "candidate": 10217.46875
+        },
+        {
+          "baseline": 29289.0625,
+          "candidate": 10225.28125
+        },
+        {
+          "baseline": 29350.25,
+          "candidate": 10220.0625
+        },
+        {
+          "baseline": 29368.46875,
+          "candidate": 10225.28125
+        },
+        {
+          "baseline": 29358.0625,
+          "candidate": 10230.46875
+        },
+        {
+          "baseline": 29368.53125,
+          "candidate": 10210.9375
+        },
+        {
+          "baseline": 29354.15625,
+          "candidate": 10218.75
+        }
+      ],
+      "median_ns": {
+        "baseline": 29356.765625,
+        "candidate": 10219.40625
+      }
+    },
+    "hit": {
+      "median_ratio": 1.6720768548651752,
+      "interval": [
+        1.6715230617662764,
+        1.674414178795119
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 27703.125,
+          "candidate": 16598.96875
+        },
+        {
+          "baseline": 27787.75,
+          "candidate": 16623.71875
+        },
+        {
+          "baseline": 27773.4375,
+          "candidate": 16601.59375
+        },
+        {
+          "baseline": 27782.59375,
+          "candidate": 16621.125
+        },
+        {
+          "baseline": 27778.65625,
+          "candidate": 16615.875
+        },
+        {
+          "baseline": 27781.25,
+          "candidate": 16597.65625
+        },
+        {
+          "baseline": 27785.15625,
+          "candidate": 16619.78125
+        },
+        {
+          "baseline": 27777.34375,
+          "candidate": 16588.53125
+        },
+        {
+          "baseline": 27769.53125,
+          "candidate": 16584.625
+        },
+        {
+          "baseline": 27778.65625,
+          "candidate": 16610.65625
+        }
+      ],
+      "median_ns": {
+        "baseline": 27778.65625,
+        "candidate": 16606.125
+      }
+    },
+    "shallow": {
+      "median_ratio": 150.1099574468085,
+      "interval": [
+        150.0284255319149,
+        151.0942911023487
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 27542.96875,
+          "candidate": 182.3125
+        },
+        {
+          "baseline": 27549.46875,
+          "candidate": 183.59375
+        },
+        {
+          "baseline": 27540.375,
+          "candidate": 182.28125
+        },
+        {
+          "baseline": 27541.65625,
+          "candidate": 182.28125
+        },
+        {
+          "baseline": 27541.6875,
+          "candidate": 183.59375
+        },
+        {
+          "baseline": 27544.28125,
+          "candidate": 183.59375
+        },
+        {
+          "baseline": 27550.78125,
+          "candidate": 183.59375
+        },
+        {
+          "baseline": 27562.5,
+          "candidate": 183.59375
+        },
+        {
+          "baseline": 27556.0,
+          "candidate": 183.59375
+        },
+        {
+          "baseline": 27546.875,
+          "candidate": 182.28125
+        }
+      ],
+      "median_ns": {
+        "baseline": 27545.578125,
+        "candidate": 183.59375
+      }
+    },
+    "tenants": {
+      "median_ratio": 135.82999999999998,
+      "interval": [
+        134.8147355548762,
+        136.78135645710748
+      ],
+      "pairs_ns": [
+        {
+          "baseline": 27561.1875,
+          "candidate": 204.4375
+        },
+        {
+          "baseline": 27604.1875,
+          "candidate": 201.8125
+        },
+        {
+          "baseline": 27605.46875,
+          "candidate": 203.125
+        },
+        {
+          "baseline": 27606.75,
+          "candidate": 207.03125
+        },
+        {
+          "baseline": 27529.96875,
+          "candidate": 203.125
+        },
+        {
+          "baseline": 27612.0,
+          "candidate": 201.84375
+        },
+        {
+          "baseline": 27602.84375,
+          "candidate": 203.125
+        },
+        {
+          "baseline": 27578.09375,
+          "candidate": 203.125
+        },
+        {
+          "baseline": 27605.46875,
+          "candidate": 203.125
+        },
+        {
+          "baseline": 27524.75,
+          "candidate": 203.125
+        }
+      ],
+      "median_ns": {
+        "baseline": 27603.515625,
+        "candidate": 203.125
+      }
+    }
+  },
+  "locks": {
+    "shared-0": {
+      "p50_ns": {
+        "baseline": 250.0,
+        "candidate": 250.0,
+        "median_ratio": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "p95_ns": {
+        "baseline": 292.0,
+        "candidate": 292.0,
+        "median_ratio": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "p99_ns": {
+        "baseline": 375.0,
+        "candidate": 354.5,
+        "median_ratio": 1.0015015015015014,
+        "interval": [
+          0.7786666666666666,
+          1.2492492492492493
+        ]
+      }
+    },
+    "shared-1": {
+      "reads_per_s": {
+        "baseline": 35355.976399897285,
+        "candidate": 4385134.405363927,
+        "median_ratio": 124.13928432992599,
+        "interval": [
+          122.00824660296618,
+          125.34924288972198
+        ]
+      },
+      "p50_ns": {
+        "baseline": 13875.0,
+        "candidate": 469.25,
+        "median_ratio": 29.58061910895745,
+        "interval": [
+          27.75,
+          30.320261437908496
+        ]
+      },
+      "p95_ns": {
+        "baseline": 16791.5,
+        "candidate": 833.0,
+        "median_ratio": 21.07869663016722,
+        "interval": [
+          18.557022809123648,
+          21.75870348139256
+        ]
+      },
+      "p99_ns": {
+        "baseline": 22854.0,
+        "candidate": 916.5,
+        "median_ratio": 25.206113878630852,
+        "interval": [
+          22.672846237731733,
+          27.898582333696837
+        ]
+      }
+    },
+    "shared-4": {
+      "reads_per_s": {
+        "baseline": 111010.58496058839,
+        "candidate": 10324441.512408057,
+        "median_ratio": 92.7192778216234,
+        "interval": [
+          90.21956471543548,
+          94.03052607580815
+        ]
+      },
+      "p50_ns": {
+        "baseline": 70646.0,
+        "candidate": 1343.75,
+        "median_ratio": 52.729684961831765,
+        "interval": [
+          47.44219066937119,
+          55.5664
+        ]
+      },
+      "p95_ns": {
+        "baseline": 106291.5,
+        "candidate": 10833.0,
+        "median_ratio": 9.75668444354465,
+        "interval": [
+          7.987446462856299,
+          13.102523076923077
+        ]
+      },
+      "p99_ns": {
+        "baseline": 110062.0,
+        "candidate": 22271.0,
+        "median_ratio": 4.993430722929993,
+        "interval": [
+          4.692617563499131,
+          7.219621546779192
+        ]
+      }
+    },
+    "deep-1": {
+      "reads_per_s": {
+        "baseline": 25105.45353758365,
+        "candidate": 35364.974117665275,
+        "median_ratio": 1.4079569859272365,
+        "interval": [
+          1.4040399385549454,
+          1.4106845092938463
+        ]
+      },
+      "p50_ns": {
+        "baseline": 4541.5,
+        "candidate": 13416.5,
+        "median_ratio": 0.3369278255323277,
+        "interval": [
+          0.33231178229885905,
+          0.35330860084797094
+        ]
+      },
+      "p95_ns": {
+        "baseline": 41062.5,
+        "candidate": 19438.0,
+        "median_ratio": 2.1145522185756116,
+        "interval": [
+          1.9254658385093169,
+          2.3228410445335355
+        ]
+      },
+      "p99_ns": {
+        "baseline": 48583.5,
+        "candidate": 22750.0,
+        "median_ratio": 2.1415191892929952,
+        "interval": [
+          1.9835514609940295,
+          2.251953488372093
+        ]
+      }
+    },
+    "deep-4": {
+      "reads_per_s": {
+        "baseline": 74997.82901306645,
+        "candidate": 103151.23191378787,
+        "median_ratio": 1.3578483627160203,
+        "interval": [
+          1.3298298475005155,
+          1.3966645317810265
+        ]
+      },
+      "p50_ns": {
+        "baseline": 80958.5,
+        "candidate": 69042.0,
+        "median_ratio": 1.1725987735056886,
+        "interval": [
+          1.1497813717521093,
+          1.2089734321344658
+        ]
+      },
+      "p95_ns": {
+        "baseline": 135083.5,
+        "candidate": 108417.0,
+        "median_ratio": 1.2260991494194653,
+        "interval": [
+          1.2144469525959367,
+          1.3066202090592334
+        ]
+      },
+      "p99_ns": {
+        "baseline": 138541.5,
+        "candidate": 111854.0,
+        "median_ratio": 1.2338337860944737,
+        "interval": [
+          1.1979816688448257,
+          1.3540445486518171
+        ]
+      }
+    }
+  }
+}
