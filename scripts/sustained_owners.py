@@ -116,7 +116,7 @@ def verify_run(folder):
     return summary
 
 
-def execute(description, queries, patches, transform, cases, verify, analyze):
+def execute(description, queries, patches, transform, cases, verify, analyze, *, cycles=5):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     action = parser.add_mutually_exclusive_group(required=True)
@@ -147,13 +147,13 @@ def execute(description, queries, patches, transform, cases, verify, analyze):
             modules={p.name: sha(p.read_bytes()) for p in (crate / "src").glob("*.rs")},
             patches={name: sha((crate / name).read_bytes()) for name in patches}))
         for shape, load, seed, order, trace, config in cases():
-            cmd = [exe, "scheduled:" + order, "abba", *config, ",".join(map(str, trace["gaps_us"] * 5)),
+            cmd = [exe, "scheduled:" + order, "abba", *config, ",".join(map(str, trace["gaps_us"] * cycles)),
                    *trace["patterns"]]
             with pressure(load):
                 row = json.loads(subprocess.check_output(cmd, timeout=4, cwd=crate))
             rows.append(dict(row, inputs=trace, shape=shape, load=load, seed=seed))
             if len(rows) % 12 == 0:
-                print(len(rows), "three-arm processes complete", flush=True)
+                print(len(rows), "processes complete", flush=True)
     data = json.dumps(rows, separators=(",", ":")).encode()
     (out / "samples.json.gz").write_bytes(gzip.compress(data, mtime=0))
     write_json(out / "summary.json", analyze(rows))

@@ -74,17 +74,22 @@ def metrics(work, run, *, previous_ns=0):
         values.sort()
         for q in (50, 95, 99):
             result[f"{key}_p{q}_us"] = values[(q * n - 1) // 100] / 1000
+    rate = reader_rate(work["patterns"], run["reads"])
+    if rate:
+        result["reads_per_s"] = rate
+    return result
+
+
+def reader_rate(patterns, reads):
     rate = 0
-    for pattern, counts in zip(work["patterns"], run["reads"], strict=True):
+    for pattern, counts in zip(patterns, reads, strict=True):
         require(len(counts) == 6 and all(type(v) is int and v >= 0 for v in counts)
                 and counts[-1] > 0 and sum(counts[:5]) > 0, "missing reader data")
         cycles, tail = divmod(sum(counts[:5]), len(pattern))
         expected = [cycles * pattern.count(i) + pattern[:tail].count(i) for i in "01234"]
         require(counts[:5] == expected, "reader sequence mismatch")
         rate += sum(counts[:5]) * 1e9 / counts[-1]
-    if rate:
-        result["reads_per_s"] = rate
-    return result
+    return rate
 
 
 def stats(raw):
