@@ -1,0 +1,43 @@
+Fri Jan  1 20:53:57 UTC 2027
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+vm.loadavg: { 1.02 1.06 1.07 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+Fri Jan  1 21:00:08 UTC 2027
+vm.loadavg: { 3.43 2.67 1.84 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+Optimized test build (test-only allocator enabled)
+running 24 tests
+test allocation_tests::eight_hashes_survive_bounded_rescans ... ok
+test fixed::tests::l1_owners_extend_a_previous_branch_mismatch ... ok
+test fixed::tests::bounded_rescans_follow_divergent_entries ... ok
+test fixed::tests::eviction_between_reads_uses_only_the_new_view ... ok
+test fixed::tests::miss_never_enters_unlocked_hash_path ... ok
+test fixed::tests::short_or_divergent_entries_preserve_rank_maximum ... ok
+test fixed::tests::replacement_can_have_only_one_complete_block ... ok
+test fixed::tests::release_only_to_extend_beyond_local_blocks ... ok
+test inline::tests::eviction_between_reads_uses_only_the_new_view ... ok
+test inline::tests::miss_never_enters_unlocked_hash_path ... ok
+test inline::tests::bounded_rescans_follow_divergent_entries ... ok
+test inline::tests::l1_owners_extend_a_previous_branch_mismatch ... ok
+test inline::tests::replacement_can_have_only_one_complete_block ... ok
+test inline::tests::release_only_to_extend_beyond_local_blocks ... ok
+test fixed::tests::second_block_mismatch_finishes_under_guard ... ok
+test inline::tests::short_or_divergent_entries_preserve_rank_maximum ... ok
+test fixed::tests::strict_boundaries_and_partial_blocks ... ok
+test lazy::tests::l1_owners_extend_a_previous_branch_mismatch ... ok
+test slots::tests::l1_owners_follow_the_evicted_slot_and_its_replacement ... ok
+test slots::tests::l1_owners_keep_a_live_sibling_with_identical_complete_blocks ... ok
+test inline::tests::second_block_mismatch_finishes_under_guard ... ok
+test inline::tests::strict_boundaries_and_partial_blocks ... ok
+test allocation_tests::allocation_boundary_and_fast_misses ... ok
+test lookup::mixed_depths_match_both_insertion_orders ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
