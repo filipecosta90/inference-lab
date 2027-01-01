@@ -41,7 +41,7 @@ def decisions():
     return answers
 
 
-def build(repo, crate):
+def build(repo, crate, *, transform=None):
     prepare(repo, crate)
     path = crate / TARGET
     source = subprocess.check_output(["git", "-C", repo, "show", f"{BASE}:{TARGET}"], text=True)
@@ -56,6 +56,8 @@ def build(repo, crate):
     test = modified[modified.index("    #[test]\n    fn l1_owners_extend"):
                     modified.index("    #[test]\n    fn l1_owners_follow")]
     (crate / "src/lazy.rs").write_text(index(modified) + "#[cfg(test)]\nmod tests {\n" + test + "}\n")
+    if transform is not None:
+        transform(crate)
     cargo = shutil.which("cargo") or Path.home() / ".cargo/bin/cargo"
     for cmd in ("test", "build"):
         subprocess.run([cargo, cmd, "--release", "--features", "lookup", "--offline", "--locked"],
