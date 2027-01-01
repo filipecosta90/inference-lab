@@ -27,3 +27,9 @@ class OutsideOwners(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong workload"):
             stats([dict(shape=name, load=load, seed=seed, order=order, inputs=work,
                         runs=[dict(arm=c) for c in order[::-1]])])
+
+    def test_chain_conditions_match(self):
+        for prior, guided in zip(cases(), cases("LCH"), strict=True):
+            self.assertEqual(prior[:3], guided[:3])
+            self.assertEqual(prior[4:], guided[4:])
+            self.assertEqual(prior[3].translate(str.maketrans("TB", "CH")), guided[3])

@@ -1,0 +1,93 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -44,5 +44,5 @@
+     salt: Option<String>,
+     slot: usize,
+-    block_hashes: Vec<u64>,
++    block_hashes: std::sync::Arc<[u64]>,
+ }
+
+@@ -73,5 +73,5 @@
+             salt: salt.map(str::to_owned),
+             slot,
+-            block_hashes: l1_compute_block_hashes(tokens),
++            block_hashes: l1_compute_block_hashes(tokens).into(),
+         };
+         self.entries.write().push(entry);
+@@ -116,10 +116,10 @@
+
+     pub(crate) fn query_owners(&self, tokens: &[u32], salt: Option<&str>) -> [usize; 16] {
+-        let mut out = [0usize; 16];
++        let out = [0usize; 16];
+         if tokens.len() <= L1_HASH_BLK {
+             return out;
+         }
+         let first_h = l1_hash_block(L1_FNV_OFFSET, &tokens[..L1_HASH_BLK]);
+-        let entries = self.entries.read();
++        let mut entries = self.entries.read();
+         if !entries
+             .iter()
+@@ -132,28 +132,40 @@
+         prompt_blks.push(first_h);
+         let mut hash = first_h;
+-        for e in entries.iter() {
+-            if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
+-                continue;
+-            }
+-            // Reuse every block already checked, including the first mismatch
+-            // of a different branch. A later owner may still match that block.
+-            let common = prompt_blks.len().min(e.block_hashes.len());
+-            let mut m = 1;
+-            while m < common && prompt_blks[m] == e.block_hashes[m] {
+-                m += 1;
+-            }
+-            if m == prompt_blks.len() {
+-                for (block, &expected) in blocks[m..].iter().zip(&e.block_hashes[m..]) {
+-                    hash = l1_hash_block(hash, block);
+-                    prompt_blks.push(hash);
+-                    if hash != expected {
+-                        break;
++        let mut gaps = 0;
++        'scan: loop {
++            let mut owners = [0usize; 16];
++            for e in entries.iter() {
++                if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
++                    continue;
++                }
++                let common = prompt_blks.len().min(e.block_hashes.len());
++                let mut m = 1;
++                while m < common && prompt_blks[m] == e.block_hashes[m] {
++                    m += 1;
++                }
++                let end = blocks.len().min(e.block_hashes.len());
++                if m == prompt_blks.len() && m < end {
++                    // The shared chain guides work only. Never return an owner
++                    // from this pass after the table may have changed.
++                    let guide = std::sync::Arc::clone(&e.block_hashes);
++                    drop(entries);
++                    gaps += 1;
++                    // Bound rescans on diverging branches or a changing table.
++                    let finish = if gaps == 3 { blocks.len() } else { end };
++                    for i in m..finish {
++                        hash = l1_hash_block(hash, &blocks[i]);
++                        prompt_blks.push(hash);
++                        if gaps < 3 && hash != guide[i] {
++                            break;
++                        }
+                     }
+-                    m += 1;
+-                }
+-            }
+-            out[e.rank] = out[e.rank].max(m * L1_HASH_BLK);
+-        }
+-        out
++                    drop(guide);
++                    entries = self.entries.read();
++                    continue 'scan;
++                }
++                owners[e.rank] = owners[e.rank].max(m * L1_HASH_BLK);
++            }
++            return owners;
++        }
+     }
+ }

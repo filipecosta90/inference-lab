@@ -23,10 +23,21 @@ EXTRA = ("early", "deep", "loaded")
 
 def outside(crate):
     """Build both patches independently from the lazy baseline."""
+    prepare(crate, ("two-pass", "batched"))
+
+
+def prepare(crate, names, extra_tests=""):
     path = crate / TARGET
     original = path.read_text()
     subprocess.run(["git", "apply", "--whitespace=error", "outside-harness.patch"], cwd=crate, check=True)
-    for name in ("two-pass", "batched"):
+    for file in ("main.rs", "scheduled.rs"):
+        entry = crate / "src" / file
+        text = entry.read_text()
+        for old, new in zip(("two-pass", "batched"), names, strict=True):
+            text = text.replace(old.replace("-", "_"), new.replace("-", "_"))
+            text = text.replace("'" + old[0].upper() + "'", "'" + new[0].upper() + "'")
+        entry.write_text(text)
+    for name in names:
         path.write_text(original)
         subprocess.run(["git", "apply", "--whitespace=error", name + ".patch"], cwd=crate, check=True)
         s = path.read_text()
@@ -39,11 +50,11 @@ def outside(crate):
                   s.index("    #[test]\n    fn l1_owners_follow")]
         target = crate / "src" / (name.replace("-", "_") + ".rs")
         target.write_text(index + '#[cfg(test)]\nmod tests {\ninclude!("../outside_tests.rs");\n'
-                          + tests + "}\n")
+                          + extra_tests + tests + "}\n")
     path.write_text(original)
 
 
-def cases():
+def cases(codes="LTB"):
     rng = Random(23)
     for rep in range(2):
         batch = []
@@ -52,7 +63,7 @@ def cases():
             load = 2 if name == "loaded" else 0
             if load:
                 readers = 1
-            orders = list(permutations("LTB"))
+            orders = list(permutations(codes))
             rng.shuffle(orders)
             for i, order in enumerate(orders):
                 seed = 6 * rep + i
@@ -65,15 +76,15 @@ def cases():
         yield from batch
 
 
-def stats(rows):
+def stats(rows, codes="LTB"):
     groups = {}
-    for row, (name, load, seed, order, work, _) in zip(rows, cases(), strict=True):
+    for row, (name, load, seed, order, work, _) in zip(rows, cases(codes), strict=True):
         require((row["shape"], row["load"], row["seed"], row["order"], row["inputs"])
                 == (name, load, seed, order, work)
                 and [r["arm"] for r in row["runs"]] == list(order), "wrong workload or order")
         arms = {r["arm"]: phases(work, r) for r in row["runs"]}
         groups.setdefault(name, []).append(dict(seed=seed, order=order, **arms))
-    return summarize(groups, "LTB", ("LT", "LB"))
+    return summarize(groups, codes, tuple("L" + x for x in codes[1:]))
 
 
 def verify_run(folder):
