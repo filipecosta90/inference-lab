@@ -76,7 +76,7 @@ def cases(codes="LTB"):
         yield from batch
 
 
-def stats(rows, codes="LTB"):
+def stats(rows, codes="LTB", comparisons=None):
     groups = {}
     for row, (name, load, seed, order, work, _) in zip(rows, cases(codes), strict=True):
         require((row["shape"], row["load"], row["seed"], row["order"], row["inputs"])
@@ -84,7 +84,7 @@ def stats(rows, codes="LTB"):
                 and [r["arm"] for r in row["runs"]] == list(order), "wrong workload or order")
         arms = {r["arm"]: phases(work, r) for r in row["runs"]}
         groups.setdefault(name, []).append(dict(seed=seed, order=order, **arms))
-    return summarize(groups, codes, tuple("L" + x for x in codes[1:]))
+    return summarize(groups, codes, comparisons or tuple("L" + x for x in codes[1:]))
 
 
 def verify_run(folder):
