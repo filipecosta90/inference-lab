@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-17",
+  "experiment_id": "BLK-015",
+  "git_commit": "ed909234b41fd0fa0b600e5e15a5f765cef0917d",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/ed909234b41fd0fa0b600e5e15a5f765cef0917d",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-17/manifest.json",
+      "sha256": "4560d65cd7949131bd1d01db5e47742202599e63e0c2d4c7408b7d71a7effebf"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-17/results.md",
+      "sha256": "e0ab3fab89c394ea0e565de4a41629c9a2c9b66ffc93449cc6c458066239cc1d"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-17/samples.json.gz",
+      "sha256": "54b812bd3cb0438843f19a5e379a6deb9744aa41bc9a63156afe24320103fff1"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners lazy hashing and independently scheduled writes under mixed prefix depths. Equal mix with four readers and jittered arrivals reduced p95 from 114.40 to 71.73 us. Two single-reader burst regressions. Fixed-period deep-reader regression did not repeat with absolute arrivals. Synthetic open-loop writes, closed-loop reads.",
+  "schema_version": 1,
+  "author": "codex"
+}
