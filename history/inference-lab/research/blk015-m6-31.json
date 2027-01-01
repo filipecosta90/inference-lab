@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-31",
+  "experiment_id": "BLK-015",
+  "git_commit": "dcc6af965283e513e76613b8a3bcebf66c383626",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/dcc6af965283e513e76613b8a3bcebf66c383626",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-31/manifest.json",
+      "sha256": "24ca55873081a17f67f55fad0ebde965a968015789aae1ab57fa4ce42c1c0494"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-31/results.md",
+      "sha256": "631af5ee240d27b72e84b12b53689ff342e6b75bb90fb5541d9207e1047e70c4"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-31/samples.json.gz",
+      "sha256": "60fe9b5885b446e48aa1e6ec0710ff36e0a859964480e6cceca32087edd7bcb0"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners inline buffer eight block hashes. Zero short allocations through 576 tokens. Shared mutable slice and filled count gained 22% on sparse early reads vs fixed but lost 26.5% on sparse full matches and 29.7% on long mixed reads. Try a separate inline push buffer preserving the Vec fallback and loop.",
+  "schema_version": 1,
+  "author": "codex"
+}
