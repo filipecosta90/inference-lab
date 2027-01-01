@@ -1,0 +1,15 @@
+{
+  "baseline": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "dirty": false,
+  "binary": "71e0950f0f2636e61a046ed7e59cb64c9d054ebdfbafac890e32171804cf16bf",
+  "lab": "5088bd01206e9d2869d329b9fc2f1bfdca67d431",
+  "modules": {
+    "lookup.rs": "a4d748e4b4edb6c26b75add38f14dc04fd53ac92c5ac84a41041cfb56e18a100",
+    "slots.rs": "08a74532a9ac589a3102d7f43bf939854a7512f7e6d74800913a18a95fc8dbf9",
+    "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+    "main.rs": "7e68f9d495e294a2ac87c97c68f9ea1b55e82557064d3b988db026ca8a4fa703",
+    "lazy.rs": "3319a243d565a738a7785379148f885db0cde40d82da4153667945e6a9ff70f0",
+    "scheduled.rs": "a401fe15fd6e4297a26dc995a021f5f5a695ff4162fe47e6b7df64b6c0278461",
+    "timing.rs": "a646eeb7796319b1385e6b4cd4c232cdd88f11211b2bbbbac72831e6d46d344f"
+  }
+}

@@ -45,3 +45,20 @@ checks that the slot-corrected index matches the PR commit, applies the
 lazy patch in a temporary crate and uses the locked dependencies.
 The lazy_owners default mode runs correctness checks. Use the original measurement
 commit for each timed run, since the second run also measures sleep times.
+
+## Single-reader burst diagnostics
+
+Use [lock traces](../../experiments/BLK-015/runs/m6-18/results.md) for
+wait attribution, [placement samples](../../experiments/BLK-015/runs/m6-19/results.md)
+for CPU load sensitivity and [same-code controls](../../experiments/BLK-015/runs/m6-20/results.md)
+for first-position bias. Each command verifies archived data offline.
+Fresh CPU endpoint sampling requires macOS and the driver records only
+CPU labels from the device tree. The load controls start up to two local
+workers, each with a five-second expiry. Use the measured commit and
+commands in each manifest for fresh timings.
+
+```sh
+python3 -m scripts.burst_owners --verify experiments/BLK-015/runs/m6-18
+python3 -m scripts.placement_owners --verify experiments/BLK-015/runs/m6-19
+python3 -m scripts.order_owners --verify experiments/BLK-015/runs/m6-20
+```

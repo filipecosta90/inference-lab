@@ -47,7 +47,12 @@ reader at two fixed update periods. Keep the candidate experimental.
 With [independently scheduled writes](runs/m6-17/results.md) and four
 readers split evenly across five prefix depths, lazy hashing reduced
 p95 write response from 114.40 to 71.73 µs. Two one-reader burst trials
-roughly doubled p95 and warrant investigation.
+roughly doubled p95. [Lock tracing](runs/m6-18/results.md) found that
+reader holds overlapped most long-write service time. [CPU load and
+placement](runs/m6-19/results.md) showed losses concentrated in the
+first run. [Same-code controls](runs/m6-20/results.md) reproduced severe
+slowdowns against identical code. Report startup and sustained latency
+separately. The original outliers remain unattributed.
 
 ## Final comparison
 
