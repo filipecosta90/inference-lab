@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-20",
+  "experiment_id": "BLK-015",
+  "git_commit": "03a83504556d73b77cceffca54c756f33fef3e80",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/03a83504556d73b77cceffca54c756f33fef3e80",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-20/manifest.json",
+      "sha256": "b58f37fcb56ee1ee3ca25972494da9c414d0286d5c1090d6a9dd63124fb71ec2"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-20/results.md",
+      "sha256": "75aa640fda99ae674772cc3d49fdbd2fba0e82df02ba4480a098609c7e2184d7"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-20/samples.json.gz",
+      "sha256": "0916fc1b27c41e8f99cd79379cf30ee193406b44061361eec863f34d2fe36d4c"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners burst earlier lazy first losses. Against identical code, 2/20 lazy and 7/20 eager first arms at least 1.5x slower with two CPU competitors. LEEL 11/20 first-pair lazy losses versus 0/20 later reversed. Separate startup from sustained use.",
+  "schema_version": 1,
+  "author": "codex"
+}
