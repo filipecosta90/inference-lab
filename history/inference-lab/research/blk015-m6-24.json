@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-24",
+  "experiment_id": "BLK-015",
+  "git_commit": "a874e13e50333a2be2c0f9231b295e2ef33902f7",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/a874e13e50333a2be2c0f9231b295e2ef33902f7",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-24/manifest.json",
+      "sha256": "9c24607deb58c6faa3eaaf18a84e7c1bf65dca654d48d03cbc56a401381bf295"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-24/results.md",
+      "sha256": "7db244ff955e62df83dbec0f1cd5a348f7de63c3ad5d49a360329210704b78d2"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-24/samples.json.gz",
+      "sha256": "b61db1ea961d65a6fcb22830b007700aa6dd1d7958126738352b92e451343d3b"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners immutable hash chain and hybrid. Retained first-block miss rates within 1% in miss-4. Long mixed-depth writer p95 91.21 to 38.56 us using chain but reader rate fell 19.8%. Long insertions improved both. Neither passed all controls.",
+  "schema_version": 1,
+  "author": "codex"
+}
