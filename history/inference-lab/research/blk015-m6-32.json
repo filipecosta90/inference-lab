@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-32",
+  "experiment_id": "BLK-015",
+  "git_commit": "9782f5516bbf17f73e2fef20f75ec3fd70e7ed04",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/9782f5516bbf17f73e2fef20f75ec3fd70e7ed04",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-32/manifest.json",
+      "sha256": "7870466ec2a8870d8644ed6f4ea908766434a9dbac28727046559db0539d459a"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-32/results.md",
+      "sha256": "84da7936b12b564aefc7d517eb65a935a0db0dbba9cf5efbf860216a90d25f2d"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-32/samples.json.gz",
+      "sha256": "6088873022aa61df8dd9cfbc5e4d6b76a9ddbd9872c4c60f4f1f9290f6126595"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners inline push buffer through 576 tokens. Eliminated short hit allocations. Sparse 64 matches gained 19.2% vs fixed but sparse full 512 matches lost 26.1% in 12 of 12 pairs. Long mixed reads near parity with Vec fallback. Reject inline storage. Try scalar first two hashes with deferred Vec allocation.",
+  "schema_version": 1,
+  "author": "codex"
+}
