@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-16",
+  "experiment_id": "BLK-015",
+  "git_commit": "22b96be65eacacd06e0f09ae75e3ad3be373e7a2",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/22b96be65eacacd06e0f09ae75e3ad3be373e7a2",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-16/manifest.json",
+      "sha256": "e7e80d5b79d5f3824d59506422496499ec4d5ae16bb805bcd8de4940ab17e968"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-16/results.md",
+      "sha256": "a2680bba24f2dd7008fbbaa861d4d98bd3b62b389e10bb9a2738671b30218604"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-16/samples.json.gz",
+      "sha256": "2b42101a427dd3bf6594120d9f748d35263be684b314f7d561a78172d1b5f5f0"
+    }
+  ],
+  "text": "Apple M6 CPU owner index lazy hashing writer contention. Variable delays improved deep single-reader median writes from 21.79 to 15.47 us. Fixed 100 and 150 us writer periods regressed. Use open-loop writer arrivals before promotion.",
+  "schema_version": 1,
+  "author": "codex"
+}
