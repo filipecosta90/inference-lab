@@ -1,0 +1,6512 @@
+{
+  "burst-equal-4+0": {
+    "trials": [
+      {
+        "seed": 3,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 86.1328125,
+            "response_p50_us": 73.208,
+            "response_p95_us": 269.458,
+            "response_p99_us": 321.083,
+            "service_p95_us": 92.541,
+            "reads_per_s": 103557.0583608388
+          },
+          "sustained": {
+            "queued_pct": 85.25390625,
+            "response_p50_us": 77.416,
+            "response_p95_us": 261.291,
+            "response_p99_us": 375.833,
+            "service_p95_us": 91.875,
+            "reads_per_s": 101477.37180226043
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 79.1015625,
+            "response_p50_us": 37.875,
+            "response_p95_us": 99.541,
+            "response_p99_us": 135.333,
+            "service_p95_us": 70.916,
+            "reads_per_s": 327413.2155880652
+          },
+          "sustained": {
+            "queued_pct": 80.56640625,
+            "response_p50_us": 39.291,
+            "response_p95_us": 89.041,
+            "response_p99_us": 126.083,
+            "service_p95_us": 70.375,
+            "reads_per_s": 328178.5077300026
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 4.8828125,
+            "response_p50_us": 2.166,
+            "response_p95_us": 10.583,
+            "response_p99_us": 15.333,
+            "service_p95_us": 10.208,
+            "reads_per_s": 354785.77707657695
+          },
+          "sustained": {
+            "queued_pct": 4.78515625,
+            "response_p50_us": 2.166,
+            "response_p95_us": 10.75,
+            "response_p99_us": 17.291,
+            "service_p95_us": 9.666,
+            "reads_per_s": 354836.07633683854
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 3.125,
+            "response_p50_us": 1.75,
+            "response_p95_us": 5.291,
+            "response_p99_us": 14.625,
+            "service_p95_us": 4.208,
+            "reads_per_s": 365560.57564758573
+          },
+          "sustained": {
+            "queued_pct": 3.80859375,
+            "response_p50_us": 1.791,
+            "response_p95_us": 7.541,
+            "response_p99_us": 17.166,
+            "service_p95_us": 4.208,
+            "reads_per_s": 359263.6806360102
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 78.90625,
+            "response_p50_us": 38.083,
+            "response_p95_us": 95.291,
+            "response_p99_us": 150.041,
+            "service_p95_us": 68.0,
+            "reads_per_s": 327232.5666076545
+          },
+          "sustained": {
+            "queued_pct": 79.39453125,
+            "response_p50_us": 37.833,
+            "response_p95_us": 88.208,
+            "response_p99_us": 131.083,
+            "service_p95_us": 70.583,
+            "reads_per_s": 330679.0254728502
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 87.109375,
+            "response_p50_us": 73.167,
+            "response_p95_us": 240.834,
+            "response_p99_us": 334.834,
+            "service_p95_us": 89.75,
+            "reads_per_s": 103994.89173049353
+          },
+          "sustained": {
+            "queued_pct": 85.302734375,
+            "response_p50_us": 73.75,
+            "response_p95_us": 233.292,
+            "response_p99_us": 318.167,
+            "service_p95_us": 90.5,
+            "reads_per_s": 103775.78607649273
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 2.1484375,
+            "response_p50_us": 1.667,
+            "response_p95_us": 4.75,
+            "response_p99_us": 14.834,
+            "service_p95_us": 2.709,
+            "reads_per_s": 361274.11755955295
+          },
+          "sustained": {
+            "queued_pct": 3.857421875,
+            "response_p50_us": 1.709,
+            "response_p95_us": 6.917,
+            "response_p99_us": 47.209,
+            "service_p95_us": 3.25,
+            "reads_per_s": 360371.07807007636
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 84.5703125,
+            "response_p50_us": 76.709,
+            "response_p95_us": 296.042,
+            "response_p99_us": 373.75,
+            "service_p95_us": 89.334,
+            "reads_per_s": 100162.45503561094
+          },
+          "sustained": {
+            "queued_pct": 84.912109375,
+            "response_p50_us": 74.125,
+            "response_p95_us": 279.584,
+            "response_p99_us": 395.584,
+            "service_p95_us": 90.167,
+            "reads_per_s": 101331.10167635078
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 78.7109375,
+            "response_p50_us": 38.5,
+            "response_p95_us": 103.25,
+            "response_p99_us": 165.25,
+            "service_p95_us": 67.542,
+            "reads_per_s": 327541.18153352715
+          },
+          "sustained": {
+            "queued_pct": 78.90625,
+            "response_p50_us": 37.833,
+            "response_p95_us": 90.792,
+            "response_p99_us": 141.125,
+            "service_p95_us": 69.375,
+            "reads_per_s": 327960.4882309437
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 85.546875,
+            "response_p50_us": 67.666,
+            "response_p95_us": 194.75,
+            "response_p99_us": 388.75,
+            "service_p95_us": 89.292,
+            "reads_per_s": 105085.11211497363
+          },
+          "sustained": {
+            "queued_pct": 84.912109375,
+            "response_p50_us": 71.125,
+            "response_p95_us": 221.416,
+            "response_p99_us": 314.041,
+            "service_p95_us": 90.375,
+            "reads_per_s": 104038.56798810254
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 6.25,
+            "response_p50_us": 2.125,
+            "response_p95_us": 12.625,
+            "response_p99_us": 17.792,
+            "service_p95_us": 12.583,
+            "reads_per_s": 361050.0040863108
+          },
+          "sustained": {
+            "queued_pct": 4.931640625,
+            "response_p50_us": 2.167,
+            "response_p95_us": 10.875,
+            "response_p99_us": 16.75,
+            "service_p95_us": 10.083,
+            "reads_per_s": 358646.9852228782
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 78.3203125,
+            "response_p50_us": 34.958,
+            "response_p95_us": 84.833,
+            "response_p99_us": 109.208,
+            "service_p95_us": 69.542,
+            "reads_per_s": 326917.58160711057
+          },
+          "sustained": {
+            "queued_pct": 79.052734375,
+            "response_p50_us": 37.792,
+            "response_p95_us": 89.625,
+            "response_p99_us": 132.792,
+            "service_p95_us": 69.208,
+            "reads_per_s": 325357.8422296895
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 82.8125,
+            "response_p50_us": 42.417,
+            "response_p95_us": 108.042,
+            "response_p99_us": 142.834,
+            "service_p95_us": 73.084,
+            "reads_per_s": 326940.3712172858
+          },
+          "sustained": {
+            "queued_pct": 80.2734375,
+            "response_p50_us": 39.25,
+            "response_p95_us": 89.584,
+            "response_p99_us": 135.084,
+            "service_p95_us": 70.25,
+            "reads_per_s": 328103.70502237405
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 2.34375,
+            "response_p50_us": 1.667,
+            "response_p95_us": 4.167,
+            "response_p99_us": 13.042,
+            "service_p95_us": 3.542,
+            "reads_per_s": 362813.2431589073
+          },
+          "sustained": {
+            "queued_pct": 2.587890625,
+            "response_p50_us": 1.667,
+            "response_p95_us": 5.5,
+            "response_p99_us": 14.625,
+            "service_p95_us": 3.542,
+            "reads_per_s": 362846.0300572774
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 84.1796875,
+            "response_p50_us": 61.917,
+            "response_p95_us": 255.0,
+            "response_p99_us": 357.375,
+            "service_p95_us": 90.459,
+            "reads_per_s": 102702.11537710551
+          },
+          "sustained": {
+            "queued_pct": 84.66796875,
+            "response_p50_us": 71.917,
+            "response_p95_us": 260.0,
+            "response_p99_us": 367.875,
+            "service_p95_us": 90.5,
+            "reads_per_s": 102465.31059543526
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 79.8828125,
+            "response_p50_us": 40.416,
+            "response_p95_us": 90.875,
+            "response_p99_us": 160.25,
+            "service_p95_us": 66.583,
+            "reads_per_s": 326082.4686026202
+          },
+          "sustained": {
+            "queued_pct": 80.029296875,
+            "response_p50_us": 39.75,
+            "response_p95_us": 95.125,
+            "response_p99_us": 128.708,
+            "service_p95_us": 70.166,
+            "reads_per_s": 327111.5323702559
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 84.375,
+            "response_p50_us": 68.459,
+            "response_p95_us": 308.5,
+            "response_p99_us": 389.209,
+            "service_p95_us": 90.334,
+            "reads_per_s": 102253.5672460867
+          },
+          "sustained": {
+            "queued_pct": 84.86328125,
+            "response_p50_us": 68.0,
+            "response_p95_us": 252.417,
+            "response_p99_us": 346.875,
+            "service_p95_us": 89.083,
+            "reads_per_s": 103848.15489200436
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 4.296875,
+            "response_p50_us": 2.167,
+            "response_p95_us": 9.709,
+            "response_p99_us": 16.917,
+            "service_p95_us": 9.459,
+            "reads_per_s": 360104.5734982188
+          },
+          "sustained": {
+            "queued_pct": 4.6875,
+            "response_p50_us": 2.167,
+            "response_p95_us": 11.042,
+            "response_p99_us": 17.334,
+            "service_p95_us": 9.875,
+            "reads_per_s": 359885.02153645846
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 78.125,
+            "response_p50_us": 34.291,
+            "response_p95_us": 81.833,
+            "response_p99_us": 108.75,
+            "service_p95_us": 69.916,
+            "reads_per_s": 331464.87419111014
+          },
+          "sustained": {
+            "queued_pct": 79.39453125,
+            "response_p50_us": 38.166,
+            "response_p95_us": 85.625,
+            "response_p99_us": 126.958,
+            "service_p95_us": 70.708,
+            "reads_per_s": 329449.19271497626
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 3.125,
+            "response_p50_us": 1.666,
+            "response_p95_us": 3.208,
+            "response_p99_us": 12.625,
+            "service_p95_us": 2.541,
+            "reads_per_s": 358468.6193725393
+          },
+          "sustained": {
+            "queued_pct": 2.783203125,
+            "response_p50_us": 1.666,
+            "response_p95_us": 5.458,
+            "response_p99_us": 16.041,
+            "service_p95_us": 3.0,
+            "reads_per_s": 364537.59521646483
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 85.3515625,
+            "response_p50_us": 77.458,
+            "response_p95_us": 276.458,
+            "response_p99_us": 354.333,
+            "service_p95_us": 90.5,
+            "reads_per_s": 101381.33901691678
+          },
+          "sustained": {
+            "queued_pct": 85.205078125,
+            "response_p50_us": 70.083,
+            "response_p95_us": 243.875,
+            "response_p99_us": 335.333,
+            "service_p95_us": 90.458,
+            "reads_per_s": 104279.29424476787
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 85.546875,
+            "response_p50_us": 66.833,
+            "response_p95_us": 236.125,
+            "response_p99_us": 281.833,
+            "service_p95_us": 88.5,
+            "reads_per_s": 104708.05757629663
+          },
+          "sustained": {
+            "queued_pct": 84.912109375,
+            "response_p50_us": 71.0,
+            "response_p95_us": 253.333,
+            "response_p99_us": 335.5,
+            "service_p95_us": 90.375,
+            "reads_per_s": 102892.90857122972
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 79.6875,
+            "response_p50_us": 38.333,
+            "response_p95_us": 84.625,
+            "response_p99_us": 143.875,
+            "service_p95_us": 66.458,
+            "reads_per_s": 328977.5421343866
+          },
+          "sustained": {
+            "queued_pct": 79.00390625,
+            "response_p50_us": 36.292,
+            "response_p95_us": 90.667,
+            "response_p99_us": 140.875,
+            "service_p95_us": 68.958,
+            "reads_per_s": 324837.804996519
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 2.9296875,
+            "response_p50_us": 1.625,
+            "response_p95_us": 6.0,
+            "response_p99_us": 14.417,
+            "service_p95_us": 5.042,
+            "reads_per_s": 355204.9346105538
+          },
+          "sustained": {
+            "queued_pct": 3.857421875,
+            "response_p50_us": 1.708,
+            "response_p95_us": 8.833,
+            "response_p99_us": 20.167,
+            "service_p95_us": 4.375,
+            "reads_per_s": 361641.84716320666
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 3.90625,
+            "response_p50_us": 2.167,
+            "response_p95_us": 9.875,
+            "response_p99_us": 14.167,
+            "service_p95_us": 9.875,
+            "reads_per_s": 356903.2534003496
+          },
+          "sustained": {
+            "queued_pct": 4.931640625,
+            "response_p50_us": 2.167,
+            "response_p95_us": 10.75,
+            "response_p99_us": 16.917,
+            "service_p95_us": 9.875,
+            "reads_per_s": 359779.6741311526
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 78.515625,
+            "response_p50_us": 38.208,
+            "response_p95_us": 100.541,
+            "response_p99_us": 145.416,
+            "service_p95_us": 66.041,
+            "reads_per_s": 330471.731889271
+          },
+          "sustained": {
+            "queued_pct": 78.857421875,
+            "response_p50_us": 37.833,
+            "response_p95_us": 83.625,
+            "response_p99_us": 107.75,
+            "service_p95_us": 70.916,
+            "reads_per_s": 325236.25164812093
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 84.9609375,
+            "response_p50_us": 71.708,
+            "response_p95_us": 275.583,
+            "response_p99_us": 405.25,
+            "service_p95_us": 88.625,
+            "reads_per_s": 101734.8380367623
+          },
+          "sustained": {
+            "queued_pct": 85.44921875,
+            "response_p50_us": 70.042,
+            "response_p95_us": 248.25,
+            "response_p99_us": 341.708,
+            "service_p95_us": 89.334,
+            "reads_per_s": 103706.73867223303
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 5.6640625,
+            "response_p50_us": 2.209,
+            "response_p95_us": 11.375,
+            "response_p99_us": 16.375,
+            "service_p95_us": 11.167,
+            "reads_per_s": 361396.3623851743
+          },
+          "sustained": {
+            "queued_pct": 4.296875,
+            "response_p50_us": 2.167,
+            "response_p95_us": 9.959,
+            "response_p99_us": 15.667,
+            "service_p95_us": 9.5,
+            "reads_per_s": 359346.9730640206
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 85.9375,
+            "response_p50_us": 76.042,
+            "response_p95_us": 243.083,
+            "response_p99_us": 345.125,
+            "service_p95_us": 90.541,
+            "reads_per_s": 103758.580814702
+          },
+          "sustained": {
+            "queued_pct": 85.107421875,
+            "response_p50_us": 70.042,
+            "response_p95_us": 257.417,
+            "response_p99_us": 354.958,
+            "service_p95_us": 90.5,
+            "reads_per_s": 103203.30353753698
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 80.078125,
+            "response_p50_us": 38.959,
+            "response_p95_us": 99.709,
+            "response_p99_us": 164.125,
+            "service_p95_us": 74.667,
+            "reads_per_s": 328585.598066656
+          },
+          "sustained": {
+            "queued_pct": 80.810546875,
+            "response_p50_us": 40.042,
+            "response_p95_us": 93.042,
+            "response_p99_us": 132.25,
+            "service_p95_us": 73.834,
+            "reads_per_s": 328618.7522124832
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 78.7109375,
+            "response_p50_us": 37.375,
+            "response_p95_us": 83.667,
+            "response_p99_us": 148.292,
+            "service_p95_us": 69.167,
+            "reads_per_s": 327687.5057501546
+          },
+          "sustained": {
+            "queued_pct": 78.7109375,
+            "response_p50_us": 36.125,
+            "response_p95_us": 86.708,
+            "response_p99_us": 117.458,
+            "service_p95_us": 67.625,
+            "reads_per_s": 328598.9988447974
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 85.546875,
+            "response_p50_us": 68.292,
+            "response_p95_us": 220.833,
+            "response_p99_us": 274.625,
+            "service_p95_us": 88.125,
+            "reads_per_s": 105006.92182402022
+          },
+          "sustained": {
+            "queued_pct": 85.009765625,
+            "response_p50_us": 69.458,
+            "response_p95_us": 237.125,
+            "response_p99_us": 341.875,
+            "service_p95_us": 91.292,
+            "reads_per_s": 103673.10844729532
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 2.734375,
+            "response_p50_us": 2.042,
+            "response_p95_us": 9.417,
+            "response_p99_us": 14.792,
+            "service_p95_us": 9.417,
+            "reads_per_s": 361707.6782743055
+          },
+          "sustained": {
+            "queued_pct": 4.39453125,
+            "response_p50_us": 2.042,
+            "response_p95_us": 10.125,
+            "response_p99_us": 19.875,
+            "service_p95_us": 8.709,
+            "reads_per_s": 359188.53955415374
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 83.984375,
+            "response_p50_us": 64.708,
+            "response_p95_us": 247.041,
+            "response_p99_us": 337.458,
+            "service_p95_us": 92.041,
+            "reads_per_s": 104024.06679555569
+          },
+          "sustained": {
+            "queued_pct": 85.25390625,
+            "response_p50_us": 71.458,
+            "response_p95_us": 241.458,
+            "response_p99_us": 317.791,
+            "service_p95_us": 89.875,
+            "reads_per_s": 103392.43946892755
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 3.125,
+            "response_p50_us": 1.708,
+            "response_p95_us": 4.542,
+            "response_p99_us": 13.333,
+            "service_p95_us": 3.25,
+            "reads_per_s": 366004.2492929215
+          },
+          "sustained": {
+            "queued_pct": 3.61328125,
+            "response_p50_us": 1.75,
+            "response_p95_us": 8.208,
+            "response_p99_us": 17.083,
+            "service_p95_us": 5.083,
+            "reads_per_s": 359598.2903116563
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 79.4921875,
+            "response_p50_us": 38.292,
+            "response_p95_us": 101.083,
+            "response_p99_us": 125.25,
+            "service_p95_us": 63.167,
+            "reads_per_s": 327209.6751721394
+          },
+          "sustained": {
+            "queued_pct": 78.90625,
+            "response_p50_us": 36.583,
+            "response_p95_us": 86.375,
+            "response_p99_us": 120.208,
+            "service_p95_us": 68.292,
+            "reads_per_s": 328372.87903288176
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 85.44921875,
+        "L": 79.00390625,
+        "S": 3.125
+      },
+      "response_p50_us": {
+        "E": 70.0835,
+        "L": 38.25,
+        "S": 1.896
+      },
+      "response_p95_us": {
+        "E": 251.0205,
+        "L": 97.416,
+        "S": 7.7085,
+        "EL": {
+          "ratio": 2.6732164425094487,
+          "bounds": [
+            2.3601932581773752,
+            3.378319259956253
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 12.14276687763713,
+          "bounds": [
+            8.765626373626374,
+            25.509039900249373
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 349.72900000000004,
+        "L": 144.6455,
+        "S": 14.7085
+      },
+      "service_p95_us": {
+        "E": 90.042,
+        "L": 68.5835,
+        "S": 7.2295
+      },
+      "reads_per_s": {
+        "E": 103657.8195877704,
+        "L": 327477.1985607962,
+        "S": 361162.0608229319,
+        "EL": {
+          "ratio": 3.1642489514550025,
+          "bounds": [
+            3.1206276696627864,
+            3.2694860553755456
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.1034036651614527,
+          "bounds": [
+            1.0799811873771243,
+            1.117127734067758
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 85.05859375,
+        "L": 79.2236328125,
+        "S": 4.0771484375
+      },
+      "response_p50_us": {
+        "E": 71.0625,
+        "L": 37.833,
+        "S": 1.9164999999999999
+      },
+      "response_p95_us": {
+        "E": 250.33350000000002,
+        "L": 89.3125,
+        "S": 9.396,
+        "EL": {
+          "ratio": 2.794782673965546,
+          "bounds": [
+            2.6447941229820424,
+            2.968609865470852
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 9.803540144616704,
+          "bounds": [
+            8.241379310344827,
+            15.687980945401245
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 341.79150000000004,
+        "L": 129.8955,
+        "S": 17.124499999999998
+      },
+      "service_p95_us": {
+        "E": 90.4165,
+        "L": 70.208,
+        "S": 6.896
+      },
+      "reads_per_s": {
+        "E": 103532.77395811144,
+        "L": 328141.10637618834,
+        "S": 359688.98222140444,
+        "EL": {
+          "ratio": 3.1727768575196387,
+          "bounds": [
+            3.1361149315092804,
+            3.234006773150311
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.0995076216719568,
+          "bounds": [
+            1.0864422989099043,
+            1.1065062634159963
+          ],
+          "wins": 12
+        }
+      }
+    }
+  },
+  "burst-idle-0+0": {
+    "trials": [
+      {
+        "seed": 5,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.167
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.292,
+            "response_p99_us": 0.625,
+            "service_p95_us": 0.291
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.292,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.292,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.333,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.09765625,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.25,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.208,
+            "service_p95_us": 0.166
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 0.166,
+            "response_p99_us": 0.166,
+            "service_p95_us": 0.166
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.167,
+            "service_p95_us": 0.167
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 0.167,
+            "response_p99_us": 0.209,
+            "service_p95_us": 0.167
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 0.0,
+        "L": 0.0,
+        "S": 0.0
+      },
+      "response_p50_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167
+      },
+      "response_p95_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167,
+        "EL": {
+          "ratio": 1.0,
+          "bounds": [
+            0.9940119760479041,
+            1.0060240963855422
+          ],
+          "wins": 3
+        },
+        "LS": {
+          "ratio": 1.0,
+          "bounds": [
+            0.9940119760479041,
+            1.0060240963855422
+          ],
+          "wins": 3
+        }
+      },
+      "response_p99_us": {
+        "E": 0.208,
+        "L": 0.208,
+        "S": 0.1875
+      },
+      "service_p95_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 0.0,
+        "L": 0.0,
+        "S": 0.0
+      },
+      "response_p50_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167
+      },
+      "response_p95_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167,
+        "EL": {
+          "ratio": 1.0,
+          "bounds": [
+            0.9940119760479041,
+            1.0060240963855422
+          ],
+          "wins": 3
+        },
+        "LS": {
+          "ratio": 1.0,
+          "bounds": [
+            0.9940119760479041,
+            1.0060240963855422
+          ],
+          "wins": 3
+        }
+      },
+      "response_p99_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167
+      },
+      "service_p95_us": {
+        "E": 0.167,
+        "L": 0.167,
+        "S": 0.167
+      }
+    }
+  },
+  "burst-equal-1+2": {
+    "trials": [
+      {
+        "seed": 2,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 56.640625,
+            "response_p50_us": 15.25,
+            "response_p95_us": 39.75,
+            "response_p99_us": 55.834,
+            "service_p95_us": 37.667,
+            "reads_per_s": 84848.57361150777
+          },
+          "sustained": {
+            "queued_pct": 49.21875,
+            "response_p50_us": 12.417,
+            "response_p95_us": 36.167,
+            "response_p99_us": 39.834,
+            "service_p95_us": 36.083,
+            "reads_per_s": 84775.67031610858
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.542,
+            "response_p95_us": 1.625,
+            "response_p99_us": 2.083,
+            "service_p95_us": 1.625,
+            "reads_per_s": 93178.02516946997
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.5,
+            "response_p95_us": 1.708,
+            "response_p99_us": 2.292,
+            "service_p95_us": 1.708,
+            "reads_per_s": 93608.60777706231
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 63.28125,
+            "response_p50_us": 18.875,
+            "response_p95_us": 41.291,
+            "response_p99_us": 56.375,
+            "service_p95_us": 39.0,
+            "reads_per_s": 28706.781156018566
+          },
+          "sustained": {
+            "queued_pct": 61.767578125,
+            "response_p50_us": 18.166,
+            "response_p95_us": 39.541,
+            "response_p99_us": 45.833,
+            "service_p95_us": 38.375,
+            "reads_per_s": 28747.25189554115
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 77.1484375,
+            "response_p50_us": 37.25,
+            "response_p95_us": 77.417,
+            "response_p99_us": 89.459,
+            "service_p95_us": 74.667,
+            "reads_per_s": 28625.437516006685
+          },
+          "sustained": {
+            "queued_pct": 70.1171875,
+            "response_p50_us": 27.375,
+            "response_p95_us": 74.792,
+            "response_p99_us": 88.917,
+            "service_p95_us": 65.167,
+            "reads_per_s": 28650.600791819994
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.25,
+            "response_p95_us": 2.25,
+            "response_p99_us": 2.416,
+            "service_p95_us": 2.25,
+            "reads_per_s": 93100.4520292501
+          },
+          "sustained": {
+            "queued_pct": 1.5625,
+            "response_p50_us": 0.541,
+            "response_p95_us": 2.291,
+            "response_p99_us": 18.208,
+            "service_p95_us": 2.25,
+            "reads_per_s": 91828.35773068329
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 51.953125,
+            "response_p50_us": 13.416,
+            "response_p95_us": 40.041,
+            "response_p99_us": 62.583,
+            "service_p95_us": 37.375,
+            "reads_per_s": 85069.97200401488
+          },
+          "sustained": {
+            "queued_pct": 49.21875,
+            "response_p50_us": 12.25,
+            "response_p95_us": 36.125,
+            "response_p99_us": 39.708,
+            "service_p95_us": 35.958,
+            "reads_per_s": 84903.99041918507
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.291,
+            "response_p95_us": 1.916,
+            "response_p99_us": 2.208,
+            "service_p95_us": 1.916,
+            "reads_per_s": 93355.58874344784
+          },
+          "sustained": {
+            "queued_pct": 0.537109375,
+            "response_p50_us": 0.541,
+            "response_p95_us": 1.875,
+            "response_p99_us": 2.791,
+            "service_p95_us": 1.833,
+            "reads_per_s": 93772.43141885063
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 62.5,
+            "response_p50_us": 18.792,
+            "response_p95_us": 42.917,
+            "response_p99_us": 63.834,
+            "service_p95_us": 38.542,
+            "reads_per_s": 28804.290602880043
+          },
+          "sustained": {
+            "queued_pct": 61.279296875,
+            "response_p50_us": 18.625,
+            "response_p95_us": 41.625,
+            "response_p99_us": 52.042,
+            "service_p95_us": 39.75,
+            "reads_per_s": 28752.45097797448
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 48.6328125,
+            "response_p50_us": 12.5,
+            "response_p95_us": 36.709,
+            "response_p99_us": 39.542,
+            "service_p95_us": 35.875,
+            "reads_per_s": 84813.92934328355
+          },
+          "sustained": {
+            "queued_pct": 49.755859375,
+            "response_p50_us": 12.375,
+            "response_p95_us": 37.209,
+            "response_p99_us": 40.834,
+            "service_p95_us": 36.5,
+            "reads_per_s": 84647.61086317517
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 50.0,
+            "response_p50_us": 12.333,
+            "response_p95_us": 36.291,
+            "response_p99_us": 45.666,
+            "service_p95_us": 35.958,
+            "reads_per_s": 84814.27703872904
+          },
+          "sustained": {
+            "queued_pct": 48.73046875,
+            "response_p50_us": 12.0,
+            "response_p95_us": 35.541,
+            "response_p99_us": 39.291,
+            "service_p95_us": 35.416,
+            "reads_per_s": 84583.66600353476
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 60.9375,
+            "response_p50_us": 18.583,
+            "response_p95_us": 39.125,
+            "response_p99_us": 45.375,
+            "service_p95_us": 38.875,
+            "reads_per_s": 28768.37253103732
+          },
+          "sustained": {
+            "queued_pct": 61.572265625,
+            "response_p50_us": 18.0,
+            "response_p95_us": 39.666,
+            "response_p99_us": 46.75,
+            "service_p95_us": 38.833,
+            "reads_per_s": 28742.526619566783
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.78125,
+            "response_p50_us": 0.834,
+            "response_p95_us": 2.334,
+            "response_p99_us": 5.959,
+            "service_p95_us": 2.334,
+            "reads_per_s": 95017.72062915556
+          },
+          "sustained": {
+            "queued_pct": 1.26953125,
+            "response_p50_us": 0.834,
+            "response_p95_us": 2.375,
+            "response_p99_us": 15.042,
+            "service_p95_us": 2.334,
+            "reads_per_s": 93442.68714000158
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 60.546875,
+            "response_p50_us": 18.042,
+            "response_p95_us": 41.459,
+            "response_p99_us": 57.25,
+            "service_p95_us": 39.0,
+            "reads_per_s": 28742.094338656214
+          },
+          "sustained": {
+            "queued_pct": 61.23046875,
+            "response_p50_us": 18.459,
+            "response_p95_us": 40.917,
+            "response_p99_us": 53.0,
+            "service_p95_us": 39.209,
+            "reads_per_s": 28738.269844834827
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 47.265625,
+            "response_p50_us": 11.875,
+            "response_p95_us": 36.833,
+            "response_p99_us": 40.25,
+            "service_p95_us": 36.667,
+            "reads_per_s": 84626.73006978554
+          },
+          "sustained": {
+            "queued_pct": 48.92578125,
+            "response_p50_us": 12.292,
+            "response_p95_us": 36.042,
+            "response_p99_us": 40.167,
+            "service_p95_us": 35.792,
+            "reads_per_s": 84607.84882212734
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.708,
+            "response_p95_us": 1.708,
+            "response_p99_us": 2.166,
+            "service_p95_us": 1.708,
+            "reads_per_s": 93535.96203884964
+          },
+          "sustained": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.708,
+            "response_p95_us": 1.708,
+            "response_p99_us": 2.25,
+            "service_p95_us": 1.666,
+            "reads_per_s": 94369.84808598006
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 1.171875,
+            "response_p50_us": 0.542,
+            "response_p95_us": 2.375,
+            "response_p99_us": 11.375,
+            "service_p95_us": 2.334,
+            "reads_per_s": 90883.05865010798
+          },
+          "sustained": {
+            "queued_pct": 0.9765625,
+            "response_p50_us": 0.667,
+            "response_p95_us": 2.334,
+            "response_p99_us": 14.792,
+            "service_p95_us": 2.334,
+            "reads_per_s": 93099.75669204308
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 49.8046875,
+            "response_p50_us": 12.959,
+            "response_p95_us": 36.25,
+            "response_p99_us": 39.959,
+            "service_p95_us": 36.125,
+            "reads_per_s": 85224.31786467698
+          },
+          "sustained": {
+            "queued_pct": 49.365234375,
+            "response_p50_us": 12.625,
+            "response_p95_us": 36.334,
+            "response_p99_us": 40.25,
+            "service_p95_us": 35.917,
+            "reads_per_s": 85106.03692338713
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 61.71875,
+            "response_p50_us": 18.208,
+            "response_p95_us": 41.958,
+            "response_p99_us": 46.875,
+            "service_p95_us": 39.25,
+            "reads_per_s": 28781.234073798827
+          },
+          "sustained": {
+            "queued_pct": 61.572265625,
+            "response_p50_us": 18.291,
+            "response_p95_us": 40.375,
+            "response_p99_us": 50.25,
+            "service_p95_us": 39.0,
+            "reads_per_s": 28759.142339182494
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 78.90625,
+            "response_p50_us": 37.583,
+            "response_p95_us": 81.458,
+            "response_p99_us": 94.417,
+            "service_p95_us": 74.292,
+            "reads_per_s": 28667.661089974506
+          },
+          "sustained": {
+            "queued_pct": 65.13671875,
+            "response_p50_us": 21.958,
+            "response_p95_us": 62.792,
+            "response_p99_us": 83.5,
+            "service_p95_us": 43.5,
+            "reads_per_s": 28724.384839365397
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 46.2890625,
+            "response_p50_us": 11.542,
+            "response_p95_us": 36.084,
+            "response_p99_us": 39.709,
+            "service_p95_us": 35.917,
+            "reads_per_s": 84592.10516225126
+          },
+          "sustained": {
+            "queued_pct": 47.998046875,
+            "response_p50_us": 11.625,
+            "response_p95_us": 36.25,
+            "response_p99_us": 39.709,
+            "service_p95_us": 35.459,
+            "reads_per_s": 84688.5751347664
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 0.584,
+            "response_p95_us": 2.292,
+            "response_p99_us": 2.542,
+            "service_p95_us": 2.292,
+            "reads_per_s": 93191.10778376531
+          },
+          "sustained": {
+            "queued_pct": 1.3671875,
+            "response_p50_us": 0.542,
+            "response_p95_us": 2.584,
+            "response_p99_us": 13.959,
+            "service_p95_us": 2.375,
+            "reads_per_s": 92290.03797842491
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 77.5390625,
+            "response_p50_us": 36.083,
+            "response_p95_us": 80.041,
+            "response_p99_us": 102.416,
+            "service_p95_us": 73.166,
+            "reads_per_s": 28622.994000292667
+          },
+          "sustained": {
+            "queued_pct": 77.5390625,
+            "response_p50_us": 35.708,
+            "response_p95_us": 81.833,
+            "response_p99_us": 102.083,
+            "service_p95_us": 72.041,
+            "reads_per_s": 28678.08163026018
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.416,
+            "response_p95_us": 1.666,
+            "response_p99_us": 2.166,
+            "service_p95_us": 1.666,
+            "reads_per_s": 95007.85567523616
+          },
+          "sustained": {
+            "queued_pct": 0.29296875,
+            "response_p50_us": 0.458,
+            "response_p95_us": 1.833,
+            "response_p99_us": 2.625,
+            "service_p95_us": 1.833,
+            "reads_per_s": 93110.61248785864
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 52.734375,
+            "response_p50_us": 12.708,
+            "response_p95_us": 36.5,
+            "response_p99_us": 41.958,
+            "service_p95_us": 35.625,
+            "reads_per_s": 84663.37908751721
+          },
+          "sustained": {
+            "queued_pct": 48.92578125,
+            "response_p50_us": 12.167,
+            "response_p95_us": 36.083,
+            "response_p99_us": 39.625,
+            "service_p95_us": 35.792,
+            "reads_per_s": 84566.56150050805
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 0.25,
+            "response_p95_us": 2.208,
+            "response_p99_us": 3.0,
+            "service_p95_us": 2.208,
+            "reads_per_s": 92441.80027272576
+          },
+          "sustained": {
+            "queued_pct": 1.025390625,
+            "response_p50_us": 0.875,
+            "response_p95_us": 2.292,
+            "response_p99_us": 11.292,
+            "service_p95_us": 2.292,
+            "reads_per_s": 94500.76125260588
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 50.390625,
+            "response_p50_us": 12.542,
+            "response_p95_us": 36.875,
+            "response_p99_us": 44.5,
+            "service_p95_us": 36.334,
+            "reads_per_s": 84889.06007271564
+          },
+          "sustained": {
+            "queued_pct": 47.8515625,
+            "response_p50_us": 11.75,
+            "response_p95_us": 35.417,
+            "response_p99_us": 39.959,
+            "service_p95_us": 35.167,
+            "reads_per_s": 84754.99414786712
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 62.109375,
+            "response_p50_us": 18.417,
+            "response_p95_us": 42.292,
+            "response_p99_us": 71.625,
+            "service_p95_us": 39.375,
+            "reads_per_s": 28771.902830476418
+          },
+          "sustained": {
+            "queued_pct": 61.23046875,
+            "response_p50_us": 18.209,
+            "response_p95_us": 39.792,
+            "response_p99_us": 45.709,
+            "service_p95_us": 39.125,
+            "reads_per_s": 28755.631750682413
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 49.0234375,
+            "response_p50_us": 12.708,
+            "response_p95_us": 36.583,
+            "response_p99_us": 45.667,
+            "service_p95_us": 35.416,
+            "reads_per_s": 85012.83602118543
+          },
+          "sustained": {
+            "queued_pct": 47.900390625,
+            "response_p50_us": 12.167,
+            "response_p95_us": 36.625,
+            "response_p99_us": 39.708,
+            "service_p95_us": 36.5,
+            "reads_per_s": 84758.1991080269
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.7578125,
+            "response_p50_us": 0.75,
+            "response_p95_us": 2.333,
+            "response_p99_us": 626.792,
+            "service_p95_us": 2.292,
+            "reads_per_s": 93308.13603814904
+          },
+          "sustained": {
+            "queued_pct": 0.48828125,
+            "response_p50_us": 0.625,
+            "response_p95_us": 2.292,
+            "response_p99_us": 3.458,
+            "service_p95_us": 2.292,
+            "reads_per_s": 94369.93812660349
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 61.9140625,
+            "response_p50_us": 17.917,
+            "response_p95_us": 41.292,
+            "response_p99_us": 47.0,
+            "service_p95_us": 39.75,
+            "reads_per_s": 28747.67707457397
+          },
+          "sustained": {
+            "queued_pct": 62.451171875,
+            "response_p50_us": 18.25,
+            "response_p95_us": 40.667,
+            "response_p99_us": 50.75,
+            "service_p95_us": 39.292,
+            "reads_per_s": 28762.603685035483
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 3.515625,
+            "response_p50_us": 0.709,
+            "response_p95_us": 3.375,
+            "response_p99_us": 990.792,
+            "service_p95_us": 2.042,
+            "reads_per_s": 95504.30606723456
+          },
+          "sustained": {
+            "queued_pct": 0.29296875,
+            "response_p50_us": 0.584,
+            "response_p95_us": 1.917,
+            "response_p99_us": 2.5,
+            "service_p95_us": 1.917,
+            "reads_per_s": 94255.64572470669
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 59.375,
+            "response_p50_us": 18.417,
+            "response_p95_us": 40.667,
+            "response_p99_us": 46.583,
+            "service_p95_us": 39.583,
+            "reads_per_s": 28745.155694828078
+          },
+          "sustained": {
+            "queued_pct": 61.572265625,
+            "response_p50_us": 18.708,
+            "response_p95_us": 41.458,
+            "response_p99_us": 51.708,
+            "service_p95_us": 39.416,
+            "reads_per_s": 28741.47426177301
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 48.046875,
+            "response_p50_us": 12.667,
+            "response_p95_us": 36.542,
+            "response_p99_us": 40.0,
+            "service_p95_us": 36.292,
+            "reads_per_s": 84472.80846260191
+          },
+          "sustained": {
+            "queued_pct": 49.658203125,
+            "response_p50_us": 12.042,
+            "response_p95_us": 36.375,
+            "response_p99_us": 40.75,
+            "service_p95_us": 35.875,
+            "reads_per_s": 84353.93249854272
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 63.671875,
+            "response_p50_us": 19.0,
+            "response_p95_us": 50.833,
+            "response_p99_us": 61.083,
+            "service_p95_us": 46.875,
+            "reads_per_s": 84869.53636984703
+          },
+          "sustained": {
+            "queued_pct": 51.416015625,
+            "response_p50_us": 13.708,
+            "response_p95_us": 43.0,
+            "response_p99_us": 69.542,
+            "service_p95_us": 36.375,
+            "reads_per_s": 80675.37913888303
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 59.765625,
+            "response_p50_us": 17.458,
+            "response_p95_us": 39.208,
+            "response_p99_us": 51.083,
+            "service_p95_us": 38.042,
+            "reads_per_s": 28684.839338458918
+          },
+          "sustained": {
+            "queued_pct": 61.03515625,
+            "response_p50_us": 17.917,
+            "response_p95_us": 40.25,
+            "response_p99_us": 52.792,
+            "service_p95_us": 37.708,
+            "reads_per_s": 28690.122058843197
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 0.583,
+            "response_p95_us": 2.416,
+            "response_p99_us": 7.458,
+            "service_p95_us": 2.333,
+            "reads_per_s": 93745.57669179964
+          },
+          "sustained": {
+            "queued_pct": 1.66015625,
+            "response_p50_us": 0.666,
+            "response_p95_us": 2.416,
+            "response_p99_us": 53.541,
+            "service_p95_us": 2.333,
+            "reads_per_s": 93247.00857698669
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 62.01171875,
+        "L": 49.90234375,
+        "S": 0.390625
+      },
+      "response_p50_us": {
+        "E": 18.5,
+        "L": 12.6875,
+        "S": 0.5625
+      },
+      "response_p95_us": {
+        "E": 41.7085,
+        "L": 36.646,
+        "S": 2.271,
+        "EL": {
+          "ratio": 1.1378113427696572,
+          "bounds": [
+            1.0387672955974843,
+            2.192904109589041
+          ],
+          "wins": 11
+        },
+        "LS": {
+          "ratio": 17.248317028985504,
+          "bounds": [
+            15.263157894736842,
+            21.908763505402163
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 56.8125,
+        "L": 43.229,
+        "S": 2.771
+      },
+      "service_p95_us": {
+        "E": 39.3125,
+        "L": 36.2085,
+        "S": 2.229
+      },
+      "reads_per_s": {
+        "E": 28743.625016742146,
+        "L": 84831.42532511841,
+        "S": 93331.86239079843,
+        "EL": {
+          "ratio": 2.95324147903341,
+          "bounds": [
+            2.944348072644386,
+            2.96110714523744
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.1011815579511006,
+          "bounds": [
+            1.0889718910015078,
+            1.1221836016848061
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 61.572265625,
+        "L": 49.072265625,
+        "S": 0.7568359375
+      },
+      "response_p50_us": {
+        "E": 18.375,
+        "L": 12.2085,
+        "S": 0.6045
+      },
+      "response_p95_us": {
+        "E": 40.792,
+        "L": 36.2085,
+        "S": 2.2915,
+        "EL": {
+          "ratio": 1.1211046067143626,
+          "bounds": [
+            1.0932894627699283,
+            2.0703667820069205
+          ],
+          "wins": 11
+        },
+        "LS": {
+          "ratio": 16.888753568415336,
+          "bounds": [
+            14.964631578947367,
+            21.101873536299767
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 51.875,
+        "L": 39.8965,
+        "S": 7.375
+      },
+      "service_p95_us": {
+        "E": 39.2505,
+        "L": 35.896,
+        "S": 2.271
+      },
+      "reads_per_s": {
+        "E": 28742.000440669897,
+        "L": 84668.0929989708,
+        "S": 93525.64745853195,
+        "EL": {
+          "ratio": 2.9471209273697374,
+          "bounds": [
+            2.934920169030295,
+            2.9592689489712494
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.106267258388187,
+          "bounds": [
+            1.0897578313433915,
+            1.1173829474557695
+          ],
+          "wins": 12
+        }
+      }
+    }
+  },
+  "burst-deep-1+0": {
+    "trials": [
+      {
+        "seed": 2,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 66.40625,
+            "response_p50_us": 20.125,
+            "response_p95_us": 39.75,
+            "response_p99_us": 42.791,
+            "service_p95_us": 39.75,
+            "reads_per_s": 24915.93846243178
+          },
+          "sustained": {
+            "queued_pct": 65.673828125,
+            "response_p50_us": 20.083,
+            "response_p95_us": 39.708,
+            "response_p99_us": 59.416,
+            "service_p95_us": 39.125,
+            "reads_per_s": 24862.825998059117
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 54.4921875,
+            "response_p50_us": 14.417,
+            "response_p95_us": 28.875,
+            "response_p99_us": 35.834,
+            "service_p95_us": 28.75,
+            "reads_per_s": 34665.87094479539
+          },
+          "sustained": {
+            "queued_pct": 54.8828125,
+            "response_p50_us": 14.292,
+            "response_p95_us": 28.959,
+            "response_p99_us": 34.125,
+            "service_p95_us": 28.542,
+            "reads_per_s": 34617.70893439118
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.208,
+            "response_p95_us": 1.792,
+            "response_p99_us": 1.833,
+            "service_p95_us": 1.792,
+            "reads_per_s": 34956.345457928415
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.833,
+            "response_p99_us": 1.958,
+            "service_p95_us": 1.833,
+            "reads_per_s": 34944.342393769104
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 54.4921875,
+            "response_p50_us": 14.417,
+            "response_p95_us": 29.334,
+            "response_p99_us": 38.667,
+            "service_p95_us": 28.959,
+            "reads_per_s": 34653.433373789005
+          },
+          "sustained": {
+            "queued_pct": 54.345703125,
+            "response_p50_us": 14.0,
+            "response_p95_us": 28.667,
+            "response_p99_us": 31.709,
+            "service_p95_us": 28.542,
+            "reads_per_s": 34630.195582232984
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 66.40625,
+            "response_p50_us": 18.792,
+            "response_p95_us": 39.292,
+            "response_p99_us": 41.584,
+            "service_p95_us": 39.209,
+            "reads_per_s": 24935.470202971606
+          },
+          "sustained": {
+            "queued_pct": 65.380859375,
+            "response_p50_us": 19.709,
+            "response_p95_us": 39.292,
+            "response_p99_us": 42.959,
+            "service_p95_us": 39.084,
+            "reads_per_s": 24835.63346190481
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 2.167,
+            "response_p99_us": 2.292,
+            "service_p95_us": 2.167,
+            "reads_per_s": 35014.65860463754
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.208,
+            "response_p95_us": 2.208,
+            "response_p99_us": 2.25,
+            "service_p95_us": 2.208,
+            "reads_per_s": 35000.26151332235
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 65.8203125,
+            "response_p50_us": 19.917,
+            "response_p95_us": 39.208,
+            "response_p99_us": 40.875,
+            "service_p95_us": 39.167,
+            "reads_per_s": 24890.660555996496
+          },
+          "sustained": {
+            "queued_pct": 66.064453125,
+            "response_p50_us": 20.042,
+            "response_p95_us": 39.0,
+            "response_p99_us": 43.083,
+            "service_p95_us": 38.667,
+            "reads_per_s": 24859.354333082876
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 0.166,
+            "response_p95_us": 2.25,
+            "response_p99_us": 4.458,
+            "service_p95_us": 2.25,
+            "reads_per_s": 35093.22677692056
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.166,
+            "response_p95_us": 2.208,
+            "response_p99_us": 2.291,
+            "service_p95_us": 2.208,
+            "reads_per_s": 34981.1020992509
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 54.1015625,
+            "response_p50_us": 13.125,
+            "response_p95_us": 28.25,
+            "response_p99_us": 30.375,
+            "service_p95_us": 28.25,
+            "reads_per_s": 34831.39215805842
+          },
+          "sustained": {
+            "queued_pct": 54.19921875,
+            "response_p50_us": 14.167,
+            "response_p95_us": 28.75,
+            "response_p99_us": 31.917,
+            "service_p95_us": 28.625,
+            "reads_per_s": 34741.55021045127
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.708,
+            "response_p99_us": 2.833,
+            "service_p95_us": 1.708,
+            "reads_per_s": 35103.93233742423
+          },
+          "sustained": {
+            "queued_pct": 0.09765625,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.625,
+            "response_p99_us": 1.792,
+            "service_p95_us": 1.625,
+            "reads_per_s": 35091.124257465926
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 66.6015625,
+            "response_p50_us": 19.666,
+            "response_p95_us": 39.25,
+            "response_p99_us": 40.958,
+            "service_p95_us": 39.208,
+            "reads_per_s": 24910.936574160998
+          },
+          "sustained": {
+            "queued_pct": 66.357421875,
+            "response_p50_us": 19.666,
+            "response_p95_us": 39.291,
+            "response_p99_us": 41.625,
+            "service_p95_us": 39.25,
+            "reads_per_s": 24865.10242449398
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 54.4921875,
+            "response_p50_us": 13.666,
+            "response_p95_us": 28.583,
+            "response_p99_us": 31.791,
+            "service_p95_us": 28.541,
+            "reads_per_s": 34815.813030028796
+          },
+          "sustained": {
+            "queued_pct": 54.00390625,
+            "response_p50_us": 14.0,
+            "response_p95_us": 28.708,
+            "response_p99_us": 31.375,
+            "service_p95_us": 28.666,
+            "reads_per_s": 34720.02675653869
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.208,
+            "response_p95_us": 2.208,
+            "response_p99_us": 3.125,
+            "service_p95_us": 2.208,
+            "reads_per_s": 35034.5004879931
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.208,
+            "response_p95_us": 2.25,
+            "response_p99_us": 2.292,
+            "service_p95_us": 2.25,
+            "reads_per_s": 34980.461747075526
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 54.6875,
+            "response_p50_us": 14.5,
+            "response_p95_us": 28.792,
+            "response_p99_us": 32.083,
+            "service_p95_us": 28.667,
+            "reads_per_s": 34710.445715487156
+          },
+          "sustained": {
+            "queued_pct": 54.931640625,
+            "response_p50_us": 13.958,
+            "response_p95_us": 28.667,
+            "response_p99_us": 31.833,
+            "service_p95_us": 28.542,
+            "reads_per_s": 34728.62569916446
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 63.4765625,
+            "response_p50_us": 18.708,
+            "response_p95_us": 38.875,
+            "response_p99_us": 40.916,
+            "service_p95_us": 38.875,
+            "reads_per_s": 24895.233210584487
+          },
+          "sustained": {
+            "queued_pct": 66.11328125,
+            "response_p50_us": 19.916,
+            "response_p95_us": 39.875,
+            "response_p99_us": 50.166,
+            "service_p95_us": 39.458,
+            "reads_per_s": 24891.03361691795
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 54.8828125,
+            "response_p50_us": 14.042,
+            "response_p95_us": 28.875,
+            "response_p99_us": 30.875,
+            "service_p95_us": 28.875,
+            "reads_per_s": 34706.862116308956
+          },
+          "sustained": {
+            "queued_pct": 54.248046875,
+            "response_p50_us": 14.084,
+            "response_p95_us": 28.709,
+            "response_p99_us": 31.709,
+            "service_p95_us": 28.584,
+            "reads_per_s": 34692.721608609456
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.875,
+            "response_p99_us": 2.167,
+            "service_p95_us": 1.833,
+            "reads_per_s": 34971.3618521958
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.167,
+            "response_p95_us": 2.125,
+            "response_p99_us": 2.167,
+            "service_p95_us": 2.125,
+            "reads_per_s": 34967.24567028895
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 66.6015625,
+            "response_p50_us": 19.959,
+            "response_p95_us": 40.125,
+            "response_p99_us": 72.125,
+            "service_p95_us": 39.209,
+            "reads_per_s": 24853.24248101141
+          },
+          "sustained": {
+            "queued_pct": 65.966796875,
+            "response_p50_us": 19.459,
+            "response_p95_us": 38.709,
+            "response_p99_us": 42.0,
+            "service_p95_us": 38.625,
+            "reads_per_s": 24863.159847852305
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 2.209,
+            "response_p99_us": 2.625,
+            "service_p95_us": 2.209,
+            "reads_per_s": 35035.7842227442
+          },
+          "sustained": {
+            "queued_pct": 0.09765625,
+            "response_p50_us": 0.209,
+            "response_p95_us": 2.209,
+            "response_p99_us": 2.25,
+            "service_p95_us": 2.209,
+            "reads_per_s": 35004.17332470737
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 54.296875,
+            "response_p50_us": 14.042,
+            "response_p95_us": 28.708,
+            "response_p99_us": 31.208,
+            "service_p95_us": 28.583,
+            "reads_per_s": 34763.32661001753
+          },
+          "sustained": {
+            "queued_pct": 54.39453125,
+            "response_p50_us": 14.25,
+            "response_p95_us": 29.042,
+            "response_p99_us": 36.625,
+            "service_p95_us": 28.708,
+            "reads_per_s": 34631.01302632468
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 67.3828125,
+            "response_p50_us": 20.0,
+            "response_p95_us": 38.791,
+            "response_p99_us": 40.916,
+            "service_p95_us": 38.791,
+            "reads_per_s": 24902.576712709328
+          },
+          "sustained": {
+            "queued_pct": 65.8203125,
+            "response_p50_us": 19.583,
+            "response_p95_us": 38.791,
+            "response_p99_us": 41.875,
+            "service_p95_us": 38.708,
+            "reads_per_s": 24875.35464715965
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 54.6875,
+            "response_p50_us": 14.125,
+            "response_p95_us": 28.667,
+            "response_p99_us": 31.709,
+            "service_p95_us": 28.459,
+            "reads_per_s": 34804.71976972074
+          },
+          "sustained": {
+            "queued_pct": 54.78515625,
+            "response_p50_us": 14.334,
+            "response_p95_us": 29.084,
+            "response_p99_us": 35.084,
+            "service_p95_us": 28.834,
+            "reads_per_s": 34680.556573026595
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.209,
+            "response_p95_us": 1.625,
+            "response_p99_us": 1.834,
+            "service_p95_us": 1.625,
+            "reads_per_s": 34996.20614190249
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.209,
+            "response_p95_us": 1.667,
+            "response_p99_us": 1.875,
+            "service_p95_us": 1.625,
+            "reads_per_s": 34995.43040343715
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 65.234375,
+            "response_p50_us": 19.333,
+            "response_p95_us": 39.958,
+            "response_p99_us": 43.541,
+            "service_p95_us": 39.625,
+            "reads_per_s": 24868.060796810896
+          },
+          "sustained": {
+            "queued_pct": 65.869140625,
+            "response_p50_us": 19.5,
+            "response_p95_us": 39.333,
+            "response_p99_us": 43.458,
+            "service_p95_us": 39.125,
+            "reads_per_s": 24869.287309119187
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.209,
+            "response_p95_us": 2.209,
+            "response_p99_us": 2.25,
+            "service_p95_us": 2.209,
+            "reads_per_s": 35029.76934849491
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 0.209,
+            "response_p95_us": 2.209,
+            "response_p99_us": 2.292,
+            "service_p95_us": 2.209,
+            "reads_per_s": 34976.1765020427
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 66.015625,
+            "response_p50_us": 19.958,
+            "response_p95_us": 39.5,
+            "response_p99_us": 51.708,
+            "service_p95_us": 39.0,
+            "reads_per_s": 24857.36477281383
+          },
+          "sustained": {
+            "queued_pct": 66.015625,
+            "response_p50_us": 19.333,
+            "response_p95_us": 39.042,
+            "response_p99_us": 42.708,
+            "service_p95_us": 38.708,
+            "reads_per_s": 24872.733051063457
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 55.859375,
+            "response_p50_us": 14.792,
+            "response_p95_us": 30.167,
+            "response_p99_us": 59.167,
+            "service_p95_us": 29.166,
+            "reads_per_s": 34566.19493629043
+          },
+          "sustained": {
+            "queued_pct": 54.443359375,
+            "response_p50_us": 14.167,
+            "response_p95_us": 28.959,
+            "response_p99_us": 38.459,
+            "service_p95_us": 28.709,
+            "reads_per_s": 34561.34154959647
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 55.2734375,
+            "response_p50_us": 14.417,
+            "response_p95_us": 28.708,
+            "response_p99_us": 30.667,
+            "service_p95_us": 28.708,
+            "reads_per_s": 34700.684650945055
+          },
+          "sustained": {
+            "queued_pct": 54.833984375,
+            "response_p50_us": 14.333,
+            "response_p95_us": 29.25,
+            "response_p99_us": 48.708,
+            "service_p95_us": 28.875,
+            "reads_per_s": 34544.47344582832
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 65.8203125,
+            "response_p50_us": 20.542,
+            "response_p95_us": 39.5,
+            "response_p99_us": 41.209,
+            "service_p95_us": 39.5,
+            "reads_per_s": 24895.982266106388
+          },
+          "sustained": {
+            "queued_pct": 66.455078125,
+            "response_p50_us": 19.834,
+            "response_p95_us": 39.875,
+            "response_p99_us": 47.167,
+            "service_p95_us": 39.5,
+            "reads_per_s": 24861.397950595514
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.75,
+            "response_p99_us": 2.042,
+            "service_p95_us": 1.75,
+            "reads_per_s": 34995.80723684798
+          },
+          "sustained": {
+            "queued_pct": 0.146484375,
+            "response_p50_us": 0.208,
+            "response_p95_us": 1.708,
+            "response_p99_us": 2.042,
+            "service_p95_us": 1.708,
+            "reads_per_s": 34766.01408058727
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 64.6484375,
+            "response_p50_us": 19.375,
+            "response_p95_us": 39.417,
+            "response_p99_us": 41.209,
+            "service_p95_us": 39.25,
+            "reads_per_s": 24895.94188928162
+          },
+          "sustained": {
+            "queued_pct": 65.625,
+            "response_p50_us": 19.917,
+            "response_p95_us": 39.209,
+            "response_p99_us": 42.25,
+            "service_p95_us": 39.209,
+            "reads_per_s": 24860.661290758602
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 54.296875,
+            "response_p50_us": 13.792,
+            "response_p95_us": 28.5,
+            "response_p99_us": 29.584,
+            "service_p95_us": 28.5,
+            "reads_per_s": 34749.666117364395
+          },
+          "sustained": {
+            "queued_pct": 54.00390625,
+            "response_p50_us": 13.875,
+            "response_p95_us": 28.542,
+            "response_p99_us": 30.375,
+            "service_p95_us": 28.5,
+            "reads_per_s": 34785.24117490521
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.583,
+            "response_p99_us": 1.708,
+            "service_p95_us": 1.583,
+            "reads_per_s": 35052.575250214366
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.583,
+            "response_p99_us": 1.75,
+            "service_p95_us": 1.583,
+            "reads_per_s": 35020.687642455545
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 66.015625,
+            "response_p50_us": 18.459,
+            "response_p95_us": 38.292,
+            "response_p99_us": 40.709,
+            "service_p95_us": 38.042,
+            "reads_per_s": 24915.027464671777
+          },
+          "sustained": {
+            "queued_pct": 65.966796875,
+            "response_p50_us": 19.875,
+            "response_p95_us": 39.084,
+            "response_p99_us": 41.417,
+            "service_p95_us": 39.0,
+            "reads_per_s": 24882.66573115135
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.167,
+            "response_p95_us": 1.792,
+            "response_p99_us": 2.834,
+            "service_p95_us": 1.792,
+            "reads_per_s": 35017.091326975016
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.209,
+            "response_p95_us": 1.75,
+            "response_p99_us": 1.875,
+            "service_p95_us": 1.75,
+            "reads_per_s": 35004.81153805463
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 56.0546875,
+            "response_p50_us": 14.125,
+            "response_p95_us": 28.875,
+            "response_p99_us": 36.0,
+            "service_p95_us": 28.458,
+            "reads_per_s": 34678.1325804139
+          },
+          "sustained": {
+            "queued_pct": 54.248046875,
+            "response_p50_us": 13.708,
+            "response_p95_us": 28.583,
+            "response_p99_us": 30.791,
+            "service_p95_us": 28.5,
+            "reads_per_s": 34619.40838448673
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 66.015625,
+        "L": 54.58984375,
+        "S": 0.0
+      },
+      "response_p50_us": {
+        "E": 19.7915,
+        "L": 14.125,
+        "S": 0.167
+      },
+      "response_p95_us": {
+        "E": 39.3545,
+        "L": 28.75,
+        "S": 1.8335,
+        "EL": {
+          "ratio": 1.374558472064599,
+          "bounds": [
+            1.3261298701298703,
+            1.3896103896103895
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 15.756640625,
+          "bounds": [
+            12.995925758261656,
+            17.64123076923077
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 41.209,
+        "L": 31.75,
+        "S": 2.271
+      },
+      "service_p95_us": {
+        "E": 39.2085,
+        "L": 28.625,
+        "S": 1.8125
+      },
+      "reads_per_s": {
+        "E": 24895.962077694006,
+        "L": 34708.65391589806,
+        "S": 35023.430337734964,
+        "EL": {
+          "ratio": 1.3950285597675076,
+          "bounds": [
+            1.3905816345461934,
+            1.399375965924981
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.008442035340122,
+          "bounds": [
+            1.007517202231653,
+            1.0104239377077642
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 65.966796875,
+        "L": 54.3701171875,
+        "S": 0.048828125
+      },
+      "response_p50_us": {
+        "E": 19.7715,
+        "L": 14.125499999999999,
+        "S": 0.208
+      },
+      "response_p95_us": {
+        "E": 39.25,
+        "L": 28.7295,
+        "S": 1.979,
+        "EL": {
+          "ratio": 1.3653170359166933,
+          "bounds": [
+            1.3481819123588523,
+            1.3737299418400952
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 14.65440415904496,
+          "bounds": [
+            12.983242753623188,
+            17.666461538461537
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 42.8335,
+        "L": 31.875,
+        "S": 2.1045
+      },
+      "service_p95_us": {
+        "E": 39.1045,
+        "L": 28.6045,
+        "S": 1.979
+      },
+      "reads_per_s": {
+        "E": 24864.131136173142,
+        "L": 34655.78479967564,
+        "S": 34988.26625134403,
+        "EL": {
+          "ratio": 1.3944444283585842,
+          "bounds": [
+            1.389527297970931,
+            1.3975242375550017
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.0092573526584117,
+          "bounds": [
+            1.0067685736708414,
+            1.0111325748056574
+          ],
+          "wins": 12
+        }
+      }
+    }
+  },
+  "jitter-equal-4+0": {
+    "trials": [
+      {
+        "seed": 2,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 15.4296875,
+            "response_p50_us": 37.75,
+            "response_p95_us": 107.541,
+            "response_p99_us": 126.0,
+            "service_p95_us": 107.083,
+            "reads_per_s": 74240.45317013841
+          },
+          "sustained": {
+            "queued_pct": 15.234375,
+            "response_p50_us": 35.041,
+            "response_p95_us": 119.125,
+            "response_p99_us": 137.0,
+            "service_p95_us": 117.625,
+            "reads_per_s": 56773.0467830291
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.7578125,
+            "response_p50_us": 1.584,
+            "response_p95_us": 6.625,
+            "response_p99_us": 457.084,
+            "service_p95_us": 4.25,
+            "reads_per_s": 355969.77991520317
+          },
+          "sustained": {
+            "queued_pct": 0.341796875,
+            "response_p50_us": 1.542,
+            "response_p95_us": 3.0,
+            "response_p99_us": 15.584,
+            "service_p95_us": 2.834,
+            "reads_per_s": 360817.56797925546
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 7.421875,
+            "response_p50_us": 32.708,
+            "response_p95_us": 74.0,
+            "response_p99_us": 81.625,
+            "service_p95_us": 73.541,
+            "reads_per_s": 217003.34815256076
+          },
+          "sustained": {
+            "queued_pct": 6.15234375,
+            "response_p50_us": 29.875,
+            "response_p95_us": 69.75,
+            "response_p99_us": 82.291,
+            "service_p95_us": 69.708,
+            "reads_per_s": 178595.09014225833
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 18.5546875,
+            "response_p50_us": 38.25,
+            "response_p95_us": 111.0,
+            "response_p99_us": 125.208,
+            "service_p95_us": 109.75,
+            "reads_per_s": 68281.137146871
+          },
+          "sustained": {
+            "queued_pct": 15.91796875,
+            "response_p50_us": 35.375,
+            "response_p95_us": 117.916,
+            "response_p99_us": 129.708,
+            "service_p95_us": 116.25,
+            "reads_per_s": 57010.20731577143
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 6.8359375,
+            "response_p50_us": 29.583,
+            "response_p95_us": 73.417,
+            "response_p99_us": 84.042,
+            "service_p95_us": 73.417,
+            "reads_per_s": 201037.87298511644
+          },
+          "sustained": {
+            "queued_pct": 6.396484375,
+            "response_p50_us": 29.167,
+            "response_p95_us": 70.542,
+            "response_p99_us": 87.458,
+            "service_p95_us": 70.458,
+            "reads_per_s": 182739.77156302062
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.958,
+            "response_p95_us": 7.875,
+            "response_p99_us": 15.208,
+            "service_p95_us": 7.875,
+            "reads_per_s": 363577.5867140974
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.958,
+            "response_p95_us": 9.666,
+            "response_p99_us": 14.958,
+            "service_p95_us": 9.666,
+            "reads_per_s": 360912.2209689125
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 6.8359375,
+            "response_p50_us": 30.166,
+            "response_p95_us": 75.333,
+            "response_p99_us": 89.208,
+            "service_p95_us": 75.333,
+            "reads_per_s": 210145.85328363508
+          },
+          "sustained": {
+            "queued_pct": 6.982421875,
+            "response_p50_us": 29.166,
+            "response_p95_us": 72.375,
+            "response_p99_us": 86.541,
+            "service_p95_us": 72.333,
+            "reads_per_s": 186266.51893769245
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 2.083,
+            "response_p95_us": 9.041,
+            "response_p99_us": 15.375,
+            "service_p95_us": 9.041,
+            "reads_per_s": 357741.3608075233
+          },
+          "sustained": {
+            "queued_pct": 0.29296875,
+            "response_p50_us": 2.125,
+            "response_p95_us": 10.875,
+            "response_p99_us": 16.958,
+            "service_p95_us": 10.166,
+            "reads_per_s": 358057.7306247908
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 18.1640625,
+            "response_p50_us": 38.333,
+            "response_p95_us": 113.458,
+            "response_p99_us": 128.375,
+            "service_p95_us": 110.625,
+            "reads_per_s": 70719.49655812819
+          },
+          "sustained": {
+            "queued_pct": 17.48046875,
+            "response_p50_us": 37.208,
+            "response_p95_us": 116.833,
+            "response_p99_us": 128.708,
+            "service_p95_us": 116.208,
+            "reads_per_s": 57481.319332603016
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 1.953125,
+            "response_p50_us": 1.416,
+            "response_p95_us": 2.541,
+            "response_p99_us": 442.375,
+            "service_p95_us": 2.208,
+            "reads_per_s": 359513.3214433871
+          },
+          "sustained": {
+            "queued_pct": 0.87890625,
+            "response_p50_us": 1.458,
+            "response_p95_us": 2.5,
+            "response_p99_us": 19.458,
+            "service_p95_us": 2.375,
+            "reads_per_s": 359482.29006605904
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 9.1796875,
+            "response_p50_us": 31.375,
+            "response_p95_us": 75.25,
+            "response_p99_us": 83.583,
+            "service_p95_us": 75.25,
+            "reads_per_s": 221843.11940985738
+          },
+          "sustained": {
+            "queued_pct": 8.59375,
+            "response_p50_us": 29.458,
+            "response_p95_us": 72.125,
+            "response_p99_us": 86.708,
+            "service_p95_us": 71.75,
+            "reads_per_s": 185002.10121426574
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 19.53125,
+            "response_p50_us": 39.667,
+            "response_p95_us": 117.042,
+            "response_p99_us": 135.583,
+            "service_p95_us": 110.75,
+            "reads_per_s": 66064.22392850903
+          },
+          "sustained": {
+            "queued_pct": 17.48046875,
+            "response_p50_us": 36.792,
+            "response_p95_us": 116.833,
+            "response_p99_us": 131.542,
+            "service_p95_us": 115.958,
+            "reads_per_s": 57520.70461447309
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 7.8125,
+            "response_p50_us": 30.625,
+            "response_p95_us": 71.208,
+            "response_p99_us": 83.208,
+            "service_p95_us": 71.208,
+            "reads_per_s": 207929.36271856877
+          },
+          "sustained": {
+            "queued_pct": 7.32421875,
+            "response_p50_us": 29.25,
+            "response_p95_us": 70.625,
+            "response_p99_us": 83.458,
+            "service_p95_us": 70.333,
+            "reads_per_s": 183312.47547252456
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 17.578125,
+            "response_p50_us": 38.041,
+            "response_p95_us": 115.0,
+            "response_p99_us": 129.625,
+            "service_p95_us": 113.916,
+            "reads_per_s": 68037.95257828331
+          },
+          "sustained": {
+            "queued_pct": 16.259765625,
+            "response_p50_us": 35.333,
+            "response_p95_us": 117.625,
+            "response_p99_us": 131.75,
+            "service_p95_us": 116.666,
+            "reads_per_s": 57080.6962923191
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.375,
+            "response_p95_us": 2.041,
+            "response_p99_us": 12.208,
+            "service_p95_us": 2.041,
+            "reads_per_s": 351958.8756206068
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.375,
+            "response_p95_us": 2.291,
+            "response_p99_us": 11.333,
+            "service_p95_us": 2.25,
+            "reads_per_s": 349352.0801233283
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.417,
+            "response_p95_us": 2.125,
+            "response_p99_us": 12.334,
+            "service_p95_us": 2.125,
+            "reads_per_s": 361068.2372541067
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.417,
+            "response_p95_us": 2.167,
+            "response_p99_us": 11.792,
+            "service_p95_us": 2.167,
+            "reads_per_s": 358775.23321652604
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 19.3359375,
+            "response_p50_us": 40.625,
+            "response_p95_us": 109.875,
+            "response_p99_us": 128.875,
+            "service_p95_us": 104.834,
+            "reads_per_s": 71984.80071777917
+          },
+          "sustained": {
+            "queued_pct": 16.69921875,
+            "response_p50_us": 35.542,
+            "response_p95_us": 117.834,
+            "response_p99_us": 130.459,
+            "service_p95_us": 116.125,
+            "reads_per_s": 58032.76479749176
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 8.59375,
+            "response_p50_us": 30.667,
+            "response_p95_us": 69.625,
+            "response_p99_us": 86.625,
+            "service_p95_us": 67.834,
+            "reads_per_s": 204948.49275170147
+          },
+          "sustained": {
+            "queued_pct": 7.12890625,
+            "response_p50_us": 29.167,
+            "response_p95_us": 69.084,
+            "response_p99_us": 80.417,
+            "service_p95_us": 68.875,
+            "reads_per_s": 186377.02073861967
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 16.015625,
+            "response_p50_us": 37.333,
+            "response_p95_us": 106.792,
+            "response_p99_us": 120.167,
+            "service_p95_us": 102.5,
+            "reads_per_s": 74605.19697001138
+          },
+          "sustained": {
+            "queued_pct": 17.48046875,
+            "response_p50_us": 35.875,
+            "response_p95_us": 117.417,
+            "response_p99_us": 127.917,
+            "service_p95_us": 116.458,
+            "reads_per_s": 57992.75478939526
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 8.0078125,
+            "response_p50_us": 30.167,
+            "response_p95_us": 71.417,
+            "response_p99_us": 86.5,
+            "service_p95_us": 71.209,
+            "reads_per_s": 204802.18434191466
+          },
+          "sustained": {
+            "queued_pct": 7.03125,
+            "response_p50_us": 28.917,
+            "response_p95_us": 69.084,
+            "response_p99_us": 83.334,
+            "service_p95_us": 68.75,
+            "reads_per_s": 185426.41590722685
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.625,
+            "response_p95_us": 3.375,
+            "response_p99_us": 13.542,
+            "service_p95_us": 3.25,
+            "reads_per_s": 352481.75213306415
+          },
+          "sustained": {
+            "queued_pct": 0.048828125,
+            "response_p50_us": 1.542,
+            "response_p95_us": 2.334,
+            "response_p99_us": 14.167,
+            "service_p95_us": 2.334,
+            "reads_per_s": 363069.04400081834
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.917,
+            "response_p95_us": 6.958,
+            "response_p99_us": 15.125,
+            "service_p95_us": 6.958,
+            "reads_per_s": 357657.24096194643
+          },
+          "sustained": {
+            "queued_pct": 0.9765625,
+            "response_p50_us": 1.917,
+            "response_p95_us": 9.958,
+            "response_p99_us": 58.583,
+            "service_p95_us": 7.208,
+            "reads_per_s": 356986.96842383547
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 16.015625,
+            "response_p50_us": 37.25,
+            "response_p95_us": 115.75,
+            "response_p99_us": 140.292,
+            "service_p95_us": 106.584,
+            "reads_per_s": 70251.34599281798
+          },
+          "sustained": {
+            "queued_pct": 15.234375,
+            "response_p50_us": 36.167,
+            "response_p95_us": 117.125,
+            "response_p99_us": 133.542,
+            "service_p95_us": 115.875,
+            "reads_per_s": 57594.754561537244
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 7.6171875,
+            "response_p50_us": 31.125,
+            "response_p95_us": 69.792,
+            "response_p99_us": 79.958,
+            "service_p95_us": 69.625,
+            "reads_per_s": 201973.36762958078
+          },
+          "sustained": {
+            "queued_pct": 8.056640625,
+            "response_p50_us": 29.458,
+            "response_p95_us": 72.875,
+            "response_p99_us": 101.208,
+            "service_p95_us": 72.458,
+            "reads_per_s": 177217.40420891414
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 8.59375,
+            "response_p50_us": 31.625,
+            "response_p95_us": 75.334,
+            "response_p99_us": 84.125,
+            "service_p95_us": 75.334,
+            "reads_per_s": 229353.54475685247
+          },
+          "sustained": {
+            "queued_pct": 7.666015625,
+            "response_p50_us": 28.875,
+            "response_p95_us": 68.417,
+            "response_p99_us": 82.042,
+            "service_p95_us": 68.375,
+            "reads_per_s": 185897.77027927627
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 16.796875,
+            "response_p50_us": 38.083,
+            "response_p95_us": 112.666,
+            "response_p99_us": 129.625,
+            "service_p95_us": 111.041,
+            "reads_per_s": 67984.72773083323
+          },
+          "sustained": {
+            "queued_pct": 17.3828125,
+            "response_p50_us": 35.708,
+            "response_p95_us": 116.75,
+            "response_p99_us": 130.208,
+            "service_p95_us": 115.625,
+            "reads_per_s": 58461.62689400459
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.917,
+            "response_p95_us": 10.667,
+            "response_p99_us": 17.875,
+            "service_p95_us": 10.667,
+            "reads_per_s": 360022.96186348394
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.917,
+            "response_p95_us": 8.958,
+            "response_p99_us": 15.583,
+            "service_p95_us": 8.958,
+            "reads_per_s": 357299.23883372534
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 8.7890625,
+            "response_p50_us": 31.75,
+            "response_p95_us": 74.417,
+            "response_p99_us": 86.25,
+            "service_p95_us": 74.417,
+            "reads_per_s": 230797.69393174932
+          },
+          "sustained": {
+            "queued_pct": 6.93359375,
+            "response_p50_us": 29.125,
+            "response_p95_us": 72.042,
+            "response_p99_us": 85.0,
+            "service_p95_us": 71.959,
+            "reads_per_s": 184218.46351469227
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.625,
+            "response_p95_us": 2.417,
+            "response_p99_us": 13.292,
+            "service_p95_us": 2.375,
+            "reads_per_s": 362307.3370071144
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.625,
+            "response_p95_us": 2.458,
+            "response_p99_us": 14.167,
+            "service_p95_us": 2.417,
+            "reads_per_s": 361315.4741319014
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 16.015625,
+            "response_p50_us": 38.5,
+            "response_p95_us": 115.75,
+            "response_p99_us": 140.75,
+            "service_p95_us": 107.334,
+            "reads_per_s": 71850.75405873278
+          },
+          "sustained": {
+            "queued_pct": 16.89453125,
+            "response_p50_us": 36.042,
+            "response_p95_us": 117.375,
+            "response_p99_us": 134.5,
+            "service_p95_us": 115.292,
+            "reads_per_s": 57757.08917399709
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 19.7265625,
+            "response_p50_us": 38.333,
+            "response_p95_us": 114.0,
+            "response_p99_us": 132.875,
+            "service_p95_us": 111.125,
+            "reads_per_s": 68909.34205317222
+          },
+          "sustained": {
+            "queued_pct": 17.626953125,
+            "response_p50_us": 35.75,
+            "response_p95_us": 118.792,
+            "response_p99_us": 131.875,
+            "service_p95_us": 117.333,
+            "reads_per_s": 58174.20149831764
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 2.042,
+            "response_p95_us": 8.042,
+            "response_p99_us": 14.875,
+            "service_p95_us": 8.042,
+            "reads_per_s": 359682.29672718194
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 2.083,
+            "response_p95_us": 8.542,
+            "response_p99_us": 15.625,
+            "service_p95_us": 8.542,
+            "reads_per_s": 361807.4863038581
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 10.15625,
+            "response_p50_us": 32.459,
+            "response_p95_us": 72.667,
+            "response_p99_us": 85.459,
+            "service_p95_us": 72.667,
+            "reads_per_s": 218581.39387441508
+          },
+          "sustained": {
+            "queued_pct": 8.056640625,
+            "response_p50_us": 29.292,
+            "response_p95_us": 68.292,
+            "response_p99_us": 80.584,
+            "service_p95_us": 68.209,
+            "reads_per_s": 187717.62782811263
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.333,
+            "response_p95_us": 2.166,
+            "response_p99_us": 12.25,
+            "service_p95_us": 2.166,
+            "reads_per_s": 360070.4945171792
+          },
+          "sustained": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.333,
+            "response_p95_us": 2.25,
+            "response_p99_us": 11.0,
+            "service_p95_us": 2.25,
+            "reads_per_s": 361569.8240305399
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 9.1796875,
+            "response_p50_us": 31.041,
+            "response_p95_us": 72.125,
+            "response_p99_us": 83.583,
+            "service_p95_us": 71.041,
+            "reads_per_s": 233621.35848731053
+          },
+          "sustained": {
+            "queued_pct": 8.7890625,
+            "response_p50_us": 29.041,
+            "response_p95_us": 69.708,
+            "response_p99_us": 83.541,
+            "service_p95_us": 69.416,
+            "reads_per_s": 185835.24927336434
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 18.75,
+            "response_p50_us": 37.042,
+            "response_p95_us": 114.0,
+            "response_p99_us": 131.833,
+            "service_p95_us": 113.0,
+            "reads_per_s": 68454.5245721744
+          },
+          "sustained": {
+            "queued_pct": 18.603515625,
+            "response_p50_us": 36.417,
+            "response_p95_us": 117.875,
+            "response_p99_us": 130.542,
+            "service_p95_us": 116.708,
+            "reads_per_s": 58475.52076614875
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 17.87109375,
+        "L": 8.30078125,
+        "S": 0.0
+      },
+      "response_p50_us": {
+        "E": 38.1665,
+        "L": 31.083,
+        "S": 1.625
+      },
+      "response_p95_us": {
+        "E": 113.729,
+        "L": 73.042,
+        "S": 5.0,
+        "EL": {
+          "ratio": 1.5553997895579623,
+          "bounds": [
+            1.4953302434994469,
+            1.6149870801033592
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 16.165201956673656,
+          "bounds": [
+            8.33237473730782,
+            33.29870729455217
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 129.625,
+        "L": 84.0835,
+        "S": 15.0
+      },
+      "service_p95_us": {
+        "E": 110.1875,
+        "L": 73.042,
+        "S": 3.75
+      },
+      "reads_per_s": {
+        "E": 69580.3440229951,
+        "L": 213574.60071809794,
+        "S": 359597.8090852845,
+        "EL": {
+          "ratio": 3.0138098203168493,
+          "bounds": [
+            2.847107871496576,
+            3.373603931531719
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.6691075366462027,
+          "bounds": [
+            1.5697292241336829,
+            1.7708138709549563
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 17.138671875,
+        "L": 7.2265625,
+        "S": 0.0
+      },
+      "response_p50_us": {
+        "E": 35.8125,
+        "L": 29.167,
+        "S": 1.5835
+      },
+      "response_p95_us": {
+        "E": 117.521,
+        "L": 70.146,
+        "S": 2.75,
+        "EL": {
+          "ratio": 1.6812769648434291,
+          "bounds": [
+            1.614272884283247,
+            1.7078853046594982
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 26.05,
+          "bounds": [
+            7.297951582867784,
+            30.981333333333332
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 131.042,
+        "L": 83.4995,
+        "S": 15.2705
+      },
+      "service_p95_us": {
+        "E": 116.229,
+        "L": 70.0205,
+        "S": 2.6254999999999997
+      },
+      "reads_per_s": {
+        "E": 57675.92186776717,
+        "L": 185214.2585607463,
+        "S": 360149.9290226572,
+        "EL": {
+          "ratio": 3.2013967401358303,
+          "bounds": [
+            3.145772514637085,
+            3.2268191568309073
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.9443862994630665,
+          "bounds": [
+            1.9220200344358662,
+            2.014401294372863
+          ],
+          "wins": 12
+        }
+      }
+    }
+  },
+  "burst-equal-1+1": {
+    "trials": [
+      {
+        "seed": 4,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 80.6640625,
+            "response_p50_us": 45.875,
+            "response_p95_us": 92.167,
+            "response_p99_us": 110.917,
+            "service_p95_us": 82.417,
+            "reads_per_s": 28378.091184584086
+          },
+          "sustained": {
+            "queued_pct": 79.4921875,
+            "response_p50_us": 39.084,
+            "response_p95_us": 85.917,
+            "response_p99_us": 106.584,
+            "service_p95_us": 77.542,
+            "reads_per_s": 28376.18709632927
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 65.4296875,
+            "response_p50_us": 20.458,
+            "response_p95_us": 58.958,
+            "response_p99_us": 75.958,
+            "service_p95_us": 48.125,
+            "reads_per_s": 84627.26667105909
+          },
+          "sustained": {
+            "queued_pct": 65.8203125,
+            "response_p50_us": 21.208,
+            "response_p95_us": 57.542,
+            "response_p99_us": 77.958,
+            "service_p95_us": 46.458,
+            "reads_per_s": 83660.3520936921
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 0.667,
+            "response_p95_us": 2.333,
+            "response_p99_us": 3.958,
+            "service_p95_us": 2.333,
+            "reads_per_s": 95808.4599455997
+          },
+          "sustained": {
+            "queued_pct": 0.341796875,
+            "response_p50_us": 0.583,
+            "response_p95_us": 2.333,
+            "response_p99_us": 4.375,
+            "service_p95_us": 2.292,
+            "reads_per_s": 95682.07535769086
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.584,
+            "response_p95_us": 2.334,
+            "response_p99_us": 2.667,
+            "service_p95_us": 2.334,
+            "reads_per_s": 94755.2593073129
+          },
+          "sustained": {
+            "queued_pct": 0.29296875,
+            "response_p50_us": 0.375,
+            "response_p95_us": 2.375,
+            "response_p99_us": 2.875,
+            "service_p95_us": 2.375,
+            "reads_per_s": 95021.97505863354
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 76.171875,
+            "response_p50_us": 32.292,
+            "response_p95_us": 79.0,
+            "response_p99_us": 92.75,
+            "service_p95_us": 70.417,
+            "reads_per_s": 28547.008177021402
+          },
+          "sustained": {
+            "queued_pct": 77.783203125,
+            "response_p50_us": 36.167,
+            "response_p95_us": 81.084,
+            "response_p99_us": 95.417,
+            "service_p95_us": 73.25,
+            "reads_per_s": 28562.34788926056
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 62.890625,
+            "response_p50_us": 18.542,
+            "response_p95_us": 49.125,
+            "response_p99_us": 64.125,
+            "service_p95_us": 43.625,
+            "reads_per_s": 84505.18738898449
+          },
+          "sustained": {
+            "queued_pct": 64.6484375,
+            "response_p50_us": 20.0,
+            "response_p95_us": 51.709,
+            "response_p99_us": 69.25,
+            "service_p95_us": 44.542,
+            "reads_per_s": 84077.85918374697
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 79.8828125,
+            "response_p50_us": 41.25,
+            "response_p95_us": 88.167,
+            "response_p99_us": 101.042,
+            "service_p95_us": 77.458,
+            "reads_per_s": 28309.824277740485
+          },
+          "sustained": {
+            "queued_pct": 78.80859375,
+            "response_p50_us": 37.375,
+            "response_p95_us": 84.167,
+            "response_p99_us": 100.542,
+            "service_p95_us": 75.292,
+            "reads_per_s": 28518.87159794299
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 1.083,
+            "response_p95_us": 2.292,
+            "response_p99_us": 2.708,
+            "service_p95_us": 2.292,
+            "reads_per_s": 97832.4261711656
+          },
+          "sustained": {
+            "queued_pct": 0.48828125,
+            "response_p50_us": 0.625,
+            "response_p95_us": 2.333,
+            "response_p99_us": 5.458,
+            "service_p95_us": 2.333,
+            "reads_per_s": 96681.28075841094
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 64.2578125,
+            "response_p50_us": 20.0,
+            "response_p95_us": 58.291,
+            "response_p99_us": 73.041,
+            "service_p95_us": 47.291,
+            "reads_per_s": 84686.93496898463
+          },
+          "sustained": {
+            "queued_pct": 64.55078125,
+            "response_p50_us": 19.833,
+            "response_p95_us": 54.0,
+            "response_p99_us": 72.375,
+            "service_p95_us": 45.5,
+            "reads_per_s": 83843.6519629062
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.875,
+            "response_p95_us": 1.916,
+            "response_p99_us": 2.541,
+            "service_p95_us": 1.916,
+            "reads_per_s": 98352.01527163405
+          },
+          "sustained": {
+            "queued_pct": 0.09765625,
+            "response_p50_us": 0.625,
+            "response_p95_us": 1.916,
+            "response_p99_us": 2.291,
+            "service_p95_us": 1.916,
+            "reads_per_s": 96484.96893439387
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 63.4765625,
+            "response_p50_us": 20.833,
+            "response_p95_us": 54.625,
+            "response_p99_us": 67.875,
+            "service_p95_us": 45.5,
+            "reads_per_s": 84770.32309912803
+          },
+          "sustained": {
+            "queued_pct": 63.76953125,
+            "response_p50_us": 20.0,
+            "response_p95_us": 52.792,
+            "response_p99_us": 66.042,
+            "service_p95_us": 45.833,
+            "reads_per_s": 84291.68196579977
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 78.125,
+            "response_p50_us": 38.791,
+            "response_p95_us": 87.583,
+            "response_p99_us": 112.041,
+            "service_p95_us": 75.958,
+            "reads_per_s": 28412.435459523433
+          },
+          "sustained": {
+            "queued_pct": 79.931640625,
+            "response_p50_us": 38.416,
+            "response_p95_us": 83.291,
+            "response_p99_us": 102.875,
+            "service_p95_us": 76.458,
+            "reads_per_s": 28418.891095845865
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 65.8203125,
+            "response_p50_us": 21.375,
+            "response_p95_us": 56.333,
+            "response_p99_us": 72.25,
+            "service_p95_us": 46.083,
+            "reads_per_s": 83866.41418804305
+          },
+          "sustained": {
+            "queued_pct": 62.6953125,
+            "response_p50_us": 18.125,
+            "response_p95_us": 50.833,
+            "response_p99_us": 65.667,
+            "service_p95_us": 43.417,
+            "reads_per_s": 83722.71885195619
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 79.296875,
+            "response_p50_us": 36.417,
+            "response_p95_us": 78.583,
+            "response_p99_us": 95.625,
+            "service_p95_us": 73.667,
+            "reads_per_s": 28508.452961189203
+          },
+          "sustained": {
+            "queued_pct": 78.90625,
+            "response_p50_us": 36.792,
+            "response_p95_us": 81.208,
+            "response_p99_us": 98.25,
+            "service_p95_us": 74.458,
+            "reads_per_s": 28466.965263374816
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 1.208,
+            "response_p95_us": 2.333,
+            "response_p99_us": 5.416,
+            "service_p95_us": 2.333,
+            "reads_per_s": 96452.32275031593
+          },
+          "sustained": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 0.916,
+            "response_p95_us": 2.333,
+            "response_p99_us": 2.666,
+            "service_p95_us": 2.333,
+            "reads_per_s": 95864.05586210264
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 66.2109375,
+            "response_p50_us": 20.042,
+            "response_p95_us": 51.375,
+            "response_p99_us": 66.125,
+            "service_p95_us": 44.084,
+            "reads_per_s": 83911.78475058256
+          },
+          "sustained": {
+            "queued_pct": 63.623046875,
+            "response_p50_us": 20.292,
+            "response_p95_us": 58.042,
+            "response_p99_us": 74.5,
+            "service_p95_us": 46.625,
+            "reads_per_s": 83997.35814366864
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 0.709,
+            "response_p95_us": 1.959,
+            "response_p99_us": 4.459,
+            "service_p95_us": 1.917,
+            "reads_per_s": 95992.89230821803
+          },
+          "sustained": {
+            "queued_pct": 0.09765625,
+            "response_p50_us": 0.709,
+            "response_p95_us": 1.834,
+            "response_p99_us": 2.292,
+            "service_p95_us": 1.834,
+            "reads_per_s": 96039.3745713195
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 77.5390625,
+            "response_p50_us": 34.708,
+            "response_p95_us": 79.958,
+            "response_p99_us": 95.25,
+            "service_p95_us": 73.5,
+            "reads_per_s": 28433.662101614264
+          },
+          "sustained": {
+            "queued_pct": 77.1484375,
+            "response_p50_us": 36.542,
+            "response_p95_us": 83.583,
+            "response_p99_us": 110.5,
+            "service_p95_us": 74.375,
+            "reads_per_s": 28501.127278910368
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 1.292,
+            "response_p95_us": 2.75,
+            "response_p99_us": 5.292,
+            "service_p95_us": 2.625,
+            "reads_per_s": 98720.83686215742
+          },
+          "sustained": {
+            "queued_pct": 0.439453125,
+            "response_p50_us": 0.417,
+            "response_p95_us": 2.25,
+            "response_p99_us": 3.5,
+            "service_p95_us": 2.25,
+            "reads_per_s": 95241.44724967603
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 63.0859375,
+            "response_p50_us": 19.791,
+            "response_p95_us": 55.666,
+            "response_p99_us": 72.458,
+            "service_p95_us": 44.916,
+            "reads_per_s": 84684.27891726393
+          },
+          "sustained": {
+            "queued_pct": 65.234375,
+            "response_p50_us": 20.583,
+            "response_p95_us": 55.375,
+            "response_p99_us": 72.208,
+            "service_p95_us": 45.791,
+            "reads_per_s": 84300.89358800703
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 80.46875,
+            "response_p50_us": 40.625,
+            "response_p95_us": 92.0,
+            "response_p99_us": 117.5,
+            "service_p95_us": 75.583,
+            "reads_per_s": 28483.98385582422
+          },
+          "sustained": {
+            "queued_pct": 79.39453125,
+            "response_p50_us": 37.833,
+            "response_p95_us": 81.792,
+            "response_p99_us": 98.708,
+            "service_p95_us": 76.0,
+            "reads_per_s": 28473.139492014972
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 67.7734375,
+            "response_p50_us": 22.041,
+            "response_p95_us": 58.625,
+            "response_p99_us": 73.875,
+            "service_p95_us": 50.291,
+            "reads_per_s": 84502.02595070878
+          },
+          "sustained": {
+            "queued_pct": 65.8203125,
+            "response_p50_us": 20.541,
+            "response_p95_us": 58.166,
+            "response_p99_us": 77.375,
+            "service_p95_us": 46.75,
+            "reads_per_s": 84029.00046056019
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 79.1015625,
+            "response_p50_us": 36.0,
+            "response_p95_us": 82.416,
+            "response_p99_us": 102.416,
+            "service_p95_us": 74.333,
+            "reads_per_s": 28534.345632508077
+          },
+          "sustained": {
+            "queued_pct": 78.41796875,
+            "response_p50_us": 37.0,
+            "response_p95_us": 80.958,
+            "response_p99_us": 96.666,
+            "service_p95_us": 73.916,
+            "reads_per_s": 28486.32814154058
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 1.209,
+            "response_p95_us": 2.375,
+            "response_p99_us": 6.167,
+            "service_p95_us": 2.375,
+            "reads_per_s": 98026.42665196049
+          },
+          "sustained": {
+            "queued_pct": 0.439453125,
+            "response_p50_us": 0.584,
+            "response_p95_us": 2.292,
+            "response_p99_us": 3.042,
+            "service_p95_us": 2.292,
+            "reads_per_s": 96558.47036303925
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.792,
+            "response_p95_us": 1.917,
+            "response_p99_us": 2.459,
+            "service_p95_us": 1.917,
+            "reads_per_s": 97562.95891425783
+          },
+          "sustained": {
+            "queued_pct": 0.09765625,
+            "response_p50_us": 0.584,
+            "response_p95_us": 1.917,
+            "response_p99_us": 2.292,
+            "service_p95_us": 1.917,
+            "reads_per_s": 95445.55760054936
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 80.46875,
+            "response_p50_us": 40.084,
+            "response_p95_us": 84.792,
+            "response_p99_us": 101.0,
+            "service_p95_us": 77.792,
+            "reads_per_s": 28386.574418428838
+          },
+          "sustained": {
+            "queued_pct": 79.00390625,
+            "response_p50_us": 37.542,
+            "response_p95_us": 83.792,
+            "response_p99_us": 109.917,
+            "service_p95_us": 75.375,
+            "reads_per_s": 28453.641975836133
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 62.890625,
+            "response_p50_us": 20.25,
+            "response_p95_us": 59.292,
+            "response_p99_us": 73.958,
+            "service_p95_us": 45.625,
+            "reads_per_s": 74210.7172696268
+          },
+          "sustained": {
+            "queued_pct": 61.376953125,
+            "response_p50_us": 18.208,
+            "response_p95_us": 49.0,
+            "response_p99_us": 60.625,
+            "service_p95_us": 43.542,
+            "reads_per_s": 83948.75860346001
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 66.6015625,
+            "response_p50_us": 22.375,
+            "response_p95_us": 55.041,
+            "response_p99_us": 67.583,
+            "service_p95_us": 47.541,
+            "reads_per_s": 84260.31389572614
+          },
+          "sustained": {
+            "queued_pct": 63.623046875,
+            "response_p50_us": 19.583,
+            "response_p95_us": 56.75,
+            "response_p99_us": 72.0,
+            "service_p95_us": 45.125,
+            "reads_per_s": 83855.6037163831
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 1.0,
+            "response_p95_us": 2.0,
+            "response_p99_us": 2.25,
+            "service_p95_us": 2.0,
+            "reads_per_s": 98095.64960538618
+          },
+          "sustained": {
+            "queued_pct": 0.146484375,
+            "response_p50_us": 0.792,
+            "response_p95_us": 1.875,
+            "response_p99_us": 2.5,
+            "service_p95_us": 1.834,
+            "reads_per_s": 95973.73273587223
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 79.8828125,
+            "response_p50_us": 37.792,
+            "response_p95_us": 87.875,
+            "response_p99_us": 131.5,
+            "service_p95_us": 75.959,
+            "reads_per_s": 28411.142006927166
+          },
+          "sustained": {
+            "queued_pct": 79.58984375,
+            "response_p50_us": 39.042,
+            "response_p95_us": 83.792,
+            "response_p99_us": 101.667,
+            "service_p95_us": 76.5,
+            "reads_per_s": 28489.58808820978
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 78.90625,
+            "response_p50_us": 39.0,
+            "response_p95_us": 83.666,
+            "response_p99_us": 98.083,
+            "service_p95_us": 78.75,
+            "reads_per_s": 28413.514177192992
+          },
+          "sustained": {
+            "queued_pct": 78.076171875,
+            "response_p50_us": 36.333,
+            "response_p95_us": 81.958,
+            "response_p99_us": 98.75,
+            "service_p95_us": 74.291,
+            "reads_per_s": 28447.12284212396
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 0.75,
+            "response_p95_us": 2.333,
+            "response_p99_us": 3.25,
+            "service_p95_us": 2.333,
+            "reads_per_s": 98939.07900897604
+          },
+          "sustained": {
+            "queued_pct": 0.537109375,
+            "response_p50_us": 0.292,
+            "response_p95_us": 2.292,
+            "response_p99_us": 5.333,
+            "service_p95_us": 2.292,
+            "reads_per_s": 93115.75526048969
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 64.84375,
+            "response_p50_us": 18.75,
+            "response_p95_us": 48.958,
+            "response_p99_us": 60.75,
+            "service_p95_us": 41.5,
+            "reads_per_s": 83971.33861551553
+          },
+          "sustained": {
+            "queued_pct": 64.16015625,
+            "response_p50_us": 19.5,
+            "response_p95_us": 48.875,
+            "response_p99_us": 63.458,
+            "service_p95_us": 42.458,
+            "reads_per_s": 83915.96466604623
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 80.078125,
+            "response_p50_us": 43.416,
+            "response_p95_us": 87.333,
+            "response_p99_us": 102.625,
+            "service_p95_us": 77.833,
+            "reads_per_s": 28420.742070061908
+          },
+          "sustained": {
+            "queued_pct": 78.7109375,
+            "response_p50_us": 37.375,
+            "response_p95_us": 81.833,
+            "response_p99_us": 99.916,
+            "service_p95_us": 75.333,
+            "reads_per_s": 28527.696472730735
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 62.890625,
+            "response_p50_us": 20.041,
+            "response_p95_us": 51.583,
+            "response_p99_us": 71.541,
+            "service_p95_us": 45.291,
+            "reads_per_s": 84214.15601310742
+          },
+          "sustained": {
+            "queued_pct": 62.98828125,
+            "response_p50_us": 19.083,
+            "response_p95_us": 51.166,
+            "response_p99_us": 67.75,
+            "service_p95_us": 43.416,
+            "reads_per_s": 84206.380473596
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.0,
+            "response_p50_us": 0.792,
+            "response_p95_us": 1.834,
+            "response_p99_us": 2.125,
+            "service_p95_us": 1.834,
+            "reads_per_s": 95800.55055543625
+          },
+          "sustained": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.709,
+            "response_p95_us": 1.917,
+            "response_p99_us": 2.375,
+            "service_p95_us": 1.917,
+            "reads_per_s": 95907.29075818782
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 79.58984375,
+        "L": 64.55078125,
+        "S": 0.1953125
+      },
+      "response_p50_us": {
+        "E": 38.8955,
+        "L": 20.146,
+        "S": 0.8335
+      },
+      "response_p95_us": {
+        "E": 86.0625,
+        "L": 55.3535,
+        "S": 2.3125,
+        "EL": {
+          "ratio": 1.5799012511105035,
+          "bounds": [
+            1.405816631130064,
+            1.6930577903572883
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 25.351848973937187,
+          "bounds": [
+            20.98499785683669,
+            28.50991649269311
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 101.729,
+        "L": 71.8955,
+        "S": 2.979
+      },
+      "service_p95_us": {
+        "E": 75.9585,
+        "L": 45.5625,
+        "S": 2.3125
+      },
+      "reads_per_s": {
+        "E": 28417.12812362745,
+        "L": 84381.16992321746,
+        "S": 97697.69254271171,
+        "EL": {
+          "ratio": 2.962268794873218,
+          "bounds": [
+            2.94180867345615,
+            2.9835641235293773
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.1576363950148936,
+          "bounds": [
+            1.1321228218087347,
+            1.1782482051643142
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 78.857421875,
+        "L": 63.96484375,
+        "S": 0.3173828125
+      },
+      "response_p50_us": {
+        "E": 37.375,
+        "L": 19.9165,
+        "S": 0.6045
+      },
+      "response_p95_us": {
+        "E": 82.6245,
+        "L": 53.396,
+        "S": 2.271,
+        "EL": {
+          "ratio": 1.5633655368755206,
+          "bounds": [
+            1.440043416836084,
+            1.6768900255754475
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 25.02110828846903,
+          "bounds": [
+            21.772210526315792,
+            30.266666666666666
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 100.229,
+        "L": 70.625,
+        "S": 2.7705
+      },
+      "service_p95_us": {
+        "E": 75.3125,
+        "L": 45.3125,
+        "S": 2.271
+      },
+      "reads_per_s": {
+        "E": 28479.733816777778,
+        "L": 83973.05837356433,
+        "S": 95885.67331014524,
+        "EL": {
+          "ratio": 2.949030076099813,
+          "bounds": [
+            2.9410482669072078,
+            2.960716489014091
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.1435293139508618,
+          "bounds": [
+            1.1297798065479276,
+            1.1491088770996376
+          ],
+          "wins": 12
+        }
+      }
+    }
+  },
+  "burst-equal-1+0": {
+    "trials": [
+      {
+        "seed": 2,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 44.140625,
+            "response_p50_us": 9.958,
+            "response_p95_us": 27.541,
+            "response_p99_us": 29.958,
+            "service_p95_us": 27.541,
+            "reads_per_s": 103194.24636654483
+          },
+          "sustained": {
+            "queued_pct": 43.408203125,
+            "response_p50_us": 9.541,
+            "response_p95_us": 27.833,
+            "response_p99_us": 30.666,
+            "service_p95_us": 27.75,
+            "reads_per_s": 103234.35530347773
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 58.203125,
+            "response_p50_us": 16.625,
+            "response_p95_us": 35.709,
+            "response_p99_us": 41.459,
+            "service_p95_us": 35.084,
+            "reads_per_s": 30676.87042173793
+          },
+          "sustained": {
+            "queued_pct": 57.91015625,
+            "response_p50_us": 15.834,
+            "response_p95_us": 34.917,
+            "response_p99_us": 40.417,
+            "service_p95_us": 34.792,
+            "reads_per_s": 30707.729510085574
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.9765625,
+            "response_p50_us": 1.625,
+            "response_p95_us": 2.458,
+            "response_p99_us": 11.666,
+            "service_p95_us": 2.375,
+            "reads_per_s": 104311.74949546049
+          },
+          "sustained": {
+            "queued_pct": 0.830078125,
+            "response_p50_us": 1.625,
+            "response_p95_us": 2.458,
+            "response_p99_us": 10.0,
+            "service_p95_us": 2.416,
+            "reads_per_s": 104145.78343268858
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.9765625,
+            "response_p50_us": 0.833,
+            "response_p95_us": 2.375,
+            "response_p99_us": 10.166,
+            "service_p95_us": 2.333,
+            "reads_per_s": 104608.34104115366
+          },
+          "sustained": {
+            "queued_pct": 1.123046875,
+            "response_p50_us": 1.291,
+            "response_p95_us": 2.458,
+            "response_p99_us": 11.458,
+            "service_p95_us": 2.416,
+            "reads_per_s": 104372.26222095551
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 58.203125,
+            "response_p50_us": 15.958,
+            "response_p95_us": 34.0,
+            "response_p99_us": 37.667,
+            "service_p95_us": 33.583,
+            "reads_per_s": 30831.022502665714
+          },
+          "sustained": {
+            "queued_pct": 57.8125,
+            "response_p50_us": 15.625,
+            "response_p95_us": 34.667,
+            "response_p99_us": 40.125,
+            "service_p95_us": 34.583,
+            "reads_per_s": 30750.91468102571
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 41.6015625,
+            "response_p50_us": 9.417,
+            "response_p95_us": 27.833,
+            "response_p99_us": 31.875,
+            "service_p95_us": 27.792,
+            "reads_per_s": 103514.55020420562
+          },
+          "sustained": {
+            "queued_pct": 44.04296875,
+            "response_p50_us": 9.917,
+            "response_p95_us": 28.042,
+            "response_p99_us": 31.125,
+            "service_p95_us": 28.042,
+            "reads_per_s": 103142.59936833032
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 57.6171875,
+            "response_p50_us": 15.667,
+            "response_p95_us": 34.125,
+            "response_p99_us": 40.0,
+            "service_p95_us": 34.125,
+            "reads_per_s": 30758.997187210713
+          },
+          "sustained": {
+            "queued_pct": 58.59375,
+            "response_p50_us": 16.042,
+            "response_p95_us": 34.667,
+            "response_p99_us": 39.709,
+            "service_p95_us": 34.667,
+            "reads_per_s": 30787.714514536012
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 43.9453125,
+            "response_p50_us": 9.75,
+            "response_p95_us": 28.209,
+            "response_p99_us": 30.375,
+            "service_p95_us": 28.209,
+            "reads_per_s": 102994.40618951873
+          },
+          "sustained": {
+            "queued_pct": 42.7734375,
+            "response_p50_us": 9.667,
+            "response_p95_us": 27.959,
+            "response_p99_us": 30.792,
+            "service_p95_us": 27.917,
+            "reads_per_s": 102999.05263819928
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.171875,
+            "response_p50_us": 1.292,
+            "response_p95_us": 2.542,
+            "response_p99_us": 11.75,
+            "service_p95_us": 2.5,
+            "reads_per_s": 104459.05617053842
+          },
+          "sustained": {
+            "queued_pct": 0.9765625,
+            "response_p50_us": 1.709,
+            "response_p95_us": 2.459,
+            "response_p99_us": 11.167,
+            "service_p95_us": 2.417,
+            "reads_per_s": 104328.8896592722
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 41.6015625,
+            "response_p50_us": 9.334,
+            "response_p95_us": 27.792,
+            "response_p99_us": 30.167,
+            "service_p95_us": 27.625,
+            "reads_per_s": 103392.08389769967
+          },
+          "sustained": {
+            "queued_pct": 42.236328125,
+            "response_p50_us": 9.334,
+            "response_p95_us": 28.042,
+            "response_p99_us": 30.209,
+            "service_p95_us": 27.792,
+            "reads_per_s": 103233.01012169341
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 1.25,
+            "response_p95_us": 1.958,
+            "response_p99_us": 5.958,
+            "service_p95_us": 1.917,
+            "reads_per_s": 104822.25324884545
+          },
+          "sustained": {
+            "queued_pct": 0.927734375,
+            "response_p50_us": 1.25,
+            "response_p95_us": 2.0,
+            "response_p99_us": 9.958,
+            "service_p95_us": 1.958,
+            "reads_per_s": 104513.88761729674
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 57.2265625,
+            "response_p50_us": 15.958,
+            "response_p95_us": 33.75,
+            "response_p99_us": 39.625,
+            "service_p95_us": 33.75,
+            "reads_per_s": 30774.580991793366
+          },
+          "sustained": {
+            "queued_pct": 58.349609375,
+            "response_p50_us": 16.125,
+            "response_p95_us": 35.375,
+            "response_p99_us": 41.833,
+            "service_p95_us": 34.708,
+            "reads_per_s": 30739.381096670368
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 1.375,
+            "response_p95_us": 2.083,
+            "response_p99_us": 8.5,
+            "service_p95_us": 2.0,
+            "reads_per_s": 104735.90342280094
+          },
+          "sustained": {
+            "queued_pct": 0.87890625,
+            "response_p50_us": 1.333,
+            "response_p95_us": 2.042,
+            "response_p99_us": 10.167,
+            "service_p95_us": 2.0,
+            "reads_per_s": 104606.23988893231
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 39.84375,
+            "response_p50_us": 8.875,
+            "response_p95_us": 27.291,
+            "response_p99_us": 30.166,
+            "service_p95_us": 27.291,
+            "reads_per_s": 103951.20380179127
+          },
+          "sustained": {
+            "queued_pct": 42.041015625,
+            "response_p50_us": 9.5,
+            "response_p95_us": 27.625,
+            "response_p99_us": 30.0,
+            "service_p95_us": 27.583,
+            "reads_per_s": 103281.60997140958
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 57.2265625,
+            "response_p50_us": 15.792,
+            "response_p95_us": 33.417,
+            "response_p99_us": 39.083,
+            "service_p95_us": 33.417,
+            "reads_per_s": 30772.58286581415
+          },
+          "sustained": {
+            "queued_pct": 57.080078125,
+            "response_p50_us": 16.042,
+            "response_p95_us": 34.542,
+            "response_p99_us": 40.667,
+            "service_p95_us": 34.292,
+            "reads_per_s": 30711.016173329266
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 57.2265625,
+            "response_p50_us": 16.292,
+            "response_p95_us": 35.459,
+            "response_p99_us": 39.917,
+            "service_p95_us": 35.459,
+            "reads_per_s": 30759.197097518445
+          },
+          "sustained": {
+            "queued_pct": 57.763671875,
+            "response_p50_us": 15.792,
+            "response_p95_us": 34.084,
+            "response_p99_us": 39.667,
+            "service_p95_us": 33.917,
+            "reads_per_s": 30753.006827763144
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 1.166,
+            "response_p95_us": 2.375,
+            "response_p99_us": 8.041,
+            "service_p95_us": 2.375,
+            "reads_per_s": 104702.0432282582
+          },
+          "sustained": {
+            "queued_pct": 0.87890625,
+            "response_p50_us": 1.958,
+            "response_p95_us": 2.416,
+            "response_p99_us": 10.375,
+            "service_p95_us": 2.375,
+            "reads_per_s": 104338.20807021247
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 41.796875,
+            "response_p50_us": 9.542,
+            "response_p95_us": 27.542,
+            "response_p99_us": 29.333,
+            "service_p95_us": 27.542,
+            "reads_per_s": 103426.49580789058
+          },
+          "sustained": {
+            "queued_pct": 42.041015625,
+            "response_p50_us": 9.5,
+            "response_p95_us": 27.25,
+            "response_p99_us": 30.375,
+            "service_p95_us": 27.25,
+            "reads_per_s": 103230.03895772833
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 43.1640625,
+            "response_p50_us": 9.958,
+            "response_p95_us": 28.25,
+            "response_p99_us": 31.083,
+            "service_p95_us": 28.25,
+            "reads_per_s": 102901.31175080895
+          },
+          "sustained": {
+            "queued_pct": 42.431640625,
+            "response_p50_us": 9.583,
+            "response_p95_us": 28.042,
+            "response_p99_us": 30.375,
+            "service_p95_us": 28.042,
+            "reads_per_s": 103098.18267051541
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 58.3984375,
+            "response_p50_us": 16.208,
+            "response_p95_us": 35.791,
+            "response_p99_us": 39.833,
+            "service_p95_us": 35.666,
+            "reads_per_s": 30704.40668708425
+          },
+          "sustained": {
+            "queued_pct": 58.69140625,
+            "response_p50_us": 15.791,
+            "response_p95_us": 34.541,
+            "response_p99_us": 40.291,
+            "service_p95_us": 34.5,
+            "reads_per_s": 30716.09016773217
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.3671875,
+            "response_p50_us": 1.875,
+            "response_p95_us": 2.667,
+            "response_p99_us": 12.25,
+            "service_p95_us": 2.458,
+            "reads_per_s": 104340.09896432834
+          },
+          "sustained": {
+            "queued_pct": 1.171875,
+            "response_p50_us": 1.292,
+            "response_p95_us": 2.375,
+            "response_p99_us": 11.625,
+            "service_p95_us": 2.333,
+            "reads_per_s": 104336.12854515725
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 42.7734375,
+            "response_p50_us": 9.75,
+            "response_p95_us": 28.542,
+            "response_p99_us": 44.292,
+            "service_p95_us": 27.875,
+            "reads_per_s": 101732.72044070982
+          },
+          "sustained": {
+            "queued_pct": 43.359375,
+            "response_p50_us": 9.792,
+            "response_p95_us": 28.084,
+            "response_p99_us": 32.375,
+            "service_p95_us": 27.75,
+            "reads_per_s": 102970.19678552328
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 0.390625,
+            "response_p50_us": 1.292,
+            "response_p95_us": 1.709,
+            "response_p99_us": 4.542,
+            "service_p95_us": 1.709,
+            "reads_per_s": 105379.06757540547
+          },
+          "sustained": {
+            "queued_pct": 0.537109375,
+            "response_p50_us": 1.292,
+            "response_p95_us": 1.875,
+            "response_p99_us": 7.75,
+            "service_p95_us": 1.792,
+            "reads_per_s": 104533.84497103434
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 59.765625,
+            "response_p50_us": 15.833,
+            "response_p95_us": 35.083,
+            "response_p99_us": 43.125,
+            "service_p95_us": 34.0,
+            "reads_per_s": 30713.918097844515
+          },
+          "sustained": {
+            "queued_pct": 58.3984375,
+            "response_p50_us": 15.875,
+            "response_p95_us": 34.625,
+            "response_p99_us": 40.208,
+            "service_p95_us": 34.5,
+            "reads_per_s": 30714.11788758052
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 58.59375,
+            "response_p50_us": 16.167,
+            "response_p95_us": 37.459,
+            "response_p99_us": 49.584,
+            "service_p95_us": 35.792,
+            "reads_per_s": 30708.674859223454
+          },
+          "sustained": {
+            "queued_pct": 58.203125,
+            "response_p50_us": 16.5,
+            "response_p95_us": 37.209,
+            "response_p99_us": 50.125,
+            "service_p95_us": 34.709,
+            "reads_per_s": 30703.674607769102
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.171875,
+            "response_p50_us": 1.583,
+            "response_p95_us": 2.416,
+            "response_p99_us": 11.041,
+            "service_p95_us": 2.375,
+            "reads_per_s": 104240.59040714348
+          },
+          "sustained": {
+            "queued_pct": 1.26953125,
+            "response_p50_us": 1.875,
+            "response_p95_us": 2.5,
+            "response_p99_us": 11.583,
+            "service_p95_us": 2.458,
+            "reads_per_s": 104112.47295255699
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 45.5078125,
+            "response_p50_us": 9.916,
+            "response_p95_us": 27.25,
+            "response_p99_us": 30.25,
+            "service_p95_us": 27.25,
+            "reads_per_s": 103520.9618237177
+          },
+          "sustained": {
+            "queued_pct": 42.626953125,
+            "response_p50_us": 9.791,
+            "response_p95_us": 27.875,
+            "response_p99_us": 30.666,
+            "service_p95_us": 27.833,
+            "reads_per_s": 103094.96867402688
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.78125,
+            "response_p50_us": 1.167,
+            "response_p95_us": 2.083,
+            "response_p99_us": 8.167,
+            "service_p95_us": 2.083,
+            "reads_per_s": 104654.68251100935
+          },
+          "sustained": {
+            "queued_pct": 0.537109375,
+            "response_p50_us": 1.208,
+            "response_p95_us": 2.042,
+            "response_p99_us": 7.75,
+            "service_p95_us": 1.958,
+            "reads_per_s": 104658.52910105472
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 58.0078125,
+            "response_p50_us": 15.834,
+            "response_p95_us": 34.334,
+            "response_p99_us": 40.584,
+            "service_p95_us": 34.25,
+            "reads_per_s": 30802.2433552792
+          },
+          "sustained": {
+            "queued_pct": 58.59375,
+            "response_p50_us": 15.875,
+            "response_p95_us": 34.459,
+            "response_p99_us": 40.042,
+            "service_p95_us": 34.25,
+            "reads_per_s": 30732.18433082131
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 43.75,
+            "response_p50_us": 9.834,
+            "response_p95_us": 27.875,
+            "response_p99_us": 30.834,
+            "service_p95_us": 27.792,
+            "reads_per_s": 103209.35218819343
+          },
+          "sustained": {
+            "queued_pct": 43.65234375,
+            "response_p50_us": 10.125,
+            "response_p95_us": 27.792,
+            "response_p99_us": 31.75,
+            "service_p95_us": 27.625,
+            "reads_per_s": 103079.98855250583
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.1953125,
+            "response_p50_us": 0.791,
+            "response_p95_us": 2.083,
+            "response_p99_us": 5.458,
+            "service_p95_us": 2.083,
+            "reads_per_s": 104011.33196236008
+          },
+          "sustained": {
+            "queued_pct": 0.78125,
+            "response_p50_us": 1.375,
+            "response_p95_us": 2.125,
+            "response_p99_us": 9.208,
+            "service_p95_us": 2.125,
+            "reads_per_s": 104474.1808909531
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 43.359375,
+            "response_p50_us": 9.542,
+            "response_p95_us": 27.708,
+            "response_p99_us": 30.292,
+            "service_p95_us": 27.708,
+            "reads_per_s": 103219.25548767242
+          },
+          "sustained": {
+            "queued_pct": 42.96875,
+            "response_p50_us": 9.75,
+            "response_p95_us": 27.958,
+            "response_p99_us": 30.208,
+            "service_p95_us": 27.958,
+            "reads_per_s": 103267.80747630802
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 57.2265625,
+            "response_p50_us": 16.041,
+            "response_p95_us": 34.791,
+            "response_p99_us": 39.541,
+            "service_p95_us": 34.416,
+            "reads_per_s": 30789.905169822025
+          },
+          "sustained": {
+            "queued_pct": 58.10546875,
+            "response_p50_us": 15.75,
+            "response_p95_us": 34.208,
+            "response_p99_us": 40.25,
+            "service_p95_us": 34.083,
+            "reads_per_s": 30752.213199717236
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 58.3984375,
+            "response_p50_us": 16.375,
+            "response_p95_us": 34.958,
+            "response_p99_us": 39.625,
+            "service_p95_us": 34.958,
+            "reads_per_s": 30779.758965228975
+          },
+          "sustained": {
+            "queued_pct": 58.49609375,
+            "response_p50_us": 15.541,
+            "response_p95_us": 33.625,
+            "response_p99_us": 39.0,
+            "service_p95_us": 33.625,
+            "reads_per_s": 30798.617829131857
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 41.796875,
+            "response_p50_us": 9.667,
+            "response_p95_us": 27.458,
+            "response_p99_us": 30.083,
+            "service_p95_us": 27.458,
+            "reads_per_s": 103478.14625879555
+          },
+          "sustained": {
+            "queued_pct": 42.138671875,
+            "response_p50_us": 9.458,
+            "response_p95_us": 28.083,
+            "response_p99_us": 31.333,
+            "service_p95_us": 27.917,
+            "reads_per_s": 103250.89094479482
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.5625,
+            "response_p50_us": 1.167,
+            "response_p95_us": 2.5,
+            "response_p99_us": 14.125,
+            "service_p95_us": 2.417,
+            "reads_per_s": 104615.32021269517
+          },
+          "sustained": {
+            "queued_pct": 1.025390625,
+            "response_p50_us": 1.417,
+            "response_p95_us": 2.417,
+            "response_p99_us": 10.167,
+            "service_p95_us": 2.375,
+            "reads_per_s": 104325.87369562138
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 58.10546875,
+        "L": 42.96875,
+        "S": 0.87890625
+      },
+      "response_p50_us": {
+        "E": 15.999500000000001,
+        "L": 9.7085,
+        "S": 1.271
+      },
+      "response_p95_us": {
+        "E": 34.8745,
+        "L": 27.75,
+        "S": 2.375,
+        "EL": {
+          "ratio": 1.2436715737016586,
+          "bounds": [
+            1.2143782383419688,
+            1.296576013942849
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 11.657894736842106,
+          "bounds": [
+            10.9832,
+            14.194075587334016
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 39.875,
+        "L": 30.271,
+        "S": 9.333
+      },
+      "service_p95_us": {
+        "E": 34.333,
+        "L": 27.6665,
+        "S": 2.354
+      },
+      "reads_per_s": {
+        "E": 30765.889981666296,
+        "L": 103305.66969268605,
+        "S": 104611.8306269244,
+        "EL": {
+          "ratio": 3.358569413131053,
+          "bounds": [
+            3.3484318608521733,
+            3.371065742767628
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.0116611983339618,
+          "bounds": [
+            1.0075487304842172,
+            1.0142206750367064
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 58.2763671875,
+        "L": 42.7001953125,
+        "S": 0.9033203125
+      },
+      "response_p50_us": {
+        "E": 15.8545,
+        "L": 9.625,
+        "S": 1.354
+      },
+      "response_p95_us": {
+        "E": 34.5835,
+        "L": 27.9585,
+        "S": 2.3955,
+        "EL": {
+          "ratio": 1.2399059603797675,
+          "bounds": [
+            1.22354961012948,
+            1.2615006062335068
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 11.713053502602182,
+          "bounds": [
+            11.278973509933776,
+            14.021
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 40.229,
+        "L": 30.666,
+        "S": 10.167
+      },
+      "service_p95_us": {
+        "E": 34.5,
+        "L": 27.8125,
+        "S": 2.354
+      },
+      "reads_per_s": {
+        "E": 30735.782713745837,
+        "L": 103186.31916302933,
+        "S": 104355.23514558398,
+        "EL": {
+          "ratio": 3.3566170147919645,
+          "bounds": [
+            3.3524520976110708,
+            3.3618361549515305
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.0119647074704772,
+          "bounds": [
+            1.0098695823047128,
+            1.0151854442773183
+          ],
+          "wins": 12
+        }
+      }
+    }
+  },
+  "burst-short-1+0": {
+    "trials": [
+      {
+        "seed": 4,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 2.34375,
+            "response_p50_us": 1.792,
+            "response_p95_us": 7.5,
+            "response_p99_us": 12.792,
+            "service_p95_us": 7.25,
+            "reads_per_s": 359030.6757449301
+          },
+          "sustained": {
+            "queued_pct": 1.513671875,
+            "response_p50_us": 1.792,
+            "response_p95_us": 6.792,
+            "response_p99_us": 11.5,
+            "service_p95_us": 6.667,
+            "reads_per_s": 358659.2285927934
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 37.5,
+            "response_p50_us": 7.625,
+            "response_p95_us": 27.417,
+            "response_p99_us": 30.125,
+            "service_p95_us": 27.125,
+            "reads_per_s": 357425.54099960346
+          },
+          "sustained": {
+            "queued_pct": 37.79296875,
+            "response_p50_us": 7.5,
+            "response_p95_us": 27.334,
+            "response_p99_us": 31.0,
+            "service_p95_us": 27.25,
+            "reads_per_s": 356868.75479679107
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 56.25,
+            "response_p50_us": 14.625,
+            "response_p95_us": 30.667,
+            "response_p99_us": 39.417,
+            "service_p95_us": 29.625,
+            "reads_per_s": 33552.43725099263
+          },
+          "sustained": {
+            "queued_pct": 55.2734375,
+            "response_p50_us": 14.584,
+            "response_p95_us": 29.709,
+            "response_p99_us": 38.292,
+            "service_p95_us": 29.125,
+            "reads_per_s": 33584.85220233328
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 54.1015625,
+            "response_p50_us": 14.25,
+            "response_p95_us": 30.125,
+            "response_p99_us": 42.667,
+            "service_p95_us": 29.042,
+            "reads_per_s": 33584.21771123205
+          },
+          "sustained": {
+            "queued_pct": 54.78515625,
+            "response_p50_us": 14.708,
+            "response_p95_us": 29.417,
+            "response_p99_us": 35.417,
+            "service_p95_us": 29.333,
+            "reads_per_s": 33602.721088873885
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 38.0859375,
+            "response_p50_us": 7.875,
+            "response_p95_us": 27.375,
+            "response_p99_us": 29.5,
+            "service_p95_us": 27.375,
+            "reads_per_s": 358073.4885082711
+          },
+          "sustained": {
+            "queued_pct": 38.037109375,
+            "response_p50_us": 7.875,
+            "response_p95_us": 27.542,
+            "response_p99_us": 30.625,
+            "service_p95_us": 27.375,
+            "reads_per_s": 356050.9201057428
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 2.734375,
+            "response_p50_us": 1.791,
+            "response_p95_us": 7.375,
+            "response_p99_us": 12.041,
+            "service_p95_us": 7.375,
+            "reads_per_s": 358751.925250252
+          },
+          "sustained": {
+            "queued_pct": 2.1484375,
+            "response_p50_us": 1.625,
+            "response_p95_us": 7.208,
+            "response_p99_us": 11.791,
+            "service_p95_us": 7.125,
+            "reads_per_s": 359057.42058301537
+          }
+        }
+      },
+      {
+        "seed": 5,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 0.5859375,
+            "response_p50_us": 1.958,
+            "response_p95_us": 7.0,
+            "response_p99_us": 9.833,
+            "service_p95_us": 7.0,
+            "reads_per_s": 360738.0308552134
+          },
+          "sustained": {
+            "queued_pct": 1.5625,
+            "response_p50_us": 1.917,
+            "response_p95_us": 6.75,
+            "response_p99_us": 11.375,
+            "service_p95_us": 6.583,
+            "reads_per_s": 360335.57964645745
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 54.8828125,
+            "response_p50_us": 15.042,
+            "response_p95_us": 29.75,
+            "response_p99_us": 38.625,
+            "service_p95_us": 29.458,
+            "reads_per_s": 33558.65629735404
+          },
+          "sustained": {
+            "queued_pct": 56.25,
+            "response_p50_us": 14.833,
+            "response_p95_us": 30.792,
+            "response_p99_us": 40.083,
+            "service_p95_us": 29.833,
+            "reads_per_s": 33596.766781141916
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 37.109375,
+            "response_p50_us": 7.791,
+            "response_p95_us": 27.708,
+            "response_p99_us": 30.083,
+            "service_p95_us": 27.708,
+            "reads_per_s": 357369.23283683485
+          },
+          "sustained": {
+            "queued_pct": 36.279296875,
+            "response_p50_us": 7.416,
+            "response_p95_us": 27.041,
+            "response_p99_us": 29.375,
+            "service_p95_us": 27.0,
+            "reads_per_s": 356460.15063656215
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 35.15625,
+            "response_p50_us": 7.583,
+            "response_p95_us": 27.458,
+            "response_p99_us": 29.083,
+            "service_p95_us": 27.458,
+            "reads_per_s": 358176.60397296963
+          },
+          "sustained": {
+            "queued_pct": 35.546875,
+            "response_p50_us": 7.25,
+            "response_p95_us": 26.75,
+            "response_p99_us": 29.166,
+            "service_p95_us": 26.708,
+            "reads_per_s": 357629.9570700519
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 55.2734375,
+            "response_p50_us": 14.292,
+            "response_p95_us": 29.75,
+            "response_p99_us": 37.834,
+            "service_p95_us": 29.334,
+            "reads_per_s": 33602.1852894355
+          },
+          "sustained": {
+            "queued_pct": 55.76171875,
+            "response_p50_us": 14.334,
+            "response_p95_us": 29.792,
+            "response_p99_us": 38.459,
+            "service_p95_us": 29.542,
+            "reads_per_s": 33586.29803249523
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.171875,
+            "response_p50_us": 1.292,
+            "response_p95_us": 3.0,
+            "response_p99_us": 10.375,
+            "service_p95_us": 2.958,
+            "reads_per_s": 360464.37370091135
+          },
+          "sustained": {
+            "queued_pct": 1.07421875,
+            "response_p50_us": 1.25,
+            "response_p95_us": 3.375,
+            "response_p99_us": 10.917,
+            "service_p95_us": 2.875,
+            "reads_per_s": 336924.2590222568
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 34.5703125,
+            "response_p50_us": 8.0,
+            "response_p95_us": 27.459,
+            "response_p99_us": 29.084,
+            "service_p95_us": 27.459,
+            "reads_per_s": 357967.95489767776
+          },
+          "sustained": {
+            "queued_pct": 38.0859375,
+            "response_p50_us": 8.125,
+            "response_p95_us": 27.667,
+            "response_p99_us": 30.75,
+            "service_p95_us": 27.625,
+            "reads_per_s": 357357.8430983579
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.3671875,
+            "response_p50_us": 1.292,
+            "response_p95_us": 3.25,
+            "response_p99_us": 11.542,
+            "service_p95_us": 3.0,
+            "reads_per_s": 361252.6269391072
+          },
+          "sustained": {
+            "queued_pct": 1.220703125,
+            "response_p50_us": 1.292,
+            "response_p95_us": 3.0,
+            "response_p99_us": 10.75,
+            "service_p95_us": 2.917,
+            "reads_per_s": 360885.03677480394
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 54.6875,
+            "response_p50_us": 14.541,
+            "response_p95_us": 29.583,
+            "response_p99_us": 37.125,
+            "service_p95_us": 29.333,
+            "reads_per_s": 33542.63626154499
+          },
+          "sustained": {
+            "queued_pct": 55.029296875,
+            "response_p50_us": 14.5,
+            "response_p95_us": 29.541,
+            "response_p99_us": 38.75,
+            "service_p95_us": 29.166,
+            "reads_per_s": 33597.57320934883
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 54.8828125,
+            "response_p50_us": 14.666,
+            "response_p95_us": 29.791,
+            "response_p99_us": 37.75,
+            "service_p95_us": 29.5,
+            "reads_per_s": 33571.046923833244
+          },
+          "sustained": {
+            "queued_pct": 54.98046875,
+            "response_p50_us": 14.375,
+            "response_p95_us": 29.541,
+            "response_p99_us": 36.791,
+            "service_p95_us": 29.375,
+            "reads_per_s": 33577.85829638935
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.5625,
+            "response_p50_us": 1.334,
+            "response_p95_us": 7.042,
+            "response_p99_us": 11.709,
+            "service_p95_us": 4.75,
+            "reads_per_s": 360692.6259014753
+          },
+          "sustained": {
+            "queued_pct": 1.513671875,
+            "response_p50_us": 1.334,
+            "response_p95_us": 3.584,
+            "response_p99_us": 10.875,
+            "service_p95_us": 3.125,
+            "reads_per_s": 360163.79188533686
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 37.890625,
+            "response_p50_us": 8.292,
+            "response_p95_us": 27.875,
+            "response_p99_us": 29.375,
+            "service_p95_us": 27.875,
+            "reads_per_s": 358939.73816453025
+          },
+          "sustained": {
+            "queued_pct": 37.109375,
+            "response_p50_us": 7.667,
+            "response_p95_us": 27.5,
+            "response_p99_us": 29.5,
+            "service_p95_us": 27.458,
+            "reads_per_s": 357382.6281624054
+          }
+        }
+      },
+      {
+        "seed": 8,
+        "order": "SEL",
+        "S": {
+          "first": {
+            "queued_pct": 1.3671875,
+            "response_p50_us": 2.042,
+            "response_p95_us": 7.125,
+            "response_p99_us": 11.25,
+            "service_p95_us": 7.125,
+            "reads_per_s": 361593.0637869926
+          },
+          "sustained": {
+            "queued_pct": 2.099609375,
+            "response_p50_us": 2.0,
+            "response_p95_us": 7.334,
+            "response_p99_us": 12.042,
+            "service_p95_us": 7.292,
+            "reads_per_s": 360438.970202273
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 55.859375,
+            "response_p50_us": 14.542,
+            "response_p95_us": 29.792,
+            "response_p99_us": 35.834,
+            "service_p95_us": 29.542,
+            "reads_per_s": 33585.18448814101
+          },
+          "sustained": {
+            "queued_pct": 56.0546875,
+            "response_p50_us": 14.625,
+            "response_p95_us": 29.5,
+            "response_p99_us": 38.084,
+            "service_p95_us": 29.334,
+            "reads_per_s": 33607.755656353
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 37.109375,
+            "response_p50_us": 8.041,
+            "response_p95_us": 28.0,
+            "response_p99_us": 29.416,
+            "service_p95_us": 28.0,
+            "reads_per_s": 356975.1607061798
+          },
+          "sustained": {
+            "queued_pct": 37.3046875,
+            "response_p50_us": 7.708,
+            "response_p95_us": 27.666,
+            "response_p99_us": 29.833,
+            "service_p95_us": 27.666,
+            "reads_per_s": 356830.0602892129
+          }
+        }
+      },
+      {
+        "seed": 6,
+        "order": "SLE",
+        "S": {
+          "first": {
+            "queued_pct": 0.78125,
+            "response_p50_us": 1.417,
+            "response_p95_us": 3.042,
+            "response_p99_us": 11.375,
+            "service_p95_us": 3.0,
+            "reads_per_s": 361213.06277181656
+          },
+          "sustained": {
+            "queued_pct": 1.611328125,
+            "response_p50_us": 1.417,
+            "response_p95_us": 3.042,
+            "response_p99_us": 11.125,
+            "service_p95_us": 2.917,
+            "reads_per_s": 360611.1410171923
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 39.0625,
+            "response_p50_us": 8.542,
+            "response_p95_us": 28.084,
+            "response_p99_us": 31.834,
+            "service_p95_us": 27.875,
+            "reads_per_s": 356192.24360440933
+          },
+          "sustained": {
+            "queued_pct": 39.6484375,
+            "response_p50_us": 8.542,
+            "response_p95_us": 30.042,
+            "response_p99_us": 61.917,
+            "service_p95_us": 28.292,
+            "reads_per_s": 343302.6808757628
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 55.859375,
+            "response_p50_us": 14.167,
+            "response_p95_us": 30.375,
+            "response_p99_us": 36.917,
+            "service_p95_us": 30.125,
+            "reads_per_s": 33592.162047341226
+          },
+          "sustained": {
+            "queued_pct": 55.078125,
+            "response_p50_us": 14.334,
+            "response_p95_us": 29.542,
+            "response_p99_us": 36.292,
+            "service_p95_us": 29.25,
+            "reads_per_s": 33605.50520874344
+          }
+        }
+      },
+      {
+        "seed": 11,
+        "order": "LSE",
+        "L": {
+          "first": {
+            "queued_pct": 40.8203125,
+            "response_p50_us": 8.291,
+            "response_p95_us": 29.25,
+            "response_p99_us": 41.583,
+            "service_p95_us": 27.875,
+            "reads_per_s": 350803.8337619017
+          },
+          "sustained": {
+            "queued_pct": 38.037109375,
+            "response_p50_us": 8.208,
+            "response_p95_us": 28.291,
+            "response_p99_us": 31.458,
+            "service_p95_us": 28.083,
+            "reads_per_s": 355977.45128408435
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.171875,
+            "response_p50_us": 1.375,
+            "response_p95_us": 2.959,
+            "response_p99_us": 10.5,
+            "service_p95_us": 2.959,
+            "reads_per_s": 360029.39130213356
+          },
+          "sustained": {
+            "queued_pct": 1.318359375,
+            "response_p50_us": 1.334,
+            "response_p95_us": 3.042,
+            "response_p99_us": 10.917,
+            "service_p95_us": 2.959,
+            "reads_per_s": 360512.3071478142
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 57.03125,
+            "response_p50_us": 15.416,
+            "response_p95_us": 29.75,
+            "response_p99_us": 38.541,
+            "service_p95_us": 29.5,
+            "reads_per_s": 33611.31431358205
+          },
+          "sustained": {
+            "queued_pct": 56.396484375,
+            "response_p50_us": 14.958,
+            "response_p95_us": 31.041,
+            "response_p99_us": 47.958,
+            "service_p95_us": 29.916,
+            "reads_per_s": 33517.964056358855
+          }
+        }
+      },
+      {
+        "seed": 7,
+        "order": "ELS",
+        "E": {
+          "first": {
+            "queued_pct": 55.078125,
+            "response_p50_us": 14.459,
+            "response_p95_us": 29.292,
+            "response_p99_us": 34.042,
+            "service_p95_us": 29.209,
+            "reads_per_s": 33638.53211904216
+          },
+          "sustained": {
+            "queued_pct": 55.224609375,
+            "response_p50_us": 14.375,
+            "response_p95_us": 29.5,
+            "response_p99_us": 34.542,
+            "service_p95_us": 29.375,
+            "reads_per_s": 33582.9185108871
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 39.2578125,
+            "response_p50_us": 7.667,
+            "response_p95_us": 27.334,
+            "response_p99_us": 29.417,
+            "service_p95_us": 27.334,
+            "reads_per_s": 357028.9520898583
+          },
+          "sustained": {
+            "queued_pct": 38.427734375,
+            "response_p50_us": 7.792,
+            "response_p95_us": 27.209,
+            "response_p99_us": 30.25,
+            "service_p95_us": 27.209,
+            "reads_per_s": 355627.35302334005
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 2.1484375,
+            "response_p50_us": 1.292,
+            "response_p95_us": 4.0,
+            "response_p99_us": 10.583,
+            "service_p95_us": 3.542,
+            "reads_per_s": 360048.41277763265
+          },
+          "sustained": {
+            "queued_pct": 1.5625,
+            "response_p50_us": 1.333,
+            "response_p95_us": 3.75,
+            "response_p99_us": 11.292,
+            "service_p95_us": 3.083,
+            "reads_per_s": 360153.8704220647
+          }
+        }
+      },
+      {
+        "seed": 10,
+        "order": "LES",
+        "L": {
+          "first": {
+            "queued_pct": 36.9140625,
+            "response_p50_us": 7.625,
+            "response_p95_us": 26.75,
+            "response_p99_us": 28.5,
+            "service_p95_us": 26.75,
+            "reads_per_s": 358737.5343831624
+          },
+          "sustained": {
+            "queued_pct": 35.302734375,
+            "response_p50_us": 7.125,
+            "response_p95_us": 27.167,
+            "response_p99_us": 30.125,
+            "service_p95_us": 27.167,
+            "reads_per_s": 356885.25525997055
+          }
+        },
+        "E": {
+          "first": {
+            "queued_pct": 54.4921875,
+            "response_p50_us": 14.958,
+            "response_p95_us": 29.958,
+            "response_p99_us": 37.916,
+            "service_p95_us": 29.666,
+            "reads_per_s": 33570.4192143183
+          },
+          "sustained": {
+            "queued_pct": 56.298828125,
+            "response_p50_us": 14.625,
+            "response_p95_us": 30.416,
+            "response_p99_us": 38.0,
+            "service_p95_us": 29.916,
+            "reads_per_s": 33567.05491844092
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 2.1484375,
+            "response_p50_us": 1.667,
+            "response_p95_us": 7.542,
+            "response_p99_us": 11.667,
+            "service_p95_us": 7.458,
+            "reads_per_s": 359955.1813616957
+          },
+          "sustained": {
+            "queued_pct": 1.513671875,
+            "response_p50_us": 1.833,
+            "response_p95_us": 5.125,
+            "response_p99_us": 11.125,
+            "service_p95_us": 5.125,
+            "reads_per_s": 359881.3757628394
+          }
+        }
+      },
+      {
+        "seed": 9,
+        "order": "ESL",
+        "E": {
+          "first": {
+            "queued_pct": 57.03125,
+            "response_p50_us": 14.625,
+            "response_p95_us": 30.083,
+            "response_p99_us": 38.458,
+            "service_p95_us": 29.75,
+            "reads_per_s": 33623.47550079025
+          },
+          "sustained": {
+            "queued_pct": 54.78515625,
+            "response_p50_us": 14.583,
+            "response_p95_us": 29.416,
+            "response_p99_us": 35.208,
+            "service_p95_us": 29.333,
+            "reads_per_s": 33569.77998307605
+          }
+        },
+        "S": {
+          "first": {
+            "queued_pct": 1.7578125,
+            "response_p50_us": 1.291,
+            "response_p95_us": 5.458,
+            "response_p99_us": 12.166,
+            "service_p95_us": 3.041,
+            "reads_per_s": 360873.6278126451
+          },
+          "sustained": {
+            "queued_pct": 1.513671875,
+            "response_p50_us": 1.333,
+            "response_p95_us": 3.625,
+            "response_p99_us": 11.0,
+            "service_p95_us": 3.208,
+            "reads_per_s": 360338.04308792646
+          }
+        },
+        "L": {
+          "first": {
+            "queued_pct": 35.546875,
+            "response_p50_us": 6.875,
+            "response_p95_us": 26.583,
+            "response_p99_us": 29.75,
+            "service_p95_us": 26.375,
+            "reads_per_s": 358773.81841615774
+          },
+          "sustained": {
+            "queued_pct": 36.572265625,
+            "response_p50_us": 7.791,
+            "response_p95_us": 27.208,
+            "response_p99_us": 29.291,
+            "service_p95_us": 27.208,
+            "reads_per_s": 356997.89625664277
+          }
+        }
+      }
+    ],
+    "first": {
+      "queued_pct": {
+        "E": 55.17578125,
+        "L": 37.3046875,
+        "S": 1.46484375
+      },
+      "response_p50_us": {
+        "E": 14.5835,
+        "L": 7.833,
+        "S": 1.396
+      },
+      "response_p95_us": {
+        "E": 29.7915,
+        "L": 27.4585,
+        "S": 6.229,
+        "EL": {
+          "ratio": 1.0794641932235787,
+          "bounds": [
+            1.064,
+            1.1199252336448597
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 4.414428937030594,
+          "bounds": [
+            3.6556,
+            9.232084155161079
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 37.875,
+        "L": 29.4585,
+        "S": 11.4585
+      },
+      "service_p95_us": {
+        "E": 29.5,
+        "L": 27.4585,
+        "S": 4.146
+      },
+      "reads_per_s": {
+        "E": 33584.70109968653,
+        "L": 357696.7479486406,
+        "S": 360578.49980119336,
+        "EL": {
+          "ratio": 10.6560345993339,
+          "bounds": [
+            10.603433119381533,
+            10.686120184944109
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.007422227280577,
+          "bounds": [
+            1.0033942558607005,
+            1.0140958127459492
+          ],
+          "wins": 12
+        }
+      }
+    },
+    "sustained": {
+      "queued_pct": {
+        "E": 55.2490234375,
+        "L": 37.548828125,
+        "S": 1.513671875
+      },
+      "response_p50_us": {
+        "E": 14.5835,
+        "L": 7.7495,
+        "S": 1.3755000000000002
+      },
+      "response_p95_us": {
+        "E": 29.5415,
+        "L": 27.417,
+        "S": 3.6875,
+        "EL": {
+          "ratio": 1.082676341515715,
+          "bounds": [
+            1.066290753994072,
+            1.1195936246181029
+          ],
+          "wins": 11
+        },
+        "LS": {
+          "ratio": 7.380694252873563,
+          "bounds": [
+            3.8210321864594894,
+            9.300131492439185
+          ],
+          "wins": 12
+        }
+      },
+      "response_p99_us": {
+        "E": 38.042,
+        "L": 30.1875,
+        "S": 11.125
+      },
+      "service_p95_us": {
+        "E": 29.3545,
+        "L": 27.3125,
+        "S": 3.1665
+      },
+      "reads_per_s": {
+        "E": 33585.57511741425,
+        "L": 356849.407543002,
+        "S": 360249.68576589716,
+        "EL": {
+          "ratio": 10.623190883270421,
+          "bounds": [
+            10.589530892261514,
+            10.643401523939215
+          ],
+          "wins": 12
+        },
+        "LS": {
+          "ratio": 1.0096132047724766,
+          "bounds": [
+            1.0050171772449563,
+            1.0127391660549614
+          ],
+          "wins": 11
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "baseline": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "dirty": false,
+  "binary": "4d73d7090d76f9829f446b873d5df658bd72fcf3722c02212896265ad6220966",
+  "lab": "77d35780c00424f31a7c38c00cbe1670c3b1e6d6",
+  "modules": {
+    "lookup.rs": "a4d748e4b4edb6c26b75add38f14dc04fd53ac92c5ac84a41041cfb56e18a100",
+    "slots.rs": "08a74532a9ac589a3102d7f43bf939854a7512f7e6d74800913a18a95fc8dbf9",
+    "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+    "snapshot.rs": "d844803577292fcc6ed57bef8f8b4166a2d7f9d618318992bdb12cc502e87237",
+    "main.rs": "caf239bf1219d025c41aed6076daf5a55935023bc9fe42dbe1c6b4f075b4fa0a",
+    "lazy.rs": "3319a243d565a738a7785379148f885db0cde40d82da4153667945e6a9ff70f0",
+    "scheduled.rs": "9a9a78f89f5750a1e48309d72646a8c2e63500651b0d3b60c3b80242decc84dc",
+    "timing.rs": "a646eeb7796319b1385e6b4cd4c232cdd88f11211b2bbbbac72831e6d46d344f"
+  },
+  "patches": {
+    "snapshot.patch": "976b8f7d7213756b370b681a9f0c88a41382ef77ec3dabf22cec18e0eb2d26c3",
+    "sustained.patch": "7931ee720045c39d553bcbab942995022ec9eb4503db70b2ede30157f30a8bc7"
+  }
+}

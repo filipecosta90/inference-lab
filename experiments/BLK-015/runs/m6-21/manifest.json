@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "A reference-counted lazy snapshot reduces sustained writer p95 during bursts while preserving reader throughput.",
+  "lab_commit": "77d35780c00424f31a7c38c00cbe1670c3b1e6d6",
+  "upstream_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "baseline_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "candidate_commit": "77d35780c00424f31a7c38c00cbe1670c3b1e6d6",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.13.15"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 77d35780c00424f31a7c38c00cbe1670c3b1e6d6",
+    "git clone --no-checkout https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell.git .cache/upstream",
+    "git -C .cache/upstream fetch origin cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "git -C .cache/upstream fetch https://github.com/filipecosta90/deepseek-v4.1-flash-1214-rust-blackwell.git d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.sustained_owners --output .cache/lazy-m6-21"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU query_owners sustained burst startup first penalty writer contention lazy hashing",
+    "related_query": "BLK-015 prefix owner index shorter read lock immutable snapshot failures CPU regressions",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "77d35780c00424f31a7c38c00cbe1670c3b1e6d6",
+    "evidence_ids": [
+      "blk015-m6-20",
+      "blk015-m6-16",
+      "blk015-m6-17",
+      "blk015-m6-19",
+      "blk015-m6-15",
+      "blk015-m6-18",
+      "blk015-m6-02",
+      "blk015-m6-03",
+      "blk015-m6-07",
+      "blk015-m6-08"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-17",
+      "blk015-design",
+      "blk015-m6-03",
+      "blk015-m6-15",
+      "blk015-m6-16",
+      "blk015-m6-18",
+      "blk015-m6-19",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-05"
+    ]
+  },
+  "correctness": {
+    "reference": "Longest same-salt token prefix in each live rank, strict final token excluded and rounded down to 64-token blocks.",
+    "status": "passed",
+    "tolerances": "Exact equality of the entire 16-rank vector.",
+    "observed": "All three slot-corrected implementations passed 79,737 token oracle queries. Observations include the pre-fix index as a negative control. Six Rust tests passed. Checked every concurrent lookup against all 16 ranks and verified scheduled traces and FIFO timings."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "With one mixed reader and two competitors, snapshot writer p95 fell from 36.21 to 2.29 us versus lazy. Median paired reader rate increased 10.6%. All 84 active sustained pairs favored the snapshot at writer p95.",
+    "profiling": "CPU wall times in the first 512 and subsequent 2048 updates per arm with continuous readers. No PMU counters, server, GPU, CUDA, or device transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/protocol.md",
+      "sha256": "3beb1aa691824f46bdb913c2cba5c469cd09a2a68d20a0fc2890a547a691c66a"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/system.txt",
+      "sha256": "d2e88cf470ee0e1c938dcf233580fe0d6cedff3831270c8b1de6e41c582b0189"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/samples.json.gz",
+      "sha256": "f13bd2411f38b7249780dce7a85995608c0c0573b6c0edccf37662eee0617bfe"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/summary.json",
+      "sha256": "85e97851ad1c0e4447c531ea852546b0c977ee2a293a5e093a98c2df9f255b9e"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/source.json",
+      "sha256": "8480d47f5269d012c0466ff4f3df494800f0e14d829399bbc7b6ff3b4e0650ad"
+    },
+    {
+      "role": "correctness",
+      "path": "observations.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/memory-0.json",
+      "sha256": "4c3c42503d5a009122c024f433d45b123a31582fd1659046992e4c59ff1d5c1d"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-21/memory-1.json",
+      "sha256": "5259893df28f63dfacf2def410b802c178f8dfb306db56799f75de4eac5ef36f"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Snapshot passed the synthetic gates. First-position effects persisted for eager even late in a continuous run. These highly overlapping long prompts do not characterize short queries, long writes or memory pressure.",
+  "next_steps": "Test prompt misses, short reads, larger registrations and sparse or crowded tables before considering integration.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "4d73d7090d76f9829f446b873d5df658bd72fcf3722c02212896265ad6220966",
+    "baseline": "PR 10 eager DpL1PrefixIndex",
+    "mode": "sustained",
+    "extraction_pin": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "candidate": "benchmarks/cpu-owners/lazy.patch",
+    "patch_sha256": "eb33b17b4f4d926cc1b2bc47bc51805f9ce7ec45cb2ee2af410ab770e6bc6641",
+    "extra_patches": {
+      "snapshot.patch": "976b8f7d7213756b370b681a9f0c88a41382ef77ec3dabf22cec18e0eb2d26c3",
+      "sustained.patch": "7931ee720045c39d553bcbab942995022ec9eb4503db70b2ede30157f30a8bc7"
+    },
+    "trace_seed": 21,
+    "guide_lock": "sources.lock.json"
+  }
+}
