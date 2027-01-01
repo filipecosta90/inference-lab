@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-22",
+  "experiment_id": "BLK-015",
+  "git_commit": "f75531e9abf652ae44b9711d1f72a72881b00294",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/f75531e9abf652ae44b9711d1f72a72881b00294",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-22/manifest.json",
+      "sha256": "745b3acfe998ba23f029f64e01b5edb2925fa625da75384fce7dec8d93620a2b"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-22/results.md",
+      "sha256": "f502bd2cea41eed7a5c8d57f1f0da0cf2c4f8600216801349741da4e6f09d614"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-22/samples.json.gz",
+      "sha256": "7895549ae9b12f6510ebd280cb140313bdd16ae5d42ed42b92936e59424016ad"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners snapshot and guarded-snapshot regressions. Four-reader short miss writer p95 1.417 to 22.062 us, guard 1.645 us. Guard lost 10.2% reader throughput on single-reader misses. Long matching queries benefited but neither is a broad default.",
+  "schema_version": 1,
+  "author": "codex"
+}
