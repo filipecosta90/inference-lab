@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-26",
+  "experiment_id": "BLK-015",
+  "git_commit": "b30a19282e8962518e9eca975540b66094190f56",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/b30a19282e8962518e9eca975540b66094190f56",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-26/manifest.json",
+      "sha256": "ea9aafb66b0b14b84f6fc2860e5ad3d079112377392f35c0eaff458a9c2ca4d5"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-26/results.md",
+      "sha256": "854c2afeffcf845fd6c6e8856948ec7708439b4c2e5d53ff3d078247bb63534a"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-26/samples.json.gz",
+      "sha256": "544a36e5848bff602d80aba15e6d38197957f3e9304a7dd7fb6978152a8ae17b"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners final comparison costs. Chain minus lazy 3.70 us with 1 match, 3.64 us with 92 for one mixed reader. Gap tracks depth despite one guide. Investigate indexed hash extension loop.",
+  "schema_version": 1,
+  "author": "codex"
+}
