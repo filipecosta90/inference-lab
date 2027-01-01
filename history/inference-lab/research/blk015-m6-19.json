@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-19",
+  "experiment_id": "BLK-015",
+  "git_commit": "618529449e36f53e57cc5d2363f45a74bfdf7f89",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/618529449e36f53e57cc5d2363f45a74bfdf7f89",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-19/manifest.json",
+      "sha256": "6d8199f94b176c56eaa2d66f2603c0593d41cd127fc2ab6b9661dc1c714a73f0"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-19/results.md",
+      "sha256": "7d537869c23af7b9fbbd9e93b9dee41667e709f6ba95716f43693676f20bf484"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-19/samples.json.gz",
+      "sha256": "64a2c92cf8acc7adee56038227b309a14d5a522ba4b2620eaafa8a7a0f665a45"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners lazy hash burst replays with placement sampling outside locks. Two competing tasks produced 13/40 plain losses, every loss lazy first. Cross-class reader samples coincided with slow writes. Verify same-arm order controls.",
+  "schema_version": 1,
+  "author": "codex"
+}
