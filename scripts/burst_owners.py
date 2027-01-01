@@ -77,11 +77,11 @@ def design():
         yield from cases
 
 
-def prepare(repo, root, out):
+def prepare(repo, root, out, probe=instrument):
     binaries = {}
     sources = {}
     expected = json.loads((PREVIOUS / "observations.json").read_text())
-    for name, transform in (("plain", None), ("trace", instrument)):
+    for name, transform in (("plain", None), ("trace", probe)):
         crate = root / name
         exe = build(repo, crate, transform=transform)
         observed = [json.loads(row) for row in subprocess.check_output([exe], cwd=crate).splitlines()]
