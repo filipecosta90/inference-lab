@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-18",
+  "experiment_id": "BLK-015",
+  "git_commit": "9c545c3f009c8ad866b277db1d81398549cc3c9a",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/9c545c3f009c8ad866b277db1d81398549cc3c9a",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-18/manifest.json",
+      "sha256": "53c232428a11b843c5ea59c78f5e34deb49ea405aa85355e1dd04fd0aa5e88e6"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-18/results.md",
+      "sha256": "938124c73b01ebe08e8f216833a7a863b3d8d48840e228a4c6ea8390b2edbaf6"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-18/samples.json.gz",
+      "sha256": "1eb72221ced71b8f56e2e55e57b4719d6bfb3cf46bc30794c530d6a07661f815"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners lazy hash burst replays. One severe loss in 60 original binary pairs on seed 0. Lock instrumentation distorted reader rate. Long writes largely overlapped reader holds. M and E CPU placement clustered with slow runs in both arms. Check unmodified locks under CPU load.",
+  "schema_version": 1,
+  "author": "codex"
+}
