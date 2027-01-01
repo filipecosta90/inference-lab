@@ -39,6 +39,11 @@ which eviction can leave inaccurate ownership hints. Tracking rank-local
 slot numbers eliminated all 4,367 disagreements in a synthetic stress trace
 and passed 13 timing controls.
 
+[Lazy owner lookup](runs/m6-15/results.md) avoided hashing the rest of
+a long prompt when only the first block matched. The [writer interval
+study](runs/m6-16/results.md) found adverse median latency for one deep
+reader at two fixed update periods. Keep the candidate experimental.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

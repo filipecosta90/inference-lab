@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from scripts.blk015 import ARMS, ROOT, history, schedule, sha, write_json
 from scripts.owner_index import TARGET, analyze, prepare
 from scripts.verify_blk015 import require
+from scripts.validate_manifest import validate
 
 BASE = "d681761e2a134bed303a4d61bde2afd5bfbbafc1"
 QUERIES = (
@@ -104,14 +105,54 @@ def stats(raw):
     return dict(queries=analyze(raw["queries"], CASES, decisions()), locks=lock_stats(raw["locks"]))
 
 
+def verify_run(folder):
+    def read(name):
+        return json.loads((folder / name).read_text())
+
+    doc = read("manifest.json")
+    errors = validate(doc, folder)
+    require(not errors, str(errors))
+    required = {"system.txt", "protocol.md", "billing.json", "memory-0.json", "memory-1.json",
+                "source.json", "observations.json", "samples.json.gz", "summary.json"}
+    require(required == {a["path"] for a in doc["artifacts"]}, "missing evidence")
+    context = read("source.json")
+    require(doc["experiment_id"] == "BLK-015" and not context["dirty"]
+            and doc["baseline_commit"] == doc["upstream_commit"] == context["baseline"] == BASE
+            and doc["lab_commit"] == doc["candidate_commit"] == context["lab"]
+            and context["binary"] == doc["design"]["binary"], "source mismatch")
+    patch = ROOT / "benchmarks/cpu-owners/lazy.patch"
+    require(sha(patch.read_bytes()) == doc["design"]["patch_sha256"], "wrong patch")
+    require(doc["cost"] == read("billing.json"), "billing mismatch")
+    require(read("observations.json") == json.loads(
+        (folder.parent / "m6-14/observations.json").read_text()), "wrong oracle trace")
+    for i, prefix in enumerate(("", "related_")):
+        prior = read(f"memory-{i}.json")
+        require(prior["query"] == doc["memory_search"][prefix + "query"]
+                and prior["history_commit"] == context["lab"]
+                and [r["id"] for r in prior["records"]] == doc["memory_search"][prefix + "evidence_ids"],
+                "history mismatch")
+    raw = json.loads(gzip.decompress((folder / "samples.json.gz").read_bytes()))
+    mode = "intervals" if "intervals" in raw else "paired"
+    require(doc["design"]["mode"] == mode, "wrong measurement mode")
+    results = stats(raw)
+    require(results == read("summary.json"), "timing summary mismatch")
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
-    parser.add_argument("--output", type=Path, required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path)
+    action.add_argument("--verify", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--paired", action="store_true")
     mode.add_argument("--intervals", action="store_true")
     args = parser.parse_args()
+    if args.verify:
+        data = verify_run(args.verify)
+        print("Verified", {k: len(v) for k, v in data.items()})
+        return
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
     if (args.paired or args.intervals) and dirty:
         parser.error("clean lab checkout required")

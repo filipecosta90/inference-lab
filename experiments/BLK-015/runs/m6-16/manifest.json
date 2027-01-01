@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Computing prompt block hashes only when required reduces L1 query time and contention under shared headers.",
+  "lab_commit": "d42e688cf2a24ebcd5480c50bf3b115aaed7fd9f",
+  "upstream_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "baseline_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "candidate_commit": "d42e688cf2a24ebcd5480c50bf3b115aaed7fd9f",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach d42e688cf2a24ebcd5480c50bf3b115aaed7fd9f",
+    "git -C .cache/upstream fetch origin cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "git -C .cache/upstream fetch https://github.com/filipecosta90/deepseek-v4.1-flash-1214-rust-blackwell.git d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.lazy_owners --intervals --output .cache/lazy-m6-16"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU query_owners hash writer contention jitter intervals deep reader regression",
+    "related_query": "BLK-015 CPU rank slot owner index lock contention concurrent writers regression slow misses",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "d42e688cf2a24ebcd5480c50bf3b115aaed7fd9f",
+    "evidence_ids": [
+      "blk015-m6-15",
+      "blk015-m6-12",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-04",
+      "blk015-m6-05",
+      "blk015-m6-14",
+      "blk015-traces",
+      "blk015-identity",
+      "blk015-m6-03"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-12",
+      "blk015-m6-13",
+      "blk015-m6-14",
+      "blk015-m6-02",
+      "blk015-m6-06",
+      "blk015-m6-08",
+      "blk015-m6-01",
+      "blk015-m6-09",
+      "blk015-m6-10",
+      "blk015-m6-15"
+    ]
+  },
+  "correctness": {
+    "reference": "Longest same-salt token prefix in each live rank, strict final token excluded and rounded down to 64-token blocks.",
+    "status": "passed",
+    "tolerances": "Exact equality of the entire 16-rank vector.",
+    "observed": "Both slot-corrected implementations passed 79,737 token oracle queries. Observations include the pre-fix index as a negative control. All four Rust tests passed."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "One deep reader with varying requested intervals improved median writer time from 21.79 to 15.47 us. The 100 and 150 us fixed schedules regressed. Four shared-header readers with variable intervals reduced p95 from 104.38 to 11.81 us.",
+    "profiling": "Warm CPU wall time for index lookups and updates. No PMU counters, server, GPU, CUDA, or device transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/protocol.md",
+      "sha256": "21df97292668bfb356e31fe8daea19a8782bbe1f0a03b8bb4b4bc3bd9f0d1c43"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/system.txt",
+      "sha256": "e40f9d0e4aefaeb63f510c27d8129db8c2c9c8d0741a153213a32398e5acc535"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/samples.json.gz",
+      "sha256": "2b42101a427dd3bf6594120d9f748d35263be684b314f7d561a78172d1b5f5f0"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/summary.json",
+      "sha256": "92149eb30fdc98e14ba174a2e43f17ef9dc292994df89cc0820d146696a69e3d"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/source.json",
+      "sha256": "ca905f4d9ed155a56e8f7d66ee5bd2a072d46e29eafbce93a1ce485fe59c1524"
+    },
+    {
+      "role": "correctness",
+      "path": "observations.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/memory-0.json",
+      "sha256": "ce25aaf64d286970eee3c9108e187673eb070b3eed8f55adc1829017a3ee75f0"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-16/memory-1.json",
+      "sha256": "9f376240798cdf96a75e7c034d3e3024672a4eae47880fb7a653c3acf7bc08b8"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Writer results depend on timing. Do not extrapolate these closed-loop measurements to real traffic.",
+  "next_steps": "Collect real request interarrival and prefix depth distributions. Replay them with independent writer arrivals before recommending deployment.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "b5025eae6d8926f400f5db1183118d69185001e1120265541066be4e2734195a",
+    "baseline": "PR 10 eager DpL1PrefixIndex",
+    "mode": "intervals",
+    "extraction_pin": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "candidate": "benchmarks/cpu-owners/lazy.patch",
+    "patch_sha256": "eb33b17b4f4d926cc1b2bc47bc51805f9ce7ec45cb2ee2af410ab770e6bc6641",
+    "trace_seed": 17,
+    "guide_lock": "sources.lock.json"
+  }
+}
