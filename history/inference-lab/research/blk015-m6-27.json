@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-27",
+  "experiment_id": "BLK-015",
+  "git_commit": "5de7b0f90d776fa168428da4128e4c3ac681757f",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/5de7b0f90d776fa168428da4128e4c3ac681757f",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-27/manifest.json",
+      "sha256": "f41b622eb236cf2e9f2c6c01521094466aa634adf887e81a31fd877d12342c27"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-27/results.md",
+      "sha256": "2b2375168f82b41b74c7232271c77719d134a9b92286acd2231b0c4915cbf513"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-27/samples.json.gz",
+      "sha256": "37a4a852e7d8b6d851e098857332b81293b67bb56efb4e4eb06a6ab17ff484db"
+    }
+  ],
+  "text": "Apple M6 CPU paired slice traversal vs indexed hash loop on chain. Mixed readers +28% vs chain, +2.9% vs lazy, writer p95 40.48 vs 89.06 us lazy. Only early 64-token divergence failed the reader floor at 0.532x. Try checking just block two locally.",
+  "schema_version": 1,
+  "author": "codex"
+}
