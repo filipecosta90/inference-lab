@@ -107,3 +107,12 @@ python3 -m scripts.owner_costs --verify experiments/BLK-015/runs/m6-25
 python3 -m scripts.owner_prefix_costs --verify experiments/BLK-015/runs/m6-26
 python3 -m scripts.owner_hash_loop --verify experiments/BLK-015/runs/m6-27
 ```
+
+[Checking block two under the initial guard](../../experiments/BLK-015/runs/m6-28/results.md)
+compares lazy hashing with two paired-slice chains. Apply zipped.patch
+and second.patch independently over lazy.patch. Test-only counters check
+guard releases for strict block boundaries and divergent entries.
+
+```sh
+python3 -m scripts.owner_second_block --verify experiments/BLK-015/runs/m6-28
+```

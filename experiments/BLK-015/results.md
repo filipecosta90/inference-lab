@@ -76,6 +76,12 @@ iteration](runs/m6-27/results.md) recovered mixed-depth throughput at
 fixed synchronization, but lost 46.8% on 64-token matches. Keep the
 candidate experimental.
 
+[Checking block two under the guard](runs/m6-28/results.md) doubled
+reader throughput on 64-token matches versus the previous chain.
+Mixed-depth writer p95 fell from 92.27 to 40.36 µs versus lazy hashing.
+Sparse reads lost 7.2% versus lazy, failing the 95% floor. Keep the
+change experimental pending a sweep of table size and match depth.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
