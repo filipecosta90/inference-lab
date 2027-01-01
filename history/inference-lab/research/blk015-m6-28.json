@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-28",
+  "experiment_id": "BLK-015",
+  "git_commit": "1d55e7592c91d7b42693d257be0402fe2a29734a",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/1d55e7592c91d7b42693d257be0402fe2a29734a",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-28/manifest.json",
+      "sha256": "af225a032827d8928a7eb760f580a7e2850f0b345e7658192449e76dba003696"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-28/results.md",
+      "sha256": "06132d15515c3db4e6e8a8df78aecc9122eaf2b186cfa079a72f6752880f8e66"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-28/samples.json.gz",
+      "sha256": "477a7d322a0b697d492e9ce46de3ec64b0ff2bfe5604e55d0381efe01c034a73"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners second block under the first read lock. Paired-slice chain gained 2.011x on 64-token matches, but writer p95 there rose from 1.52 to 3.50 us vs the prior chain. Mixed-depth readers gained 6.0% and writer p95 fell from 92.27 to 40.36 us vs lazy. Sparse 513-token queries lost 7.2% vs lazy with one entry per rank. Failed the reader floor. Isolate occupancy and depth.",
+  "schema_version": 1,
+  "author": "codex"
+}
