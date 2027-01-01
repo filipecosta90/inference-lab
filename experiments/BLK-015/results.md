@@ -68,6 +68,14 @@ writer p95 from 91.21 to 38.56 µs for long mixed-depth hits. Reader
 throughput still fell 19.8% there, so retain lazy hashing as the owner
 lookup reference.
 
+[Isolated reader costs](runs/m6-25/results.md) showed that an extra
+lock release and acquisition added 230 ns per short lookup with four
+readers and a writer. [Additional final comparisons](runs/m6-26/results.md)
+did not explain the single-reader mixed-depth gap. [Paired hash
+iteration](runs/m6-27/results.md) recovered mixed-depth throughput at
+fixed synchronization, but lost 46.8% on 64-token matches. Keep the
+candidate experimental.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

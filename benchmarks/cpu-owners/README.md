@@ -92,3 +92,18 @@ for measured revisions or replay archived results offline.
 python3 -m scripts.outside_owners --verify experiments/BLK-015/runs/m6-23
 python3 -m scripts.chain_owners --verify experiments/BLK-015/runs/m6-24
 ```
+
+## Separating synchronization, search and hashing costs
+
+The [factorial probe](../../experiments/BLK-015/runs/m6-25/results.md)
+pins a permanent guide for controlled measurements. The [depth control](../../experiments/BLK-015/runs/m6-26/results.md)
+uses the same binary. Never use the fixture assumption for a mutable
+serving index. The [loop comparison](../../experiments/BLK-015/runs/m6-27/results.md)
+uses the live chain algorithm with independent indexed and paired-slice
+patches. For archived data, run these checks without a compiler or GPU.
+
+```sh
+python3 -m scripts.owner_costs --verify experiments/BLK-015/runs/m6-25
+python3 -m scripts.owner_prefix_costs --verify experiments/BLK-015/runs/m6-26
+python3 -m scripts.owner_hash_loop --verify experiments/BLK-015/runs/m6-27
+```
