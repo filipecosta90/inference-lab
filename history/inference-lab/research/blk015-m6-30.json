@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-30",
+  "experiment_id": "BLK-015",
+  "git_commit": "98b84464d3ae92bdd493752212b5f6f5fd540447",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/98b84464d3ae92bdd493752212b5f6f5fd540447",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-30/manifest.json",
+      "sha256": "4e96451f1b41d8e57edeb52a0ccc354c85e18215a8de89be3a338a7068b69837"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-30/results.md",
+      "sha256": "f5b2195bf4b6e89288e1ca21983cd9ab861a3075f160d1160b3b225278eb52b2"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-30/samples.json.gz",
+      "sha256": "0b75d875f94e02055c188075afc8d966fc0d00af840a3b678a9bf627c48613d4"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners fixed first two block comparisons vs second-block chain. Sparse 512-token matches gained 2.1% with range -0.5% to +5.2%, inconclusive. Both 01-512 and 01-mix cleared 95% vs lazy. Mixed reader throughput gained 12.5% vs chain at 64 entries per rank. Failed grouped sparse and two-entry early reader controls plus one- and two-entry early writer p95 vs lazy. Test inline prompt hash storage for short queries.",
+  "schema_version": 1,
+  "author": "codex"
+}
