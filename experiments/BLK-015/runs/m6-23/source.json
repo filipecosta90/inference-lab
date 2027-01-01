@@ -1,0 +1,23 @@
+{
+  "baseline": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "dirty": false,
+  "binary": "c4e4b5919caf35e5abc86922b184b2b48d66edbcf282766b53dfb29566c2ae6b",
+  "lab": "419a72bed7ebf48fa43a59e39fe14f4fa8515a06",
+  "modules": {
+    "two_pass.rs": "1427846e09c376a0b56ec47495ae34d29d8b1b5d7b88120f4605f674baed5af8",
+    "lookup.rs": "a4d748e4b4edb6c26b75add38f14dc04fd53ac92c5ac84a41041cfb56e18a100",
+    "slots.rs": "08a74532a9ac589a3102d7f43bf939854a7512f7e6d74800913a18a95fc8dbf9",
+    "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+    "main.rs": "ffb7cdef65fb2e52c23164baaf9ef850a74552cd6261a621023e2600f80a86e6",
+    "lazy.rs": "3319a243d565a738a7785379148f885db0cde40d82da4153667945e6a9ff70f0",
+    "batched.rs": "3fe73c514215864426883626e922d93c007a57d1264181904f50498ecd4e77f0",
+    "scheduled.rs": "a1177474fcfcb4c12cef854de8d3ed1639e438b91cc57317e0e974d7cfa22eec",
+    "timing.rs": "a646eeb7796319b1385e6b4cd4c232cdd88f11211b2bbbbac72831e6d46d344f"
+  },
+  "patches": {
+    "two-pass.patch": "786e5f97e42fa0e3e300c6a92aca20d50591e942249af2878b9564ca29b51497",
+    "batched.patch": "f11c115af6cb37113fea26c581b2b4f2fbb95c127c71d70157b3f463ab16ed8e",
+    "outside-harness.patch": "2dff4288208f607ad589fafdb46f59c4501d2829aabcd74f85146e73f825127f",
+    "outside_tests.rs": "69fcfb9cba4334661d117043542f8d8416e1708016b1046f4d01c919fd2e77e9"
+  }
+}
