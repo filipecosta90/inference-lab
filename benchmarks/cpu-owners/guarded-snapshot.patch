@@ -1,0 +1,28 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -121,14 +121,23 @@
+             return out;
+         }
+         let first_h = l1_hash_block(L1_FNV_OFFSET, &tokens[..L1_HASH_BLK]);
+-        // Keep one coherent view while hashing and comparing outside the read lock.
+-        let entries = std::sync::Arc::clone(&*self.entries.read());
++        let guard = self.entries.read();
++        let entries = &**guard;
+         if !entries
+             .iter()
+             .any(|e| e.salt.as_deref() == salt && e.block_hashes.first() == Some(&first_h))
+         {
+             return out;
+         }
++        // Avoid publishing a shared view to the writer for small queries or misses.
++        let snapshot;
++        let entries = if tokens.len() <= 513 {
++            entries
++        } else {
++            snapshot = std::sync::Arc::clone(&*guard);
++            drop(guard);
++            &*snapshot
++        };
+         let (blocks, _) = tokens[..tokens.len() - 1].as_chunks::<L1_HASH_BLK>();
+         let mut prompt_blks = Vec::with_capacity(blocks.len());
+         prompt_blks.push(first_h);

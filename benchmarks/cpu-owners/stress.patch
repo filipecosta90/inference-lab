@@ -1,0 +1,163 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -5,6 +5,7 @@
+ #[cfg(feature = "lookup")]
+ mod lazy;
+ mod snapshot;
++mod guarded;
+ #[cfg(feature = "lookup")]
+ mod lookup;
+ #[cfg(feature = "lookup")]
+@@ -69,6 +70,7 @@
+     #[cfg(feature = "lookup")]
+     let candidate = lazy::DpL1PrefixIndex::new();
+     let snapshot = snapshot::DpL1PrefixIndex::new();
++    let guarded = guarded::DpL1PrefixIndex::new();
+     let mut live = vec![Vec::<(Vec<u32>, Salt)>::new(); ranks];
+     let mut x = 17u64;
+     let mut draw = |n: usize| {
+@@ -89,6 +91,7 @@
+         #[cfg(feature = "lookup")]
+         assert_eq!(candidate.query_owners(q, salt), expected);
+         assert_eq!(snapshot.query_owners(q, salt), expected);
++        assert_eq!(guarded.query_owners(q, salt), expected);
+         queries += 1;
+     };
+     for id in 1..=4096 {
+@@ -101,6 +104,7 @@
+             #[cfg(feature = "lookup")]
+             candidate.unregister(r, slot, live[r].len());
+             snapshot.unregister(r, slot, live[r].len());
++            guarded.unregister(r, slot, live[r].len());
+             removals += 1;
+             removed.push(11);
+             check(&live, &removed, key);
+@@ -119,6 +123,7 @@
+         #[cfg(feature = "lookup")]
+         candidate.register(r, live[r].len(), &tokens, key);
+         snapshot.register(r, live[r].len(), &tokens, key);
++        guarded.register(r, live[r].len(), &tokens, key);
+         live[r].push((tokens.clone(), key));
+         check(&live, &tokens, key);
+         tokens.push(11);
+@@ -133,6 +138,7 @@
+             #[cfg(feature = "lookup")]
+             candidate.unregister(r, 0, cache.len());
+             snapshot.unregister(r, 0, cache.len());
++            guarded.unregister(r, 0, cache.len());
+         }
+     }
+     for salt in [None, Some("a"), Some("b")] {
+--- a/src/scheduled.rs
++++ b/src/scheduled.rs
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: Apache-2.0
+ //! Immutable writer deadlines and per-reader mixed-prefix traces.
+-use super::{After, Owners, branch, lazy::DpL1PrefixIndex as Lazy};
++use super::{Owners, branch, lazy::DpL1PrefixIndex as Lazy};
+ use std::hint::{black_box, spin_loop};
+ use std::sync::{
+     Barrier,
+@@ -11,10 +11,10 @@
+
+ const DEPTHS: [usize; 5] = [64, 512, 4096, 16384, 32704];
+
+-fn check(mut observed: Owners, depth: usize) {
++fn check(mut observed: Owners, depth: usize, write_len: usize) {
+     // Rank 4 can be seen before, during or after its insert/remove pair.
+     let temporary = observed[4];
+-    assert!(temporary == 0 || temporary == depth.min(128));
++    assert!(temporary == 0 || temporary == depth.min(write_len));
+     observed[4] = 0;
+     let mut expected = [0; 16];
+     expected[..4].fill(depth);
+@@ -22,6 +22,8 @@
+ }
+
+ fn run(
++    depths: [usize; 5],
++    write_len: usize,
+     deadlines: &[Duration],
+     patterns: &[Vec<usize>],
+     query: impl Fn(usize) -> Owners + Sync,
+@@ -39,7 +41,7 @@
+                 let (query, ready, phase) = (&query, &ready, &phase);
+                 scope.spawn(move || {
+                     for &i in pattern {
+-                        check(query(i), DEPTHS[i]);
++                        check(query(i), depths[i], write_len);
+                     }
+                     let mut counts = [[0; 6]; 2];
+                     ready.wait();
+@@ -54,7 +56,7 @@
+                             counts[0][5] = boundary.duration_since(begin).as_nanos() as u64;
+                             begin = boundary;
+                         }
+-                        check(query(i), DEPTHS[i]);
++                        check(query(i), depths[i], write_len);
+                         counts[current][i] += 1;
+                     }
+                     counts[1][5] = begin.elapsed().as_nanos() as u64;
+@@ -89,6 +91,7 @@
+ }
+
+ pub fn compare(shape: &str, reverse: bool, mut args: impl Iterator<Item = String>) {
++    let args_config = args.next().unwrap();
+     let gaps = args.next().unwrap();
+     let mut due = Duration::ZERO;
+     let deadlines: Vec<_> = gaps
+@@ -109,8 +112,12 @@
+             .iter()
+             .all(|p| p.len() == 100 && p.iter().all(|&i| i < 5))
+     );
+-    let prompts = DEPTHS.map(|depth| branch(32769, depth, 11));
+-    let transient = [7; 128];
++    let config: Vec<usize> = args_config.split(',').map(|s| s.parse().unwrap()).collect();
++    let [slots, resident, prompt, write_len, miss]: [usize; 5] = config.try_into().unwrap();
++    let depths = DEPTHS.map(|d| if miss == 1 { 0 } else { d.min(prompt - 1) });
++    assert!(depths.iter().all(|d| *d < resident && d % 64 == 0));
++    let prompts = depths.map(|depth| branch(prompt, depth, 11));
++    let transient = vec![7; write_len];
+     let mut runs = Vec::new();
+     assert!(!reverse && shape.len() == 3);
+     for arm in shape.chars() {
+@@ -118,8 +125,8 @@
+             ($index:expr) => {{
+                 let idx = $index;
+                 for rank in 0..4 {
+-                    for slot in 0..23 {
+-                        let s = branch(32768, 32767, 100 + (rank * 23 + slot) as u32);
++                    for slot in 0..slots {
++                        let s = branch(resident, resident - 1, 100 + (rank * slots + slot) as u32);
+                         idx.register(rank, slot, &s, None);
+                     }
+                 }
+@@ -128,16 +135,16 @@
+                     idx.register(4, 0, black_box(&transient), None);
+                     idx.unregister(4, 0, 0);
+                 };
+-                for (i, &depth) in DEPTHS.iter().enumerate() {
++                for (i, &depth) in depths.iter().enumerate() {
+                     let mut expected = [0; 16];
+                     expected[..4].fill(depth);
+                     assert_eq!(query(i), expected);
+                     idx.register(4, 0, &transient, None);
+-                    expected[4] = depth.min(128);
++                    expected[4] = depth.min(write_len);
+                     assert_eq!(query(i), expected);
+                     idx.unregister(4, 0, 0);
+                 }
+-                let result = run(&deadlines, &patterns, query, update);
++                let result = run(depths, write_len, &deadlines, &patterns, query, update);
+                 for i in 0..5 {
+                     assert_eq!(query(i)[4], 0);
+                 }
+@@ -145,7 +152,7 @@
+             }};
+         }
+         let (writes, counts) = match arm {
+-            'E' => evaluate!(After::new()),
++            'G' => evaluate!(crate::guarded::DpL1PrefixIndex::new()),
+             'L' => evaluate!(Lazy::new()),
+             'S' => evaluate!(crate::snapshot::DpL1PrefixIndex::new()),
+             _ => panic!("unknown arm"),
