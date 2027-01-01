@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-25",
+  "experiment_id": "BLK-015",
+  "git_commit": "0fe95e0dcc259982648168fac1b8ac85f63ceb2d",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/0fe95e0dcc259982648168fac1b8ac85f63ceb2d",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-25/manifest.json",
+      "sha256": "b65b66ddb6b54b4aa26874aa5cb5a1d534117f1b8a35dd473a83e0ae6bf41a0f"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-25/results.md",
+      "sha256": "27af34a9442ccc221973133f2b825daba7be6d5e8cd0ed23b252b00f42f7d0ab"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-25/samples.json.gz",
+      "sha256": "5789a9d97ad621939b4b0ea95194569a52de01be166388e73b1c1f00dcb28f08"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners lock reacquisition 230.4 ns under four early readers and writer. Split Arc cost 38.9 ns, repeated first-entry search inconclusive. Mixed residual not explained. Test final-pass block comparisons.",
+  "schema_version": 1,
+  "author": "codex"
+}
