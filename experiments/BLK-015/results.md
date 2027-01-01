@@ -61,6 +61,13 @@ prompt controls](runs/m6-22/results.md) ruled out both snapshot variants
 as general defaults. With four short miss readers, p95 rose from 1.42
 to 22.06 µs. A guard reduced it to 1.65 µs.
 
+[Hashing outside the guard](runs/m6-23/results.md) retained the fast
+first-block miss but lost reader throughput on every hit workload.
+[Using one immutable hash chain](runs/m6-24/results.md) reduced sustained
+writer p95 from 91.21 to 38.56 µs for long mixed-depth hits. Reader
+throughput still fell 19.8% there, so retain lazy hashing as the owner
+lookup reference.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

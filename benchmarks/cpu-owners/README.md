@@ -77,3 +77,18 @@ The two harness patches change only the lab runner.
 python3 -m scripts.sustained_owners --verify experiments/BLK-015/runs/m6-21
 python3 -m scripts.stress_owners --verify experiments/BLK-015/runs/m6-22
 ```
+
+## Hashing outside the read guard
+
+The [two-pass and batched comparison](../../experiments/BLK-015/runs/m6-23/results.md)
+and [immutable chain comparison](../../experiments/BLK-015/runs/m6-24/results.md)
+use the same 13 cases and six orders. The driver applies each candidate
+independently to lazy.patch in a temporary crate. Forced interleaving
+callbacks are compiled only in tests. Fresh runs use up to two local
+load workers in the loaded case. Use the manifest in each directory
+for measured revisions or replay archived results offline.
+
+```sh
+python3 -m scripts.outside_owners --verify experiments/BLK-015/runs/m6-23
+python3 -m scripts.chain_owners --verify experiments/BLK-015/runs/m6-24
+```
