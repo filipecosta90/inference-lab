@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Competing CPU load can reproduce long burst tails and placement changes without modifying the index.",
+  "lab_commit": "8c3f6bdcc76e82414626887f87677431e1186565",
+  "upstream_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "baseline_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "candidate_commit": "8c3f6bdcc76e82414626887f87677431e1186565",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.13.15"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 8c3f6bdcc76e82414626887f87677431e1186565",
+    "git clone --no-checkout https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell.git .cache/upstream",
+    "git -C .cache/upstream fetch origin cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "git -C .cache/upstream fetch https://github.com/filipecosta90/deepseek-v4.1-flash-1214-rust-blackwell.git d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.placement_owners --output .cache/lazy-m6-19"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU burst lazy hashing reader placement lock probe effect controlled competing CPU load",
+    "related_query": "BLK-015 scheduled writes reader M P E outliers mixed depths failures scheduling",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "8c3f6bdcc76e82414626887f87677431e1186565",
+    "evidence_ids": [
+      "blk015-m6-18",
+      "blk015-m6-17",
+      "blk015-m6-15",
+      "blk015-m6-16",
+      "blk015-m6-14",
+      "blk015-traces",
+      "blk015-m6-02",
+      "blk015-m6-03",
+      "blk015-m6-06",
+      "blk015-m6-08"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-17",
+      "blk015-m6-16",
+      "blk015-m6-18",
+      "blk015-m6-06",
+      "blk015-m6-09",
+      "blk015-m6-11",
+      "blk015-m6-15",
+      "blk015-design",
+      "blk015-identity",
+      "blk015-m6-01"
+    ]
+  },
+  "correctness": {
+    "reference": "Longest same-salt token prefix in each live rank, strict final token excluded and rounded down to 64-token blocks.",
+    "status": "passed",
+    "tolerances": "Exact equality of the entire 16-rank vector.",
+    "observed": "Both slot-corrected implementations passed 79,737 token oracle queries. Observations include the pre-fix index as a negative control. Four Rust tests passed in both builds. Checked every concurrent lookup against all 16 ranks and verified scheduled traces and FIFO timings."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "With two competitors lazy lost 13 of 40 plain pairs, all lazy first. One severe slowdown. At zero and one competitor lazy won all 80 plain pairs.",
+    "profiling": "Plain replay and CPU samples after queries and updates, with zero to two independent workers. No PMU counters, server, GPU, CUDA, or device transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/protocol.md",
+      "sha256": "7027976cbbf7835c4234b613ab3bc08367844339f7ddec3635338ee875fa3c93"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/system.txt",
+      "sha256": "35f7297245c28f7e9bff8fa33adb3a0d72d17b49df18a0af67863b274a24c431"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/samples.json.gz",
+      "sha256": "64a2c92cf8acc7adee56038227b309a14d5a522ba4b2620eaafa8a7a0f665a45"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/summary.json",
+      "sha256": "d566b67a172a93f612f98e88ff75e21180e53445bb61e1e67166c8d8f8464b0c"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/source.json",
+      "sha256": "af67ebeaa37b0c70c216ea00fd7c3e55c5406a784127c7803413500640cd18e0"
+    },
+    {
+      "role": "correctness",
+      "path": "observations.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/memory-0.json",
+      "sha256": "2c73facfbca55e99117dd1e5bfb0e2acfcd16b60c6375872fcc68c8f08a2dc3f"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-19/memory-1.json",
+      "sha256": "17b0534333edc7db1c3e7f559ef6646dd190a09e532178210ab215db3832a764"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "CPU load alone reproduced high latency in both arms. Different CPU classes across reader samples coincided with slow writes. Arm order matters.",
+  "next_steps": "Test repeated same-arm and reversed pairs under two competitors.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "2143bc5e3ab00ab8396a4f3d02f185992150dd9d02a1d734c3e7fd316d4ee395",
+    "baseline": "PR 10 eager DpL1PrefixIndex",
+    "mode": "placement",
+    "extraction_pin": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "candidate": "benchmarks/cpu-owners/lazy.patch",
+    "patch_sha256": "eb33b17b4f4d926cc1b2bc47bc51805f9ce7ec45cb2ee2af410ab770e6bc6641",
+    "plain_binary": "e3603dd008dfe18e0ea068b486e13e8f95d8ec2fd5d02ef49b648a3394036705",
+    "trace_seed": 19,
+    "guide_lock": "sources.lock.json"
+  }
+}
