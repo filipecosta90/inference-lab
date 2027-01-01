@@ -134,3 +134,13 @@ multi-reader and writer controls.
 ```sh
 python3 -m scripts.owner_fixed --verify experiments/BLK-015/runs/m6-30
 ```
+
+[Inline slice storage](../../experiments/BLK-015/runs/m6-31/results.md)
+and [a local push buffer](../../experiments/BLK-015/runs/m6-32/results.md)
+compare two eight-hash implementations to the fixed comparison chain.
+The allocation counter runs only in the temporary crate's test build.
+
+```sh
+python3 -m scripts.owner_inline --verify experiments/BLK-015/runs/m6-31
+python3 -m scripts.owner_pushed --verify experiments/BLK-015/runs/m6-32
+```

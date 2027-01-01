@@ -39,3 +39,28 @@ class InlineHashes(unittest.TestCase):
         with patch("scripts.owner_inline.cases", return_value=[reference]):
             with self.assertRaisesRegex(ValueError, "wrong workload"):
                 analyze([row])
+
+    def test_paired_replay_and_dispatch_controls(self):
+        from statistics import median
+        from scripts.blk015 import ROOT
+        from scripts.owner_inline import verify_run as inline
+        from scripts.owner_pushed import SELECTED, verify_run as pushed
+
+        runs = ROOT / "experiments/BLK-015/runs"
+        first = inline(runs / "m6-31")
+        second = pushed(runs / "m6-32")
+        self.assertEqual(len(first), 39)
+        self.assertEqual(set(second), SELECTED)
+        for name, group in second.items():
+            prior = first[name]["trials"]
+            self.assertEqual(len(prior), 12)
+            for a, b in zip(prior, group["trials"], strict=True):
+                self.assertEqual(a["seed"], b["seed"])
+                self.assertEqual(a["order"].replace("I", "P"), b["order"])
+        for summary, code in ((first, "I"), (second, "P")):
+            group = summary["01-512"]
+            ratios = sorted(t[code]["sustained"]["reads_per_s"] / t["F"]["sustained"]["reads_per_s"]
+                            for t in group["trials"])
+            comparison = group["sustained"]["reads_per_s"]["F" + code]
+            self.assertEqual(comparison["ratio"], median(ratios))
+            self.assertEqual(comparison["bounds"], [ratios[1], ratios[10]])

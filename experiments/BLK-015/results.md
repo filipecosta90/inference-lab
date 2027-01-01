@@ -94,6 +94,12 @@ gained 12.5% in mixed reader throughput over the previous chain at
 at 2.1% [−0.5%, +5.2%]. Two reader and two writer controls failed
 against lazy hashing.
 
+[Eight inline hashes](runs/m6-31/results.md) removed the lookup
+allocation through 576 tokens. Sparse early reads gained 22.0% over
+the fixed chain, but full matches lost 26.5%. [Retaining the push
+loop](runs/m6-32/results.md) recovered long-prompt performance and
+still lost 26.1% on sparse full matches. Reject both inline variants.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
