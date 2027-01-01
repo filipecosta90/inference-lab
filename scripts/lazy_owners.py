@@ -105,7 +105,7 @@ def stats(raw):
     return dict(queries=analyze(raw["queries"], CASES, decisions()), locks=lock_stats(raw["locks"]))
 
 
-def verify_run(folder):
+def verified_samples(folder):
     def read(name):
         return json.loads((folder / name).read_text())
 
@@ -132,10 +132,15 @@ def verify_run(folder):
                 and [r["id"] for r in prior["records"]] == doc["memory_search"][prefix + "evidence_ids"],
                 "history mismatch")
     raw = json.loads(gzip.decompress((folder / "samples.json.gz").read_bytes()))
+    return raw, doc["design"]["mode"], read("summary.json")
+
+
+def verify_run(folder):
+    raw, recorded_mode, summary = verified_samples(folder)
     mode = "intervals" if "intervals" in raw else "paired"
-    require(doc["design"]["mode"] == mode, "wrong measurement mode")
+    require(recorded_mode == mode, "wrong measurement mode")
     results = stats(raw)
-    require(results == read("summary.json"), "timing summary mismatch")
+    require(results == summary, "timing summary mismatch")
     return results
 
 

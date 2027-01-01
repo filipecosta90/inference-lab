@@ -6,6 +6,8 @@ mod baseline;
 mod lazy;
 #[cfg(feature = "lookup")]
 mod lookup;
+#[cfg(feature = "lookup")]
+mod scheduled;
 mod slots;
 mod timing;
 
@@ -140,6 +142,11 @@ fn main() {
     let mut args = std::env::args().skip(1);
     if let Some(case) = args.next() {
         let reverse = args.next().as_deref() == Some("baab");
+        #[cfg(feature = "lookup")]
+        if let Some(shape) = case.strip_prefix("scheduled:") {
+            scheduled::compare(shape, reverse, args);
+            return;
+        }
         #[cfg(feature = "lookup")]
         lookup::compare(&case, reverse);
         #[cfg(not(feature = "lookup"))]
