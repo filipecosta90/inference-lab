@@ -92,7 +92,7 @@ def summarize(groups, codes, comparisons):
         group = dict(trials=trials)
         for phase in ("first", "sustained"):
             group[phase] = {}
-            for metric in trials[0]["E"][phase]:
+            for metric in trials[0][codes[0]][phase]:
                 values = {a: [r[a][phase][metric] for r in trials] for a in codes}
                 entry = {a: median(v) for a, v in values.items()}
                 if metric in ("response_p95_us", "reads_per_s"):
