@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-23",
+  "experiment_id": "BLK-015",
+  "git_commit": "538c60df237be6769b07877bc9e5318a087c7237",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/538c60df237be6769b07877bc9e5318a087c7237",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-23/manifest.json",
+      "sha256": "22d4c88be42e2e9ece409304b2e55946909981e0cf126ec60a626de20022cf01"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-23/results.md",
+      "sha256": "886b785e4c59ba033cfd3c911eae4d6201c6cd14dfa6132c54b4e03cc1e3a647"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-23/samples.json.gz",
+      "sha256": "ebdce4eb2ef45904ba9b180a1b7d2170e9028a7fcfcf992241d06b9a4ad12a0c"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners hashing outside lock with two-pass and batched hashing. Both preserved fast miss throughput but lost reader speed on all hit controls. Long mixed writer p95 improved 3.08x and 2.49x. Need bounded hashing and revalidation.",
+  "schema_version": 1,
+  "author": "codex"
+}
