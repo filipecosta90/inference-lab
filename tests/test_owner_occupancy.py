@@ -40,3 +40,29 @@ class OwnerOccupancy(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong workload"):
             analyze([dict(shape=name, load=load, seed=seed, order=order,
                           inputs=dict(work, patterns=["4" * 100]), runs=[])])
+
+    def test_seed_paired_contrasts(self):
+        # The 20/80 prediction must use elapsed times, with the subtraction
+        # inside each seed. Use different slopes for the baseline and candidate.
+        from scripts.owner_occupancy import SLOTS, contrasts
+
+        groups = {}
+        for slots in SLOTS:
+            for kind in ("64", "512", "mix", "two", "group"):
+                trials = []
+                for i in range(12):
+                    delta = {"64": -4, "512": 16, "mix": 17, "two": 16, "group": 12}[kind]
+                    times = {"L": 100 + i, "Z": 105 + i, "S": 100 + delta + slots + 2 * i}
+                    trials.append(dict(seed=i, **{
+                        arm: {"sustained": {"reads_per_s": 1e9 / ns}}
+                        for arm, ns in times.items()
+                    }))
+                groups[f"{slots:02}-{kind}"] = {"trials": trials}
+        gaps = contrasts(groups)
+        for key, expected in (("predicted", 18.5), ("residual", 5), ("switching", 4),
+                              ("labels", 1), ("depth", 20)):
+            self.assertAlmostEqual(gaps[1][key][0], expected)
+        self.assertAlmostEqual(gaps[1]["mixed"][1], 19)
+        self.assertAlmostEqual(gaps[1]["mixed"][2], 28)
+        self.assertAlmostEqual(gaps["dense_minus_sparse"]["mix"][0], 63)
+        self.assertAlmostEqual(contrasts(groups, "Z")[1]["mixed"][0], 18.5)

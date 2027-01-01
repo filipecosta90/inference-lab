@@ -116,3 +116,12 @@ guard releases for strict block boundaries and divergent entries.
 ```sh
 python3 -m scripts.owner_second_block --verify experiments/BLK-015/runs/m6-28
 ```
+
+[Occupancy and depth sweep](../../experiments/BLK-015/runs/m6-29/results.md)
+reuses the same binary for seven table sizes and isolates the 64-token
+and 512-token matches in the prior 513-token mixed case. The results
+include commands for reproducing the paired nanosecond differences.
+
+```sh
+python3 -m scripts.owner_occupancy --verify experiments/BLK-015/runs/m6-29
+```

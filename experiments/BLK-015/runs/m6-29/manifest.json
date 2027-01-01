@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Full 512-token matches account for the sparse second-block regression and additional entries dilute a fixed elapsed-time penalty.",
+  "lab_commit": "db741fc961eff07db7ab2f65caf8317c6e40f3e9",
+  "upstream_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "baseline_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "candidate_commit": "db741fc961eff07db7ab2f65caf8317c6e40f3e9",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.13.15"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach db741fc961eff07db7ab2f65caf8317c6e40f3e9",
+    "git clone --no-checkout https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell.git .cache/upstream",
+    "git -C .cache/upstream fetch origin cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "git -C .cache/upstream fetch https://github.com/filipecosta90/deepseek-v4.1-flash-1214-rust-blackwell.git d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.owner_occupancy --output .cache/lazy-m6-29"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU query_owners sparse regression cache occupancy match depth second block",
+    "related_query": "BLK-015 513 token lazy chain reader throughput failures repeated scans hash loop lock reacquisition",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "db741fc961eff07db7ab2f65caf8317c6e40f3e9",
+    "evidence_ids": [
+      "blk015-m6-28",
+      "blk015-m6-09",
+      "blk015-m6-17",
+      "blk015-m6-21",
+      "blk015-m6-22",
+      "blk015-m6-24",
+      "blk015-m6-26",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-03"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-27",
+      "blk015-m6-28",
+      "blk015-m6-26",
+      "blk015-m6-14",
+      "blk015-m6-15",
+      "blk015-m6-16",
+      "blk015-m6-17",
+      "blk015-m6-18",
+      "blk015-m6-19",
+      "blk015-m6-21"
+    ]
+  },
+  "correctness": {
+    "reference": "Longest same-salt token prefix in each live rank, strict final token excluded and rounded down to 64-token blocks.",
+    "status": "passed",
+    "tolerances": "Exact equality of the entire 16-rank vector.",
+    "observed": "All four slot-corrected implementations passed 79,737 token oracle queries. Observations include the pre-fix index as a negative control. Eighteen Rust tests passed, including forced interleaved eviction, salt changes, strict boundaries, the miss path and test-only unlock counts for both chain variants. Checked every concurrent lookup against all 16 ranks and verified scheduled traces and FIFO timings."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "At one entry per rank the mixed reader loss repeated at 7.0% vs lazy. The 512-token gap was +23.2 ns and the 64-token gap +2.4 ns. The weighted estimate was +19.1 ns vs +19.8 ns observed. Mixed throughput gained 4.8% at 64 entries per rank.",
+    "profiling": "CPU wall times in the first 512 and subsequent 2048 updates per arm with continuous readers. No PMU counters, server, GPU, CUDA, or device transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/protocol.md",
+      "sha256": "d211da82ebc325c9f28d132bdcf8a40a55e88f6a097272b12cf28b5cf2d36dc6"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/system.txt",
+      "sha256": "a2c101f4cfcb1a7bb4597364617524b8fd31826867d9999c16676cc47765471c"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/samples.json.gz",
+      "sha256": "4b85570453b8732e948edfdb6da3f138d5dc5509a75d92440740df5bfe8914eb"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/summary.json",
+      "sha256": "04d3c4ccd336ca29ffc3a6928abc2ad90bdfbef4e4243a5e84dbf9fa7995977b"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/source.json",
+      "sha256": "ec9d2d7115f332169e4e9ec06e043ccd9a3bf7fbbccc07e1f002a85a7cf38a79"
+    },
+    {
+      "role": "correctness",
+      "path": "observations.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/memory-0.json",
+      "sha256": "02fea350f5bee378106ec4b502516becb711229ef560a5654ff2ae4bfbea9555"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-29/memory-1.json",
+      "sha256": "41baf2ba5813d7cff9e8fd10ca6bab65116f819d5e9f048be0f46a6b44c5b9c2"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Full-depth lookups explain the sparse loss. The absolute gap vs lazy reverses at high occupancy. A full-match penalty versus the prior chain persists across the sweep. Five reader and two writer gates failed vs lazy.",
+  "next_steps": "Test a separate fixed two-block prefix comparison followed by the unchanged extension loop, including full 512-token hits and short writer controls before considering dispatch.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "acb2e681462ea85bdca18f4bd1d6507ccdb97d425b29c6303762349f9885b2aa",
+    "baseline": "PR 10 plus lazy.patch, same lab revision",
+    "mode": "occupancy",
+    "arms": {
+      "L": "lazy.patch",
+      "Z": "lazy.patch + zipped.patch",
+      "S": "lazy.patch + second.patch"
+    },
+    "analysis_commit": "db741fc961eff07db7ab2f65caf8317c6e40f3e9",
+    "extraction_pin": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "candidate": "benchmarks/cpu-owners/lazy.patch",
+    "patch_sha256": "eb33b17b4f4d926cc1b2bc47bc51805f9ce7ec45cb2ee2af410ab770e6bc6641",
+    "extra_patches": {
+      "zipped.patch": "32dd3f911ae9c25326d9ca5b53ebe65add04cfacc832b172011c7080685e260a",
+      "second.patch": "1386892d57a02a6e4b9bbc0c1d68fb6e1944fd480ecdff787ab7f096ac881036",
+      "outside-harness.patch": "2dff4288208f607ad589fafdb46f59c4501d2829aabcd74f85146e73f825127f",
+      "outside_tests.rs": "69fcfb9cba4334661d117043542f8d8416e1708016b1046f4d01c919fd2e77e9",
+      "chain_tests.rs": "b29b0686a237f0de987786feebb0e6ef984fc8ce9e9d563c48349be8c40b315d",
+      "second_tests.rs": "96908f9fdf345e5ad675fcfb3a90598db1857ea93475e50ce231c85db98d8fc2"
+    },
+    "trace_seed": 23,
+    "guide_lock": "sources.lock.json"
+  }
+}

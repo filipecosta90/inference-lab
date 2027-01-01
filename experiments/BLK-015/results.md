@@ -82,6 +82,12 @@ Mixed-depth writer p95 fell from 92.27 to 40.36 µs versus lazy hashing.
 Sparse reads lost 7.2% versus lazy, failing the 95% floor. Keep the
 change experimental pending a sweep of table size and match depth.
 
+[Crossing occupancy and depth](runs/m6-29/results.md) reproduced the
+sparse mixed loss at 7.0%. The 512-token matches account for most of it.
+Against lazy, mixed throughput reached parity near eight entries per rank
+and gained 4.8% at 64. Against the previous chain, the extra locked
+block still slowed full matches at every occupancy tested.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
