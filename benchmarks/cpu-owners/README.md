@@ -125,3 +125,12 @@ include commands for reproducing the paired nanosecond differences.
 ```sh
 python3 -m scripts.owner_occupancy --verify experiments/BLK-015/runs/m6-29
 ```
+
+[Fixed first-two-block comparisons](../../experiments/BLK-015/runs/m6-30/results.md)
+test fixed.patch and second.patch applied independently over lazy.patch.
+The 36 cases combine the occupancy sweep with additional miss, long-prompt,
+multi-reader and writer controls.
+
+```sh
+python3 -m scripts.owner_fixed --verify experiments/BLK-015/runs/m6-30
+```

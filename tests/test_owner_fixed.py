@@ -25,3 +25,23 @@ class FixedComparisons(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong workload"):
             analyze([dict(shape=name, load=load, seed=seed, order=order, inputs=work,
                           runs=[dict(arm=c) for c in order.replace("F", "Z")])])
+
+    def test_paired_results(self):
+        from statistics import median
+        from scripts.owner_fixed import ROOT, verify_run
+
+        summary = verify_run(ROOT / "experiments/BLK-015/runs/m6-30")
+        self.assertEqual(len(summary), 36)
+        for name, metric, pair, numerator, denominator in (
+            ("01-512", "reads_per_s", "SF", "F", "S"),
+            ("01-mix", "reads_per_s", "LF", "F", "L"),
+            ("long-read", "response_p95_us", "LF", "L", "F"),
+        ):
+            group = summary[name]
+            ratios = sorted(
+                t[numerator]["sustained"][metric] / t[denominator]["sustained"][metric]
+                for t in group["trials"]
+            )
+            observed = group["sustained"][metric][pair]
+            self.assertEqual(observed["ratio"], median(ratios))
+            self.assertEqual(observed["bounds"], [ratios[1], ratios[10]])

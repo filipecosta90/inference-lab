@@ -88,6 +88,12 @@ Against lazy, mixed throughput reached parity near eight entries per rank
 and gained 4.8% at 64. Against the previous chain, the extra locked
 block still slowed full matches at every occupancy tested.
 
+[Specializing the first two comparisons](runs/m6-30/results.md)
+gained 12.5% in mixed reader throughput over the previous chain at
+64 entries per rank. The primary sparse full-match gain was inconclusive
+at 2.1% [−0.5%, +5.2%]. Two reader and two writer controls failed
+against lazy hashing.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
