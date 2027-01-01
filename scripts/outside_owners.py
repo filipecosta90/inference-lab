@@ -76,9 +76,9 @@ def cases(codes="LTB"):
         yield from batch
 
 
-def stats(rows, codes="LTB", comparisons=None):
+def stats(rows, codes="LTB", comparisons=None, *, design=cases):
     groups = {}
-    for row, (name, load, seed, order, work, _) in zip(rows, cases(codes), strict=True):
+    for row, (name, load, seed, order, work, _) in zip(rows, design(codes), strict=True):
         require((row["shape"], row["load"], row["seed"], row["order"], row["inputs"])
                 == (name, load, seed, order, work)
                 and [r["arm"] for r in row["runs"]] == list(order), "wrong workload or order")
