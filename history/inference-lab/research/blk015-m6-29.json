@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-29",
+  "experiment_id": "BLK-015",
+  "git_commit": "639fc6183ade4dc0397fc614d1787ba69996fd25",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/639fc6183ade4dc0397fc614d1787ba69996fd25",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-29/manifest.json",
+      "sha256": "afe339542b56dcdc4dd65d2a4e1a3d92b1703f9efcf15ffa866b07563074b376"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-29/results.md",
+      "sha256": "f683560331a675a9c1ea0d5941b2014949e136ab4096e550fab7611148c24b41"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-29/samples.json.gz",
+      "sha256": "4b85570453b8732e948edfdb6da3f138d5dc5509a75d92440740df5bfe8914eb"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners sparse regression, cache occupancy crossed with match depth. At one entry per rank S lost 7.0% in the 513-token mix vs lazy. Full 512-token gap +23.2 ns and early 64-token gap +2.4 ns predict +19.1 ns mixed vs +19.8 ns observed. Grouping and reusing prompts still lost. Mixed vs lazy gained 4.8% at 64 entries per rank, but full hits remained slower than the previous chain at all occupancies. Early writer controls failed at one and two slots. Test fixed prefix comparisons.",
+  "schema_version": 1,
+  "author": "codex"
+}
