@@ -44,6 +44,11 @@ a long prompt when only the first block matched. The [writer interval
 study](runs/m6-16/results.md) found adverse median latency for one deep
 reader at two fixed update periods. Keep the candidate experimental.
 
+With [independently scheduled writes](runs/m6-17/results.md) and four
+readers split evenly across five prefix depths, lazy hashing reduced
+p95 write response from 114.40 to 71.73 µs. Two one-reader burst trials
+roughly doubled p95 and warrant investigation.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

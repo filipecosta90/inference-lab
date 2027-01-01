@@ -1,10 +1,14 @@
 import unittest
 from collections import Counter
 
-from scripts.scheduled_owners import WRITES, design, inputs, metrics, stats
+from scripts.scheduled_owners import ROOT, WRITES, design, inputs, metrics, stats, verify_run
 
 
 class ScheduledOwners(unittest.TestCase):
+    def test_archived_run(self):
+        summary = verify_run(ROOT / "experiments/BLK-015/runs/m6-17")
+        self.assertEqual(len(summary), 45)
+
     def test_matched_schedules(self):
         counts = Counter()
         for shape, pair, first in design():

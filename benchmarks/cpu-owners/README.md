@@ -29,17 +29,19 @@ temporary crate. Neither the engine checkout nor its model files are modified.
 
 ## Lazy hashing and lock contention
 
-Read the [query study](../../experiments/BLK-015/runs/m6-15/results.md)
-and [writer interval study](../../experiments/BLK-015/runs/m6-16/results.md).
+Read the [query study](../../experiments/BLK-015/runs/m6-15/results.md),
+[writer interval study](../../experiments/BLK-015/runs/m6-16/results.md)
+and [independently scheduled writes](../../experiments/BLK-015/runs/m6-17/results.md).
 Recompute all serial and contention summaries from the lab root.
 
 ```sh
 python3 -m scripts.lazy_owners --verify experiments/BLK-015/runs/m6-15
 python3 -m scripts.lazy_owners --verify experiments/BLK-015/runs/m6-16
+python3 -m scripts.scheduled_owners --verify experiments/BLK-015/runs/m6-17
 ```
 
 For fresh CPU tests follow the manifest in each directory. The driver
 checks that the slot-corrected index matches the PR commit, applies the
 lazy patch in a temporary crate and uses the locked dependencies.
-The default mode runs correctness checks. Use the original measurement
+The lazy_owners default mode runs correctness checks. Use the original measurement
 commit for each timed run, since the second run also measures sleep times.
