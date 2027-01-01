@@ -1,0 +1,233 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -4,6 +4,8 @@
+ mod baseline;
+ #[cfg(feature = "lookup")]
+ mod lazy;
++mod two_pass;
++mod batched;
+ #[cfg(feature = "lookup")]
+ mod lookup;
+ #[cfg(feature = "lookup")]
+@@ -67,6 +69,8 @@
+     let after = After::new();
+     #[cfg(feature = "lookup")]
+     let candidate = lazy::DpL1PrefixIndex::new();
++    let two_pass = two_pass::DpL1PrefixIndex::new();
++    let batched = batched::DpL1PrefixIndex::new();
+     let mut live = vec![Vec::<(Vec<u32>, Salt)>::new(); ranks];
+     let mut x = 17u64;
+     let mut draw = |n: usize| {
+@@ -86,6 +90,8 @@
+         }
+         #[cfg(feature = "lookup")]
+         assert_eq!(candidate.query_owners(q, salt), expected);
++        assert_eq!(two_pass.query_owners(q, salt), expected);
++        assert_eq!(batched.query_owners(q, salt), expected);
+         queries += 1;
+     };
+     for id in 1..=4096 {
+@@ -97,6 +103,8 @@
+             after.unregister(r, slot, live[r].len());
+             #[cfg(feature = "lookup")]
+             candidate.unregister(r, slot, live[r].len());
++            two_pass.unregister(r, slot, live[r].len());
++            batched.unregister(r, slot, live[r].len());
+             removals += 1;
+             removed.push(11);
+             check(&live, &removed, key);
+@@ -114,6 +122,8 @@
+         after.register(r, live[r].len(), &tokens, key);
+         #[cfg(feature = "lookup")]
+         candidate.register(r, live[r].len(), &tokens, key);
++        two_pass.register(r, live[r].len(), &tokens, key);
++        batched.register(r, live[r].len(), &tokens, key);
+         live[r].push((tokens.clone(), key));
+         check(&live, &tokens, key);
+         tokens.push(11);
+@@ -127,6 +137,8 @@
+             after.unregister(r, 0, cache.len());
+             #[cfg(feature = "lookup")]
+             candidate.unregister(r, 0, cache.len());
++            two_pass.unregister(r, 0, cache.len());
++            batched.unregister(r, 0, cache.len());
+         }
+     }
+     for salt in [None, Some("a"), Some("b")] {
+--- a/src/scheduled.rs
++++ b/src/scheduled.rs
+@@ -1,20 +1,20 @@
+ // SPDX-License-Identifier: Apache-2.0
+ //! Immutable writer deadlines and per-reader mixed-prefix traces.
+-use super::{After, Owners, branch, lazy::DpL1PrefixIndex as Lazy};
++use super::{Owners, branch, lazy::DpL1PrefixIndex as Lazy};
+ use std::hint::{black_box, spin_loop};
+ use std::sync::{
+     Barrier,
+-    atomic::{AtomicBool, Ordering},
++    atomic::{AtomicUsize, Ordering},
+ };
+ use std::thread;
+ use std::time::{Duration, Instant};
+
+ const DEPTHS: [usize; 5] = [64, 512, 4096, 16384, 32704];
+
+-fn check(mut observed: Owners, depth: usize) {
++fn check(mut observed: Owners, depth: usize, write_len: usize) {
+     // Rank 4 can be seen before, during or after its insert/remove pair.
+     let temporary = observed[4];
+-    assert!(temporary == 0 || temporary == depth.min(128));
++    assert!(temporary == 0 || temporary == depth.min(write_len));
+     observed[4] = 0;
+     let mut expected = [0; 16];
+     expected[..4].fill(depth);
+@@ -22,13 +22,15 @@
+ }
+
+ fn run(
++    depths: [usize; 5],
++    write_len: usize,
+     deadlines: &[Duration],
+     patterns: &[Vec<usize>],
+     query: impl Fn(usize) -> Owners + Sync,
+     update: impl Fn(),
+-) -> (Vec<[u64; 2]>, Vec<[u64; 6]>) {
++) -> (Vec<[u64; 2]>, Vec<[[u64; 6]; 2]>) {
+     let ready = Barrier::new(patterns.len() + 1);
+-    let stopped = AtomicBool::new(false);
++    let phase = AtomicUsize::new(0);
+     for _ in 0..32 {
+         update();
+     }
+@@ -36,22 +38,28 @@
+         let handles: Vec<_> = patterns
+             .iter()
+             .map(|pattern| {
+-                let (query, ready, stopped) = (&query, &ready, &stopped);
++                let (query, ready, phase) = (&query, &ready, &phase);
+                 scope.spawn(move || {
+                     for &i in pattern {
+-                        check(query(i), DEPTHS[i]);
++                        check(query(i), depths[i], write_len);
+                     }
+-                    let mut counts = [0; 6];
++                    let mut counts = [[0; 6]; 2];
+                     ready.wait();
+-                    let begin = Instant::now();
++                    let mut begin = Instant::now();
+                     for &i in pattern.iter().cycle() {
+-                        if stopped.load(Ordering::Acquire) {
++                        let current = phase.load(Ordering::Acquire);
++                        if current == 2 {
+                             break;
+                         }
+-                        check(query(i), DEPTHS[i]);
+-                        counts[i] += 1;
++                        if current == 1 && counts[0][5] == 0 {
++                            let boundary = Instant::now();
++                            counts[0][5] = boundary.duration_since(begin).as_nanos() as u64;
++                            begin = boundary;
++                        }
++                        check(query(i), depths[i], write_len);
++                        counts[current][i] += 1;
+                     }
+-                    counts[5] = begin.elapsed().as_nanos() as u64;
++                    counts[1][5] = begin.elapsed().as_nanos() as u64;
+                     counts
+                 })
+             })
+@@ -72,14 +80,18 @@
+                 start.duration_since(at).as_nanos() as u64,
+                 finish.duration_since(start).as_nanos() as u64,
+             ]);
++            if writes.len() == 512 {
++                phase.store(1, Ordering::Release);
++            }
+         }
+-        stopped.store(true, Ordering::Release);
++        phase.store(2, Ordering::Release);
+         let counts = handles.into_iter().map(|h| h.join().unwrap()).collect();
+         (writes, counts)
+     })
+ }
+
+ pub fn compare(shape: &str, reverse: bool, mut args: impl Iterator<Item = String>) {
++    let args_config = args.next().unwrap();
+     let gaps = args.next().unwrap();
+     let mut due = Duration::ZERO;
+     let deadlines: Vec<_> = gaps
+@@ -94,22 +106,27 @@
+     let patterns: Vec<Vec<_>> = args
+         .map(|s| s.bytes().map(|b| usize::from(b - b'0')).collect())
+         .collect();
+-    assert_eq!(deadlines.len(), 512);
++    assert_eq!(deadlines.len(), 2560);
+     assert!(
+         patterns
+             .iter()
+             .all(|p| p.len() == 100 && p.iter().all(|&i| i < 5))
+     );
+-    let prompts = DEPTHS.map(|depth| branch(32769, depth, 11));
+-    let transient = [7; 128];
++    let config: Vec<usize> = args_config.split(',').map(|s| s.parse().unwrap()).collect();
++    let [slots, resident, prompt, write_len, miss]: [usize; 5] = config.try_into().unwrap();
++    let depths = DEPTHS.map(|d| if miss == 1 { 0 } else { d.min(prompt - 1) });
++    assert!(depths.iter().all(|d| *d < resident && d % 64 == 0));
++    let prompts = depths.map(|depth| branch(prompt, depth, 11));
++    let transient = vec![7; write_len];
+     let mut runs = Vec::new();
+-    for arm in [usize::from(reverse), 1 - usize::from(reverse)] {
++    assert!(!reverse && shape.len() == 3);
++    for arm in shape.chars() {
+         macro_rules! evaluate {
+             ($index:expr) => {{
+                 let idx = $index;
+                 for rank in 0..4 {
+-                    for slot in 0..23 {
+-                        let s = branch(32768, 32767, 100 + (rank * 23 + slot) as u32);
++                    for slot in 0..slots {
++                        let s = branch(resident, resident - 1, 100 + (rank * slots + slot) as u32);
+                         idx.register(rank, slot, &s, None);
+                     }
+                 }
+@@ -118,30 +135,31 @@
+                     idx.register(4, 0, black_box(&transient), None);
+                     idx.unregister(4, 0, 0);
+                 };
+-                for (i, &depth) in DEPTHS.iter().enumerate() {
++                for (i, &depth) in depths.iter().enumerate() {
+                     let mut expected = [0; 16];
+                     expected[..4].fill(depth);
+                     assert_eq!(query(i), expected);
+                     idx.register(4, 0, &transient, None);
+-                    expected[4] = depth.min(128);
++                    expected[4] = depth.min(write_len);
+                     assert_eq!(query(i), expected);
+                     idx.unregister(4, 0, 0);
+                 }
+-                let result = run(&deadlines, &patterns, query, update);
++                let result = run(depths, write_len, &deadlines, &patterns, query, update);
+                 for i in 0..5 {
+                     assert_eq!(query(i)[4], 0);
+                 }
+                 result
+             }};
+         }
+-        let (writes, counts) = if arm == 0 {
+-            evaluate!(After::new())
+-        } else {
+-            evaluate!(Lazy::new())
++        let (writes, counts) = match arm {
++            'B' => evaluate!(crate::batched::DpL1PrefixIndex::new()),
++            'L' => evaluate!(Lazy::new()),
++            'T' => evaluate!(crate::two_pass::DpL1PrefixIndex::new()),
++            _ => panic!("unknown arm"),
+         };
+         runs.push(format!(
+-            r#"{{"arm":{arm},"writes_ns":{writes:?},"reads":{counts:?}}}"#
++            r#"{{"arm":"{arm}","writes_ns":{writes:?},"reads":{counts:?}}}"#
+         ));
+     }
+-    println!(r#"{{"shape":"{shape}","runs":[{},{}]}}"#, runs[0], runs[1]);
++    println!(r#"{{"order":"{shape}","runs":[{}]}}"#, runs.join(","));
+ }
