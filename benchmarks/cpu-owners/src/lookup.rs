@@ -94,11 +94,12 @@ pub fn compare(case: &str, reverse: bool) {
 }
 
 fn run_threads(
+    delays: &[u64],
     readers: usize,
     expected: Owners,
     read: impl Fn() -> Owners + Sync,
     update: impl Fn(),
-) -> (u128, Vec<usize>, Vec<u128>) {
+) -> (u128, Vec<usize>, Vec<u128>, Vec<u128>) {
     let ready = Barrier::new(readers + 1);
     let stopped = AtomicBool::new(false);
     thread::scope(|scope| {
@@ -122,11 +123,14 @@ fn run_threads(
                 })
             })
             .collect();
+        let mut sleeps = Vec::with_capacity(256);
         let mut writes = Vec::with_capacity(256);
         ready.wait();
         let start = Instant::now();
-        for _ in 0..256 {
-            thread::sleep(Duration::from_micros(100));
+        for &delay in delays {
+            let start_sleep = Instant::now();
+            thread::sleep(Duration::from_micros(delay));
+            sleeps.push(start_sleep.elapsed().as_nanos());
             let t = Instant::now();
             update();
             writes.push(t.elapsed().as_nanos());
@@ -134,12 +138,28 @@ fn run_threads(
         let elapsed = start.elapsed().as_nanos();
         stopped.store(true, Ordering::Release);
         let counts = handles.into_iter().map(|h| h.join().unwrap()).collect();
-        (elapsed, counts, writes)
+        (elapsed, counts, writes, sleeps)
     })
 }
 
 fn contention(name: &str, reverse: bool, before: After, after: Lazy) {
-    let (shape, n) = name.split_once('-').unwrap();
+    let (pace, fixture) = name.split_once(':').unwrap_or(("100", name));
+    let mut delays = if pace == "jitter" {
+        // Paired offsets sum to 200 us. Shuffle once, outside measurement.
+        (0..128)
+            .flat_map(|i| [25 + i * 75 / 127, 175 - i * 75 / 127])
+            .collect()
+    } else {
+        vec![pace.parse::<u64>().unwrap(); 256]
+    };
+    if pace == "jitter" {
+        let mut seed = 17u64;
+        for i in (1..delays.len()).rev() {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+            delays.swap(i, (seed >> 32) as usize % (i + 1));
+        }
+    }
+    let (shape, n) = fixture.split_once('-').unwrap();
     let readers = n.parse::<usize>().unwrap();
     let q = vec![7; 32769];
     let mut expected = [0; 16];
@@ -168,14 +188,14 @@ fn contention(name: &str, reverse: bool, before: After, after: Lazy) {
                 for _ in 0..32 {
                     update();
                 }
-                let result = run_threads(readers, expected, query, update);
+                let result = run_threads(&delays, readers, expected, query, update);
                 assert_eq!(query(), expected);
                 result
             }};
         }
-        let (elapsed, counts, writes) = if arm == 0 { run!(before) } else { run!(after) };
+        let (elapsed, counts, writes, sleeps) = if arm == 0 { run!(before) } else { run!(after) };
         results.push(format!(
-            r#"{{"arm":{arm},"elapsed_ns":{elapsed},"reads":{counts:?},"writes_ns":{writes:?}}}"#
+            r#"{{"arm":{arm},"elapsed_ns":{elapsed},"reads":{counts:?},"writes_ns":{writes:?},"sleeps_ns":{sleeps:?}}}"#
         ));
     }
     println!(

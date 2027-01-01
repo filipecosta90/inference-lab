@@ -21,6 +21,8 @@ QUERIES = (
 CASES = {"empty": 4096, "miss": 1024, "salt": 1024, "short": 512, "one": 16,
          "one-deep": 16, "million": 1, "million-deep": 1, "shared": 16, "deep": 16,
          "mixed": 16, "hit": 16, "shallow": 16, "tenants": 16}
+PACES = ("50", "100", "150", "jitter")
+INTERVAL_QUERY = "BLK-015 Apple M6 CPU query_owners hash writer contention jitter intervals deep reader regression"
 LOCKS = ("shared-0", "shared-1", "shared-4", "deep-1", "deep-4")
 
 
@@ -60,8 +62,8 @@ def build(repo, crate):
     return crate / "target/release/inference-lab-owners"
 
 
-def lock_stats(raw):
-    require(set(raw) == set(LOCKS), "missing contention controls")
+def lock_stats(raw, cases=LOCKS):
+    require(set(raw) == set(cases), "missing contention controls")
     results = {}
     for case, rows in raw.items():
         readers = int(case[-1])
@@ -76,6 +78,11 @@ def lock_stats(raw):
                         and elapsed >= sum(ns), "invalid contention run")
                 pair[arm] = dict(reads_per_s=sum(counts)*1e9/elapsed, p50_ns=median(ns),
                                  p95_ns=sorted(ns)[243], p99_ns=sorted(ns)[253])
+                if ":" in case:
+                    sleeps = run["sleeps_ns"]
+                    require(len(sleeps) == 256 and all(type(t) is int and t > 0 for t in sleeps)
+                            and sum(sleeps) + sum(ns) <= elapsed, "invalid sleep observations")
+                    pair[arm]["sleep_ns"] = median(sleeps)
             pairs.append(pair)
         stats = {}
         for metric in pairs[0]["baseline"]:
@@ -90,6 +97,10 @@ def lock_stats(raw):
 
 
 def stats(raw):
+    if set(raw) == {"intervals"}:
+        cases = [p + ":" + k for p in PACES for k in LOCKS]
+        return dict(intervals=lock_stats(raw["intervals"], cases))
+    require(set(raw) == {"locks", "queries"}, "unexpected data")
     return dict(queries=analyze(raw["queries"], CASES, decisions()), locks=lock_stats(raw["locks"]))
 
 
@@ -97,12 +108,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT / ".cache/upstream")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--paired", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--paired", action="store_true")
+    mode.add_argument("--intervals", action="store_true")
     args = parser.parse_args()
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
-    if args.paired and dirty:
+    if (args.paired or args.intervals) and dirty:
         parser.error("clean lab checkout required")
-    prior = history(QUERIES)
+    prior = history((INTERVAL_QUERY, QUERIES[1]) if args.intervals else QUERIES)
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
     for i, receipt in enumerate(prior):
@@ -122,11 +135,14 @@ def main():
         def invoke(case, order):
             return json.loads(subprocess.check_output([exe, case, "abba" if order == ARMS else "baab"], cwd=crate))
 
-        if not args.paired:
+        if not args.paired and not args.intervals:
             print("Passed token oracle, slot regression tests and branch extension checks")
             return
         readings = {}
-        for label, cases, prefix in (("queries", CASES, ""), ("locks", LOCKS, "lock-")):
+        groups = [("queries", CASES, ""), ("locks", LOCKS, "lock-")]
+        if args.intervals:
+            groups = [("intervals", [p + ":" + k for k in LOCKS for p in PACES], "lock-")]
+        for label, cases, prefix in groups:
             readings[label] = {}
             for case in cases:
                 readings[label][case] = [invoke(prefix + case, order) for order in schedule(10)]
