@@ -1,0 +1,162 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -4,6 +4,7 @@
+ mod baseline;
+ #[cfg(feature = "lookup")]
+ mod lazy;
++mod snapshot;
+ #[cfg(feature = "lookup")]
+ mod lookup;
+ #[cfg(feature = "lookup")]
+@@ -67,6 +68,7 @@
+     let after = After::new();
+     #[cfg(feature = "lookup")]
+     let candidate = lazy::DpL1PrefixIndex::new();
++    let snapshot = snapshot::DpL1PrefixIndex::new();
+     let mut live = vec![Vec::<(Vec<u32>, Salt)>::new(); ranks];
+     let mut x = 17u64;
+     let mut draw = |n: usize| {
+@@ -86,6 +88,7 @@
+         }
+         #[cfg(feature = "lookup")]
+         assert_eq!(candidate.query_owners(q, salt), expected);
++        assert_eq!(snapshot.query_owners(q, salt), expected);
+         queries += 1;
+     };
+     for id in 1..=4096 {
+@@ -97,6 +100,7 @@
+             after.unregister(r, slot, live[r].len());
+             #[cfg(feature = "lookup")]
+             candidate.unregister(r, slot, live[r].len());
++            snapshot.unregister(r, slot, live[r].len());
+             removals += 1;
+             removed.push(11);
+             check(&live, &removed, key);
+@@ -114,6 +118,7 @@
+         after.register(r, live[r].len(), &tokens, key);
+         #[cfg(feature = "lookup")]
+         candidate.register(r, live[r].len(), &tokens, key);
++        snapshot.register(r, live[r].len(), &tokens, key);
+         live[r].push((tokens.clone(), key));
+         check(&live, &tokens, key);
+         tokens.push(11);
+@@ -127,6 +132,7 @@
+             after.unregister(r, 0, cache.len());
+             #[cfg(feature = "lookup")]
+             candidate.unregister(r, 0, cache.len());
++            snapshot.unregister(r, 0, cache.len());
+         }
+     }
+     for salt in [None, Some("a"), Some("b")] {
+--- a/src/scheduled.rs
++++ b/src/scheduled.rs
+@@ -4,7 +4,7 @@
+ use std::hint::{black_box, spin_loop};
+ use std::sync::{
+     Barrier,
+-    atomic::{AtomicBool, Ordering},
++    atomic::{AtomicUsize, Ordering},
+ };
+ use std::thread;
+ use std::time::{Duration, Instant};
+@@ -26,9 +26,9 @@
+     patterns: &[Vec<usize>],
+     query: impl Fn(usize) -> Owners + Sync,
+     update: impl Fn(),
+-) -> (Vec<[u64; 2]>, Vec<[u64; 6]>) {
++) -> (Vec<[u64; 2]>, Vec<[[u64; 6]; 2]>) {
+     let ready = Barrier::new(patterns.len() + 1);
+-    let stopped = AtomicBool::new(false);
++    let phase = AtomicUsize::new(0);
+     for _ in 0..32 {
+         update();
+     }
+@@ -36,22 +36,28 @@
+         let handles: Vec<_> = patterns
+             .iter()
+             .map(|pattern| {
+-                let (query, ready, stopped) = (&query, &ready, &stopped);
++                let (query, ready, phase) = (&query, &ready, &phase);
+                 scope.spawn(move || {
+                     for &i in pattern {
+                         check(query(i), DEPTHS[i]);
+                     }
+-                    let mut counts = [0; 6];
++                    let mut counts = [[0; 6]; 2];
+                     ready.wait();
+-                    let begin = Instant::now();
++                    let mut begin = Instant::now();
+                     for &i in pattern.iter().cycle() {
+-                        if stopped.load(Ordering::Acquire) {
++                        let current = phase.load(Ordering::Acquire);
++                        if current == 2 {
+                             break;
+                         }
++                        if current == 1 && counts[0][5] == 0 {
++                            let boundary = Instant::now();
++                            counts[0][5] = boundary.duration_since(begin).as_nanos() as u64;
++                            begin = boundary;
++                        }
+                         check(query(i), DEPTHS[i]);
+-                        counts[i] += 1;
++                        counts[current][i] += 1;
+                     }
+-                    counts[5] = begin.elapsed().as_nanos() as u64;
++                    counts[1][5] = begin.elapsed().as_nanos() as u64;
+                     counts
+                 })
+             })
+@@ -72,8 +78,11 @@
+                 start.duration_since(at).as_nanos() as u64,
+                 finish.duration_since(start).as_nanos() as u64,
+             ]);
++            if writes.len() == 512 {
++                phase.store(1, Ordering::Release);
++            }
+         }
+-        stopped.store(true, Ordering::Release);
++        phase.store(2, Ordering::Release);
+         let counts = handles.into_iter().map(|h| h.join().unwrap()).collect();
+         (writes, counts)
+     })
+@@ -94,7 +103,7 @@
+     let patterns: Vec<Vec<_>> = args
+         .map(|s| s.bytes().map(|b| usize::from(b - b'0')).collect())
+         .collect();
+-    assert_eq!(deadlines.len(), 512);
++    assert_eq!(deadlines.len(), 2560);
+     assert!(
+         patterns
+             .iter()
+@@ -103,7 +112,8 @@
+     let prompts = DEPTHS.map(|depth| branch(32769, depth, 11));
+     let transient = [7; 128];
+     let mut runs = Vec::new();
+-    for arm in [usize::from(reverse), 1 - usize::from(reverse)] {
++    assert!(!reverse && shape.len() == 3);
++    for arm in shape.chars() {
+         macro_rules! evaluate {
+             ($index:expr) => {{
+                 let idx = $index;
+@@ -134,14 +144,15 @@
+                 result
+             }};
+         }
+-        let (writes, counts) = if arm == 0 {
+-            evaluate!(After::new())
+-        } else {
+-            evaluate!(Lazy::new())
++        let (writes, counts) = match arm {
++            'E' => evaluate!(After::new()),
++            'L' => evaluate!(Lazy::new()),
++            'S' => evaluate!(crate::snapshot::DpL1PrefixIndex::new()),
++            _ => panic!("unknown arm"),
+         };
+         runs.push(format!(
+-            r#"{{"arm":{arm},"writes_ns":{writes:?},"reads":{counts:?}}}"#
++            r#"{{"arm":"{arm}","writes_ns":{writes:?},"reads":{counts:?}}}"#
+         ));
+     }
+-    println!(r#"{{"shape":"{shape}","runs":[{},{}]}}"#, runs[0], runs[1]);
++    println!(r#"{{"order":"{shape}","runs":[{}]}}"#, runs.join(","));
+ }

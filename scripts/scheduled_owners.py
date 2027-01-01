@@ -52,8 +52,11 @@ def inputs(shape, pair):
     return dict(gaps_us=gaps, patterns=patterns)
 
 
-def metrics(work, run):
-    due = end = queued = 0
+def metrics(work, run, *, previous_ns=0):
+    due = queued = 0
+    end = previous_ns
+    n = len(work["gaps_us"])
+    require(n > 0, "missing deadlines")
     samples = dict(response=[], service=[], lag=[], dispatch=[])
     for gap, (lag, service) in zip(work["gaps_us"], run["writes_ns"], strict=True):
         due += gap * 1000
@@ -66,11 +69,11 @@ def metrics(work, run):
         samples["service"].append(service)
         samples["lag"].append(lag)
         samples["dispatch"].append(lag - backlog)
-    result = dict(queued_pct=100 * queued / WRITES, drain_us=(end - due) / 1000)
+    result = dict(queued_pct=100 * queued / n, drain_us=(end - due) / 1000)
     for key, values in samples.items():
         values.sort()
         for q in (50, 95, 99):
-            result[f"{key}_p{q}_us"] = values[(q * WRITES - 1) // 100] / 1000
+            result[f"{key}_p{q}_us"] = values[(q * n - 1) // 100] / 1000
     rate = 0
     for pattern, counts in zip(work["patterns"], run["reads"], strict=True):
         require(len(counts) == 6 and all(type(v) is int and v >= 0 for v in counts)

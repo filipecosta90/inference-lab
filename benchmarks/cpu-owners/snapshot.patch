@@ -1,0 +1,81 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -39,15 +39,15 @@
+ }
+
+-#[derive(Debug)]
++#[derive(Clone, Debug)]
+ struct DpL1Entry {
+     rank: usize,
+-    salt: Option<String>,
++    salt: Option<std::sync::Arc<str>>,
+     slot: usize,
+-    block_hashes: Vec<u64>,
++    block_hashes: std::sync::Arc<Vec<u64>>,
+ }
+
+ #[derive(Debug)]
+ pub(crate) struct DpL1PrefixIndex {
+-    entries: parking_lot::RwLock<Vec<DpL1Entry>>,
++    entries: parking_lot::RwLock<std::sync::Arc<Vec<DpL1Entry>>>,
+     rank_free_pages: [std::sync::atomic::AtomicUsize; 16],
+     rank_total_pages: [std::sync::atomic::AtomicUsize; 16],
+@@ -57,5 +57,5 @@
+     pub(crate) fn new() -> Self {
+         Self {
+-            entries: parking_lot::RwLock::new(Vec::new()),
++            entries: parking_lot::RwLock::new(std::sync::Arc::default()),
+             rank_free_pages: std::array::from_fn(|_| std::sync::atomic::AtomicUsize::new(0)),
+             rank_total_pages: std::array::from_fn(|_| std::sync::atomic::AtomicUsize::new(0)),
+@@ -71,13 +71,14 @@
+         let entry = DpL1Entry {
+             rank,
+-            salt: salt.map(str::to_owned),
++            salt: salt.map(std::sync::Arc::from),
+             slot,
+-            block_hashes: l1_compute_block_hashes(tokens),
++            block_hashes: std::sync::Arc::new(l1_compute_block_hashes(tokens)),
+         };
+-        self.entries.write().push(entry);
++        std::sync::Arc::make_mut(&mut *self.entries.write()).push(entry);
+     }
+
+     pub(crate) fn unregister(&self, rank: usize, victim: usize, last: usize) {
+-        let mut entries = self.entries.write();
++        let mut guard = self.entries.write();
++        let entries = std::sync::Arc::make_mut(&mut *guard);
+         if let Some(pos) = entries.iter().position(|e| e.rank == rank && e.slot == victim) {
+             entries.swap_remove(pos);
+@@ -121,5 +122,6 @@
+         }
+         let first_h = l1_hash_block(L1_FNV_OFFSET, &tokens[..L1_HASH_BLK]);
+-        let entries = self.entries.read();
++        // Keep one coherent view while hashing and comparing outside the read lock.
++        let entries = std::sync::Arc::clone(&*self.entries.read());
+         if !entries
+             .iter()
+@@ -4194,4 +4196,24 @@
+
+     #[test]
++    fn l1_owners_keep_snapshot_during_swap_remove() {
++        let idx = super::DpL1PrefixIndex::new();
++        let a = [7; 128];
++        let b = [9; 128];
++        idx.register(0, 0, &a, Some("tenant"));
++        idx.register(0, 1, &b, Some("tenant"));
++        let old = std::sync::Arc::clone(&*idx.entries.read());
++        idx.unregister(0, 0, 1);
++        idx.register(0, 1, &a, None);
++        let new = std::sync::Arc::clone(&*idx.entries.read());
++        assert_eq!(old.len(), 2);
++        assert_eq!(old[1].slot, 1);
++        assert_eq!(new[0].slot, 0);
++        assert!(std::sync::Arc::ptr_eq(&old[1].block_hashes, &new[0].block_hashes));
++        assert_eq!(idx.query_owners(&[7; 129], Some("tenant"))[0], 0);
++        assert_eq!(idx.query_owners(&[9; 129], Some("tenant"))[0], 128);
++        assert_eq!(idx.query_owners(&[7; 129], None)[0], 128);
++    }
++
++    #[test]
+     fn l1_owners_extend_a_previous_branch_mismatch() {
+         let index = super::DpL1PrefixIndex::new();
