@@ -54,6 +54,13 @@ first run. [Same-code controls](runs/m6-20/results.md) reproduced severe
 slowdowns against identical code. Report startup and sustained latency
 separately. The original outliers remain unattributed.
 
+[Shortening the read lock](runs/m6-21/results.md) with an immutable
+snapshot reduced sustained writer p95 from 36.21 to 2.29 µs in the
+one-reader mixed-depth case with two competing tasks. [Miss and short
+prompt controls](runs/m6-22/results.md) ruled out both snapshot variants
+as general defaults. With four short miss readers, p95 rose from 1.42
+to 22.06 µs. A guard reduced it to 1.65 µs.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

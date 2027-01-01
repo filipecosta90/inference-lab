@@ -62,3 +62,18 @@ python3 -m scripts.burst_owners --verify experiments/BLK-015/runs/m6-18
 python3 -m scripts.placement_owners --verify experiments/BLK-015/runs/m6-19
 python3 -m scripts.order_owners --verify experiments/BLK-015/runs/m6-20
 ```
+
+## Continuous windows and snapshot controls
+
+The [sustained study](../../experiments/BLK-015/runs/m6-21/results.md)
+compares eager, lazy and immutable views. The [stress study](../../experiments/BLK-015/runs/m6-22/results.md)
+adds a guarded variant and retains the adverse miss results. For an
+offline replay, run the commands below. For fresh timings follow the
+manifest. The driver applies snapshot.patch after lazy.patch and adds
+guarded-snapshot.patch for the stress test in a temporary crate.
+The two harness patches change only the lab runner.
+
+```sh
+python3 -m scripts.sustained_owners --verify experiments/BLK-015/runs/m6-21
+python3 -m scripts.stress_owners --verify experiments/BLK-015/runs/m6-22
+```
