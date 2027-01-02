@@ -72,3 +72,5 @@ adding a specialized path. The earlier CPU studies cannot answer this.
 
 This plan requires no GPU. Reassess the PR only after reviewing the
 admission results, including the negative cases and calibration.
+
+See the [next allocator study and panel decision](next/README.md).

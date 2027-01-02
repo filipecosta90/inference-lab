@@ -1,0 +1,104 @@
+{
+  "scope": "Planning review of public evidence only. No timing or execution approval.",
+  "model": "claude-fable-5-2",
+  "lab": "331c8c594b691210dba70f3906d165e23ce42bb7",
+  "upstream": "c405fdab9cf131c1b3ef79232086cc304656bf55",
+  "evidence_sha256": "db8f199c3b55e9e19377f18574898945114bcd8c58830df6ffc729a605867a91",
+  "all_processes_overlapped": true,
+  "choices": {
+    "A": "allocator cost attribution",
+    "B": "one-pass key iterator",
+    "C": "overlapping request lifetimes",
+    "D": "HOP-001 controls",
+    "E": "other"
+  },
+  "votes": [
+    {
+      "id": 1,
+      "focus": "algorithmic duplication and implementation complexity",
+      "pick": "A",
+      "response_sha256": "bdaac32cfdff43acf98042c083dd15253e8bd0250ef2a3548c9e92b7f3f8a1a1"
+    },
+    {
+      "id": 2,
+      "focus": "reference ownership, LRU and adversarial failure modes",
+      "pick": "C",
+      "response_sha256": "aaa6e8202bcc32a175e2256cffe0cd5283f53d24ac69e0015f45c8e28f5a7b56"
+    },
+    {
+      "id": 3,
+      "focus": "measurement bias and statistical power",
+      "pick": "A",
+      "response_sha256": "6c6a02ad2ba3205f16acce3d218d5901157163bbaddd693075d480676b5b466b"
+    },
+    {
+      "id": 4,
+      "focus": "transferability to a server with overlapping lifetimes",
+      "pick": "C",
+      "response_sha256": "db15921223dbe79504b4fd1788f170de6c09f3cef82189f11d131725bd79f4de"
+    },
+    {
+      "id": 5,
+      "focus": "practical benefit and upstream reviewability",
+      "pick": "B",
+      "response_sha256": "c5617b1b35239699ce78f48bcc5e1daca62eeec7fbd8c3d229a8463826719c06"
+    },
+    {
+      "id": 6,
+      "focus": "numerical and functional correctness including images and salt",
+      "pick": "C",
+      "response_sha256": "5b72c25ed30e86e36c414316cf4e45f2c9e4248bdf6369fce023603565eecdbc"
+    },
+    {
+      "id": 7,
+      "focus": "GPU calibration design and CUDA timing hazards",
+      "pick": "A",
+      "response_sha256": "485629d112350dcb30b218260450db18edf31a43a926f13144f9dca3e8ff260a"
+    },
+    {
+      "id": 8,
+      "focus": "cloud reproducibility and EU-only cost and cleanup controls",
+      "pick": "A",
+      "response_sha256": "3bdbbc112064203edcfb9df70fc93aeea32d709b2bd6ffede5b2fc9697021890"
+    },
+    {
+      "id": 9,
+      "focus": "long context workload relevance and falsification",
+      "pick": "A",
+      "response_sha256": "dfc40afaf55bf2b7ce27e4f7fbe319a983011bdc5055c9d87085b57681f69f7e"
+    },
+    {
+      "id": 10,
+      "focus": "adversarial skeptic looking for a cheaper alternative",
+      "pick": "B",
+      "response_sha256": "1f146792d71056d0dba3bb28d53f40a5b1bdbe189fe44d481d49ab48accd8e48"
+    }
+  ],
+  "prior_searches": [
+    {
+      "query": "BLK-015 warm KV allocator scheduler admission churn Apple M6 failures regression",
+      "history_commit": "331c8c594b691210dba70f3906d165e23ce42bb7",
+      "evidence_ids": [
+        "blk015-m6-43",
+        "blk015-m6-42",
+        "blk015-m6-41",
+        "blk015-m6-01",
+        "blk015-m6-02",
+        "blk015-m6-04",
+        "blk015-m6-05",
+        "blk015-m6-12",
+        "blk015-m6-17",
+        "blk015-m6-21"
+      ]
+    },
+    {
+      "query": "HOP-001 HOP-003 H100 Hopper calibration launch memory failures OVHcloud Nebius",
+      "history_commit": "331c8c594b691210dba70f3906d165e23ce42bb7",
+      "evidence_ids": [
+        "hop003-numerics",
+        "blk015-m6-11",
+        "blk015-m6-40"
+      ]
+    }
+  ]
+}
