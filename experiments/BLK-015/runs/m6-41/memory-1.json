@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "provider": "git",
+  "scope": {
+    "owner": "inference-lab",
+    "namespace": "research"
+  },
+  "query": "BLK-015 rank bound first-block probe sparse dense miss writer tail failures calibration",
+  "limit": 10,
+  "retrieval_mode": "lexical",
+  "coverage": "top_k_not_exhaustive",
+  "records": [
+    {
+      "id": "blk015-m6-40",
+      "experiment_id": "BLK-015",
+      "git_commit": "4ecafbd8bd3872181f7a7816a41015681346ba09",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/4ecafbd8bd3872181f7a7816a41015681346ba09",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-40/manifest.json",
+          "sha256": "efcbe6507248b8b7453d7ecf2defee3d018d93358cbaec4e7f87007ce0da64e7"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-40/results.md",
+          "sha256": "85ed4dd57151e513fa1dbb2934936de3fc4df9b6956d92fa1025d0c02adb48c1"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-40/samples.json.gz",
+          "sha256": "cc41d925dd44f1b8aecf9327cff1b1a1a4aca675680bc8526e645ba5c76682c7"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners BLK-015 m6-40 first-block probe before reuse. Steady 23-slot writer miss p95 matched eager at 0.750 us. Shared 65-token reads +7.0% steady. All 16 vs eager passed, but direct reuse faster and one writer calibration failed. Test mixed misses and reader counts.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-06",
+      "experiment_id": "BLK-015",
+      "git_commit": "39b30e84508914bca3ba11781c6c03d7fe2cd51e",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/39b30e84508914bca3ba11781c6c03d7fe2cd51e",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-06/manifest.json",
+          "sha256": "d87215da16176fa43cf7e1624184c385bcc2405e8e9a838053fd6eed29381269"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-06/results.md",
+          "sha256": "37642decc43948e930f2691e0f5cb04fe302c6285c9d7f8e69a894df40631387"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-06/paired.json.gz",
+          "sha256": "795127cf7a7ccf85518032c9090606ace2ca46755950d75c5affcaaa254df858"
+        }
+      ],
+      "text": "Apple M6 CPU prefix lookup. Block LCP for restore selection measured 3.24x on synthetic mixed prompts. Head and tail rejection for exact save duplicate search measured 1.60x. Both missed controls. Early restore misses slowed and short inputs varied by order. No deployment claim. Test skipping restore candidates bounded by length with strict tie preservation.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-13",
+      "experiment_id": "BLK-015",
+      "git_commit": "75cde9f98f72d9ea61658f6a69ca3c4e82c3125b",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/75cde9f98f72d9ea61658f6a69ca3c4e82c3125b",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-13/manifest.json",
+          "sha256": "3447bd5f04eb7a90bd2b281133ed156c02f24f9af9906dbad0e58ce0e6d259fc"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-13/observations.json",
+          "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-13/samples.json",
+          "sha256": "d6f47039a0d45a5746a98f2b77507009ce4e7243dd3aa092c3f8aa132c47fc09"
+        }
+      ],
+      "text": "Apple M6 CPU owner hint index DP routing. Dynamic rank slot vectors passed eviction oracle but failed empty, drained, sparse and small miss thresholds. Retain flat query representation.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-23",
+      "experiment_id": "BLK-015",
+      "git_commit": "538c60df237be6769b07877bc9e5318a087c7237",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/538c60df237be6769b07877bc9e5318a087c7237",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-23/manifest.json",
+          "sha256": "22d4c88be42e2e9ece409304b2e55946909981e0cf126ec60a626de20022cf01"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-23/results.md",
+          "sha256": "886b785e4c59ba033cfd3c911eae4d6201c6cd14dfa6132c54b4e03cc1e3a647"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-23/samples.json.gz",
+          "sha256": "ebdce4eb2ef45904ba9b180a1b7d2170e9028a7fcfcf992241d06b9a4ad12a0c"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners hashing outside lock with two-pass and batched hashing. Both preserved fast miss throughput but lost reader speed on all hit controls. Long mixed writer p95 improved 3.08x and 2.49x. Need bounded hashing and revalidation.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-24",
+      "experiment_id": "BLK-015",
+      "git_commit": "a874e13e50333a2be2c0f9231b295e2ef33902f7",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/a874e13e50333a2be2c0f9231b295e2ef33902f7",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-24/manifest.json",
+          "sha256": "9c24607deb58c6faa3eaaf18a84e7c1bf65dca654d48d03cbc56a401381bf295"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-24/results.md",
+          "sha256": "7db244ff955e62df83dbec0f1cd5a348f7de63c3ad5d49a360329210704b78d2"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-24/samples.json.gz",
+          "sha256": "b61db1ea961d65a6fcb22830b007700aa6dd1d7958126738352b92e451343d3b"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners immutable hash chain and hybrid. Retained first-block miss rates within 1% in miss-4. Long mixed-depth writer p95 91.21 to 38.56 us using chain but reader rate fell 19.8%. Long insertions improved both. Neither passed all controls.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-28",
+      "experiment_id": "BLK-015",
+      "git_commit": "1d55e7592c91d7b42693d257be0402fe2a29734a",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/1d55e7592c91d7b42693d257be0402fe2a29734a",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-28/manifest.json",
+          "sha256": "af225a032827d8928a7eb760f580a7e2850f0b345e7658192449e76dba003696"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-28/results.md",
+          "sha256": "06132d15515c3db4e6e8a8df78aecc9122eaf2b186cfa079a72f6752880f8e66"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-28/samples.json.gz",
+          "sha256": "477a7d322a0b697d492e9ce46de3ec64b0ff2bfe5604e55d0381efe01c034a73"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners second block under the first read lock. Paired-slice chain gained 2.011x on 64-token matches, but writer p95 there rose from 1.52 to 3.50 us vs the prior chain. Mixed-depth readers gained 6.0% and writer p95 fell from 92.27 to 40.36 us vs lazy. Sparse 513-token queries lost 7.2% vs lazy with one entry per rank. Failed the reader floor. Isolate occupancy and depth.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-29",
+      "experiment_id": "BLK-015",
+      "git_commit": "639fc6183ade4dc0397fc614d1787ba69996fd25",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/639fc6183ade4dc0397fc614d1787ba69996fd25",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-29/manifest.json",
+          "sha256": "afe339542b56dcdc4dd65d2a4e1a3d92b1703f9efcf15ffa866b07563074b376"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-29/results.md",
+          "sha256": "f683560331a675a9c1ea0d5941b2014949e136ab4096e550fab7611148c24b41"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-29/samples.json.gz",
+          "sha256": "4b85570453b8732e948edfdb6da3f138d5dc5509a75d92440740df5bfe8914eb"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners sparse regression, cache occupancy crossed with match depth. At one entry per rank S lost 7.0% in the 513-token mix vs lazy. Full 512-token gap +23.2 ns and early 64-token gap +2.4 ns predict +19.1 ns mixed vs +19.8 ns observed. Grouping and reusing prompts still lost. Mixed vs lazy gained 4.8% at 64 entries per rank, but full hits remained slower than the previous chain at all occupancies. Early writer controls failed at one and two slots. Test fixed prefix comparisons.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-30",
+      "experiment_id": "BLK-015",
+      "git_commit": "98b84464d3ae92bdd493752212b5f6f5fd540447",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/98b84464d3ae92bdd493752212b5f6f5fd540447",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-30/manifest.json",
+          "sha256": "4e96451f1b41d8e57edeb52a0ccc354c85e18215a8de89be3a338a7068b69837"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-30/results.md",
+          "sha256": "f5b2195bf4b6e89288e1ca21983cd9ab861a3075f160d1160b3b225278eb52b2"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-30/samples.json.gz",
+          "sha256": "0b75d875f94e02055c188075afc8d966fc0d00af840a3b678a9bf627c48613d4"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners fixed first two block comparisons vs second-block chain. Sparse 512-token matches gained 2.1% with range -0.5% to +5.2%, inconclusive. Both 01-512 and 01-mix cleared 95% vs lazy. Mixed reader throughput gained 12.5% vs chain at 64 entries per rank. Failed grouped sparse and two-entry early reader controls plus one- and two-entry early writer p95 vs lazy. Test inline prompt hash storage for short queries.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-36",
+      "experiment_id": "BLK-015",
+      "git_commit": "64997819cb1fe4fedbe59e327a9fc91a8699b31c",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/64997819cb1fe4fedbe59e327a9fc91a8699b31c",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-36/manifest.json",
+          "sha256": "105ba7570be812cb49f095432831021806d7e2a957c9789b22db7d185d3dc7ea"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-36/results.md",
+          "sha256": "501e0a9202114f475c07998c632b25488d3f775fb1b92f8d87c355667936b70b"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-36/samples.json.gz",
+          "sha256": "a055e66a9e70c5801a01905fbbe1283da1c67b56c3f05b7eb164797798364eaf"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners BLK-015 m6-36 precompute three hashes before read lock. Four-reader burst p95 16.625 to 10.833 us, but 11% fewer full lookups and 75% fewer sparse misses. Reject. Test skipping saturated ranks.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-39",
+      "experiment_id": "BLK-015",
+      "git_commit": "eeae7e8a7aa1f31fd2fe237ac9faa07a248e2c7c",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/eeae7e8a7aa1f31fd2fe237ac9faa07a248e2c7c",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-39/manifest.json",
+          "sha256": "cb19d885a806bd0a26e0b93408289976e05ca318fb5b5f0dd347c76290828831"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-39/results.md",
+          "sha256": "f275d179f14d1c4efa781f623ca0111946e03da4bf06d82fec93a24d17d2340f"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-39/samples.json.gz",
+          "sha256": "22e025aad79604acde4426bc5d21a1d1e1b5abe1226ffaa8514cd57df351f9bb"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners BLK-015 m6-39 reuse first hash with eager rank bound. +36.3% burst one-block reads. Miss p95 increased about 11%, above cap. Replicate with varied occupancy and matched rates.",
+      "schema_version": 1,
+      "author": "codex"
+    }
+  ],
+  "history_commit": "c0c4efd73a9044be4d673764e37d62bbffe164dd",
+  "records_scanned": 44
+}
