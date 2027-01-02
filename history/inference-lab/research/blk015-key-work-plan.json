@@ -1,0 +1,27 @@
+{
+  "id": "blk015-key-work-plan",
+  "experiment_id": "BLK-015",
+  "git_commit": "8d9871845e5e8e68dd0a9f2cd70f9742ecd5fb3d",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/8d9871845e5e8e68dd0a9f2cd70f9742ecd5fb3d",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/next/README.md",
+      "sha256": "a32dc7773654419692909519b9a9674a8afb3e7ee8362512b9641440a4c15550"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/next/review.json",
+      "sha256": "b5b4e7dc2fb97d7c0a32538f0a2752f82efb188cb42b59f5759b063cf6c8b149"
+    },
+    {
+      "uri": "git:/scripts/kv_key_work.py",
+      "sha256": "cebd672e2518a3f99a48bc300726ea737f51a7b330f149badb88a039ba0e7ce9"
+    },
+    {
+      "uri": "git:/experiments/HOP-001/eu-pilot.md",
+      "sha256": "f54925369d4bf121d033fd73b30d61bc809b8359661f23475b808927b2e647ad"
+    }
+  ],
+  "text": "Planning decision after m6-43. Ten Fable reviews favored allocator attribution 5, live overlap 3, single-pass keys 2. First test one key iterator through matching and allocation with warm and fresh controls. At 8192 tokens archived half turnover shows 6120 additional logical full key visits per warm batch. CPU model only, no measured benefit. Require lifetime overlap before any PR. HOP-001 EU-only H100 pilot alternatives OVHcloud and Nebius remain unapproved.",
+  "schema_version": 1,
+  "author": "codex"
+}
