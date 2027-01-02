@@ -126,6 +126,13 @@ gained 27.9% at 193 tokens with 23 shared slots per rank, but lost
 burst throughput by 36.3% over eager at 5,000 scheduled pairs/s.
 Miss writer p95 rose 10.5–11.1%. Keep this candidate experimental.
 
+[Preserving the original miss probe](runs/m6-40/results.md) restored
+steady writer p95 to 0.750 µs on first-block misses. [Mixed hits and
+misses](runs/m6-41/results.md) gained 15.7% at four readers on the
+65-token primary case. The steady 193-token gain was only 1.0% with
+an ordered range spanning parity. The [next test](admission.md) measures
+whether these gains survive multi-rank admission work.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

@@ -180,3 +180,16 @@ crate. See each manifest for exact source revisions and build inputs.
 | Vary slot order | [m6-37](../../experiments/BLK-015/runs/m6-37/results.md) | `python3 -m scripts.owner_rank --verify experiments/BLK-015/runs/m6-37` |
 | Eager rank bound | [m6-38](../../experiments/BLK-015/runs/m6-38/results.md) | `python3 -m scripts.owner_bound --verify experiments/BLK-015/runs/m6-38` |
 | First hash reuse | [m6-39](../../experiments/BLK-015/runs/m6-39/results.md) | `python3 -m scripts.owner_first --verify experiments/BLK-015/runs/m6-39` |
+
+[Guarded reuse](../../experiments/BLK-015/runs/m6-40/results.md) uses
+[bound.patch](bound.patch) plus [after-probe.patch](after-probe.patch)
+on the pinned eager implementation. It moves the one-block scan after
+the original early return for misses. [Mixed requests](../../experiments/BLK-015/runs/m6-41/results.md)
+exercise that candidate with one, four or eight readers. The
+[admission plan](../../experiments/BLK-015/admission.md) includes the
+second upstream pin for the compatibility check.
+
+```sh
+python3 -m scripts.owner_probe --verify experiments/BLK-015/runs/m6-40
+python3 -m scripts.owner_blend --verify experiments/BLK-015/runs/m6-41
+```
