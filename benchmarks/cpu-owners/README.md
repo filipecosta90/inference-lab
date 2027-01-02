@@ -152,3 +152,13 @@ The test-only counter checks misses, short entries and repeated handoffs.
 ```sh
 python3 -m scripts.owner_deferred --verify experiments/BLK-015/runs/m6-33
 ```
+
+[Exactly three complete strict blocks](../../experiments/BLK-015/runs/m6-34/results.md)
+use a third scalar only on eligible hits. The [paced campaign](../../experiments/BLK-015/runs/m6-35/protocol.md)
+adds the eager reference and repeats identical code for calibration.
+An interrupted campaign can use the same output directory with
+`--resume` after the source and build receipts match.
+
+```sh
+python3 -m scripts.owner_triple --verify experiments/BLK-015/runs/m6-34
+```

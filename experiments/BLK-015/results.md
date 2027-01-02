@@ -105,6 +105,11 @@ still lost 26.1% on sparse full matches. Reject both inline variants.
 sparse 512-token matches. Three reader controls against lazy and two
 writer comparisons failed. Test handling exactly three blocks locally.
 
+[The third scalar](runs/m6-34/results.md) gained 35.3% over deferred
+on the sparse 193-token mismatch and more than doubled four-reader
+throughput on the matching probes. Four-reader writer p95 rose and
+the single-reader mismatch still lagged lazy hashing by 7.9%.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
