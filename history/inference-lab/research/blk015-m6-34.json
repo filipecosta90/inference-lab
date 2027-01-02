@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-34",
+  "experiment_id": "BLK-015",
+  "git_commit": "6219ded99574528e71b5c5592cdd2c06312e8f18",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/6219ded99574528e71b5c5592cdd2c06312e8f18",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-34/manifest.json",
+      "sha256": "5eef4f9cc1ba4d52d4dc0416e9de6b951da73c282c99c9c4c160591e20d0197b"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-34/results.md",
+      "sha256": "abb97883bd97c8c96c2a4c190e36a96dda7102a71483b03b11237e941f717ada"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-34/samples.json.gz",
+      "sha256": "b57335f9b705c0667c45df38827b90fe43db073b3ca0c4c154d3670ef24a2d66"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners third scalar under guard for three strict blocks. Length 193 with 128 matched gained 35.3% vs deferred but lost 7.9% vs lazy. Four readers gained over 2x vs deferred with higher writer p95. Check slower steady and burst arrivals, eager baseline and timing noise.",
+  "schema_version": 1,
+  "author": "codex"
+}
