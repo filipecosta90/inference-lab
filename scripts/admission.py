@@ -30,7 +30,7 @@ CASES = ("balanced", "n64", "n128", "n129", "n192", "n193", "n513", "n8192", "n8
 BATCH = 32
 
 
-def build(repo, crate):
+def build(repo, crate, *, extension=None):
     src = crate / "src"
     src.mkdir(parents=True)
     for name in ("Cargo.toml", "Cargo.lock", "bound_tests.rs"):
@@ -91,6 +91,7 @@ def build(repo, crate):
     (src / "main.rs").write_text(template)
     for name in ("fixtures.rs", "oracle.rs"):
         shutil.copyfile(SRC / name, src / name)
+    extra = extension(crate) if extension else ()
     cargo = shutil.which("cargo") or Path.home() / ".cargo/bin/cargo"
     for cmd in ("test", "build"):
         subprocess.run([cargo, cmd, "--release", "--offline", "--locked"], cwd=crate, check=True)
@@ -98,7 +99,7 @@ def build(repo, crate):
     return exe, dict(upstream=REVISION, sources=sources, binary=sha(exe.read_bytes()),
                      modules={p.name: sha(p.read_bytes()) for p in src.glob("*.rs")},
                      inputs={str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in
-                             [*SRC.glob("*.rs"), *(OWNER / f for f in (*VARIANTS["G"],
+                             [*extra, *SRC.glob("*.rs"), *(OWNER / f for f in (*VARIANTS["G"],
                                "bound_tests.rs", "Cargo.toml", "Cargo.lock"))]})
 
 
