@@ -94,14 +94,14 @@ def design(scheduled=False):
         yield from trials
 
 
-def window(name):
-    return (8, 16) if CASES[name][0] >= 8192 else (16, 80)
+def window(name, cases=CASES):
+    return (8, 16) if cases[name][0] >= 8192 else (16, 80)
 
 
-def check_context(row):
+def check_context(row, cases=CASES):
     name = row["case"]
-    length, stride, scale = CASES[name]
-    warmup, n = window(name)
+    length, stride, scale = cases[name]
+    warmup, n = window(name, cases)
     strict = (length - 1) // 16
     capacity = BATCH * ((length+15)//16 + 2) * scale
     require(row["capacity"] == capacity, "wrong pool size")
@@ -127,23 +127,23 @@ def check_context(row):
                             "unexpected churn")
 
 
-def measure(row, samples):
+def measure(row, samples, cases=CASES):
     if row["period"]:
         count, nanos, elapsed, writes, release, hits, misses = samples
         result = metrics(row, [count, nanos, elapsed, writes])
         # Both scheduled traces replace eight distinct documents per batch.
         # The ring wraps exactly after the measured window. Each new document
         # misses once, then matching stops for the remainder of that request.
-        length, stride, scale = CASES[row["case"]]
+        length, stride, scale = cases[row["case"]]
         require(row["case"] in ("half", "three") and stride == 8 and scale == 1
-                and window(row["case"])[1] * stride % 64 == 0, "unexpected writer workload")
+                and window(row["case"], cases)[1] * stride % 64 == 0, "unexpected writer workload")
         pages = (length - 1) // 16
         require(all(type(x) is int and x >= 0 for x in (release, hits, misses))
                 and nanos + release <= elapsed and hits == count * (BATCH - stride) * pages
                 and misses == count * stride, "invalid concurrent samples")
         result["cycle_ns"] = (nanos + release) / (count*BATCH)
         return result
-    warmup, n = window(row["case"])
+    warmup, n = window(row["case"], cases)
     require(len(samples) == warmup+n and all(type(t) is int and t > 0 for pair in samples for t in pair)
             and all(len(pair) == 2 for pair in samples), "bad batch timings")
     times = samples[warmup:]

@@ -1,0 +1,103 @@
+diff --git a/crates/ds-engine/src/kv_cache.rs b/crates/ds-engine/src/kv_cache.rs
+index 784219c..8872bb6 100644
+--- a/crates/ds-engine/src/kv_cache.rs
++++ b/crates/ds-engine/src/kv_cache.rs
+@@ -145,6 +145,23 @@ impl PagedKvAllocator {
+     pub(crate) fn match_prompt(&mut self, prompt: PrefixView<'_>) -> (Vec<usize>, usize) {
++        let (matched, cached_tokens, _) = self.match_prompt_with_remaining(prompt);
++        (matched, cached_tokens)
++    }
++
++    /// Pin reusable pages and keep the chained key cursor for admission.
++    /// The remaining keys borrow only the prompt, so the caller can still
++    /// check capacity and release pinned pages before allocating anything.
++    pub(crate) fn match_prompt_with_remaining<'a>(
++        &mut self,
++        prompt: PrefixView<'a>,
++    ) -> (
++        Vec<usize>,
++        usize,
++        impl Iterator<Item = (Option<PrefixHash>, u64)> + use<'a>,
++    ) {
+         let mut matched = Vec::new();
++        let mut keys = block_keys(prompt);
++        let mut missed = None;
+         // Leave at least the final token for logits, even on a block boundary.
+         let usable_blocks = prompt.tokens.len().saturating_sub(1) / KV_BLOCK_TOKENS;
+-        for (hash, serial) in block_keys(prompt).take(usable_blocks) {
++        for (hash, serial) in keys.by_ref().take(usable_blocks) {
+             if let Some(h) = hash
+@@ -157,2 +174,4 @@ impl PagedKvAllocator {
+             } else {
++                // The probe consumed this key. Allocate it before the suffix.
++                missed = Some((hash, serial));
+                 self.cache_misses += 1;
+@@ -162,3 +181,3 @@ impl PagedKvAllocator {
+         let cached_tokens = matched.len() * KV_BLOCK_TOKENS;
+-        (matched, cached_tokens)
++        (matched, cached_tokens, missed.into_iter().chain(keys))
+     }
+@@ -256,2 +275,31 @@ mod tests {
+     #[test]
++    fn remaining_keys_start_at_first_miss_or_final_logits_block() {
++        let mut kv = PagedKvAllocator::new(32);
++        let base = [1; 65];
++        let prompt = PrefixView {
++            tokens: &base,
++            images: &[],
++            salt: Some("tenant"),
++        };
++        let ids: Vec<_> = block_keys(prompt)
++            .map(|key| kv.alloc_prompt_block(key).unwrap())
++            .collect();
++        kv.release_blocks(&ids);
++        for (len, changed, hits) in [(65, 0, 0), (65, 32, 2), (64, 64, 3), (65, 64, 4)] {
++            let mut input = base;
++            input[changed] = 2;
++            let query = PrefixView {
++                tokens: &input[..len],
++                ..prompt
++            };
++            let (matched, cached, remaining) = kv.match_prompt_with_remaining(query);
++            assert_eq!(matched, ids[..hits]);
++            assert_eq!(cached, hits * KV_BLOCK_TOKENS);
++            assert!(remaining.eq(block_keys(query).skip(hits)));
++            kv.release_blocks(&matched);
++        }
++        assert!(kv.invariants_hold());
++    }
++
++    #[test]
+     fn image_blocks_compare_exact_history_before_pinning() {
+diff --git a/crates/ds-engine/src/scheduler.rs b/crates/ds-engine/src/scheduler.rs
+index 3ff08ea..fd080fb 100644
+--- a/crates/ds-engine/src/scheduler.rs
++++ b/crates/ds-engine/src/scheduler.rs
+@@ -44,3 +44,3 @@ use crate::dspark_control::DsparkAvailability;
+ use crate::image_prefix::{ImageInterner, ImageSpan};
+-use crate::kv_cache::{KV_BLOCK_TOKENS, PagedKvAllocator, block_keys};
++use crate::kv_cache::{KV_BLOCK_TOKENS, PagedKvAllocator};
+ use crate::lane::{self, Lane, SeqPhase, seq_phase};
+@@ -5514,3 +5514,4 @@ fn admit_waiting_sequences_with_affinity(
+         };
+-        let (mut blocks, matched_cached_tokens) = kv.match_prompt(prompt);
++        let (mut blocks, matched_cached_tokens, remaining_keys) =
++            kv.match_prompt_with_remaining(prompt);
+         let cached_tokens = effective_cached_tokens(mode, matched_cached_tokens);
+@@ -5534,10 +5535,8 @@ fn admit_waiting_sequences_with_affinity(
+         let mut alloc_failed = false;
+-        for (b_idx, key) in block_keys(prompt).enumerate() {
+-            if b_idx >= blocks.len() {
+-                if let Some(bid) = kv.alloc_prompt_block(key) {
+-                    blocks.push(bid);
+-                } else {
+-                    alloc_failed = true;
+-                    break;
+-                }
++        for key in remaining_keys {
++            if let Some(bid) = kv.alloc_prompt_block(key) {
++                blocks.push(bid);
++            } else {
++                alloc_failed = true;
++                break;
+             }
