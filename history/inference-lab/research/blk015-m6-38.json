@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-38",
+  "experiment_id": "BLK-015",
+  "git_commit": "9cb83e4e6cd970130290b714dd7b4a649cab1201",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/9cb83e4e6cd970130290b714dd7b4a649cab1201",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-38/manifest.json",
+      "sha256": "f586527671fd0ba8f1d2728f7725b6d24c48103ab4a88ade0320012d9e1d161e"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-38/results.md",
+      "sha256": "f7780af49a9c8e4891205bde52cfcae8f4818448798ec5e331c5cb89039200bc"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-38/samples.json.gz",
+      "sha256": "b2495538af7375f90865203a2965aee430067cc01dc1507b54a5062cfd54f1db"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners BLK-015 m6-38 rank bound only. Burst +27.9% at 23 shared slots, +41.9% long deep. One-block readers lost 8.4%. Test reusing first hash for short prompts.",
+  "schema_version": 1,
+  "author": "codex"
+}
