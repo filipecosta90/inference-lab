@@ -100,6 +100,11 @@ the fixed chain, but full matches lost 26.5%. [Retaining the push
 loop](runs/m6-32/results.md) recovered long-prompt performance and
 still lost 26.1% on sparse full matches. Reject both inline variants.
 
+[Allocating only for a third block](runs/m6-33/results.md) gained
+15.9% over fixed on sparse 64-token matches while retaining 98.7% on
+sparse 512-token matches. Three reader controls against lazy and two
+writer comparisons failed. Test handling exactly three blocks locally.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

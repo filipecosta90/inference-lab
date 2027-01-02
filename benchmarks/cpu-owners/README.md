@@ -144,3 +144,11 @@ The allocation counter runs only in the temporary crate's test build.
 python3 -m scripts.owner_inline --verify experiments/BLK-015/runs/m6-31
 python3 -m scripts.owner_pushed --verify experiments/BLK-015/runs/m6-32
 ```
+
+[Deferred allocation](../../experiments/BLK-015/runs/m6-33/results.md)
+keeps two scalar hashes before allocating a vector on the first extension.
+The test-only counter checks misses, short entries and repeated handoffs.
+
+```sh
+python3 -m scripts.owner_deferred --verify experiments/BLK-015/runs/m6-33
+```

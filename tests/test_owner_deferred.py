@@ -30,3 +30,24 @@ class DeferredHashes(unittest.TestCase):
         self.assertTrue(edge.keys() <= groups.keys())
         for counts in groups.values():
             self.assertEqual(counts, {"".join(p): 2 for p in permutations("LFD")})
+
+    def test_paired_replay(self):
+        from statistics import median
+        from scripts.owner_deferred import ROOT, verify_run
+
+        summary = verify_run(ROOT / "experiments/BLK-015/runs/m6-33")
+        self.assertEqual(len(summary), 40)
+        for name, metric, pair, numerator, denominator in (
+            ("01-64", "reads_per_s", "FD", "D", "F"),
+            ("01-512", "reads_per_s", "FD", "D", "F"),
+            ("edge-193-128", "reads_per_s", "LD", "D", "L"),
+            ("long-read", "response_p95_us", "LD", "L", "D"),
+        ):
+            group = summary[name]
+            ratios = sorted(
+                t[numerator]["sustained"][metric] / t[denominator]["sustained"][metric]
+                for t in group["trials"]
+            )
+            observed = group["sustained"][metric][pair]
+            self.assertEqual(observed["ratio"], median(ratios))
+            self.assertEqual(observed["bounds"], [ratios[1], ratios[10]])
