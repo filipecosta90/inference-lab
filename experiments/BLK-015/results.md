@@ -142,6 +142,11 @@ warm upstream admission used 13.6% more CPU time than fresh and found
 75% of eligible pages compared with 37.5%. GPU prefill savings remain
 unmeasured.
 
+[Reusing the KV key iterator](runs/m6-44/results.md) saved 27.0% of
+warm admission time at 8,192 tokens and 16.5% at 65 tokens under half
+turnover. The patch preserved eager rank lookup. Overlapping job
+lifetimes and a live server remain untested.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

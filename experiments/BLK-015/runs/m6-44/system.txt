@@ -1,0 +1,96 @@
+Sat Jan  2 16:05:59 UTC 2027
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+vm.loadavg: { 1.75 1.13 1.01 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+Sat Jan  2 16:07:11 UTC 2027
+vm.loadavg: { 1.27 1.12 1.01 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+Optimized scheduler harness (temporary paths omitted)
+running 13 tests
+test kv_cache::regression::remaining_keys_start_at_first_miss_or_final_logits_block ... ok
+test kv_cache::single_pass_checks::abort_and_retry_after_reservation_or_partial_allocation ... ok
+test kv_cache::single_pass_checks::stale_image_serial_never_authorizes_a_hit ... ok
+test insufficient_blocks_preserve_deferred_queue ... ok
+test transient_writer_does_not_change_routing ... ok
+test b::tests::full_match_is_per_rank_per_salt_and_excludes_the_final_token ... ok
+test e::tests::full_match_is_per_rank_per_salt_and_excludes_the_final_token ... ok
+test g::tests::full_match_is_per_rank_per_salt_and_excludes_the_final_token ... ok
+test h::tests::full_match_is_per_rank_per_salt_and_excludes_the_final_token ... ok
+test kv_cache::single_pass_checks::exact_boundaries_salt_images_and_interior_miss ... ok
+test churn::chain_visits_match_the_model_in_both_scheduler_paths ... ok
+test routes_and_allocator_match ... ok
+test churn::retained_index_exposes_pressure_and_reuse ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+Patched CPU modules, debug followed by release, harness 232975346254e1b5169e2481852586ca0fa23621
+running 28 tests
+test kv_block::tests::duplicate_matches_only_add_references ... ok
+test kv_block::tests::matching_a_cached_block_resurrests_it_off_the_free_list ... ok
+test kv_block::tests::allocting_a_cached_block_evicts_its_old_index_entry ... ok
+test kv_block::tests::fresh_block_allocation_indexes_the_hands_out_hash ... ok
+test kv_block::tests::releases_keep_the_block_cached_until_the_last_reference ... ok
+test kv_block::tests::unreferenced_hashless_block_returns_to_free_not_cached ... ok
+test kv_block::tests::perform_pull_removes_the_block_from_its_lru_position ... ok
+test kv_block::tests::perform_unindexes_only_when_the_entry_still_points_at_this_block ... ok
+test image_prefix::tests::partial_image_snapshot_uses_whole_input_but_not_future_images ... ok
+test kv_cache::tests::duplicate_releases_keeps_a_shared_block_referenced ... ok
+test image_prefix::tests::oversized_replay_preserves_leading_images ... ok
+test kv_cache::tests::evicting_a_cached_block_unindexes_its_preffix ... ok
+test image_prefix::tests::evicted_serial_cannot_alias_live_snapshot ... ok
+test kv_cache::tests::image_blocks_compare_exact_history_before_pinning ... ok
+test kv_cache::tests::everystate_conform_kv_cache_pool_trace ... ok
+test kv_cache::tests::match_prefix_never_claims_the_final_full_block ... ok
+test nums::tests::widenings_preserve_counts_and_narrowings_clamp_instead_of_wrapping ... ok
+test kv_cache::tests::prefix_cache_reuses_shared_coding_agent_system_prompt ... ok
+test prefix_policy::tests::compute_shorter_ancestors_isolates_salts ... ok
+test kv_cache::tests::remaining_keys_start_at_first_miss_or_final_logits_block ... ok
+test prefix_policy::tests::everystate_conform_prefix_coalesce_evict_trace ... ok
+test prefix_policy::tests::image_divergence_bounds_ancestors_upgrades_and_waits ... ok
+test prefix_policy::tests::inflight_coalescing_respects_cache_salt_and_strict_acyclic_order ... ok
+test prefix_policy::tests::user_branch_is_spared_while_any_turn_tail_exists ... ok
+test prefix_policy::tests::worth_eviction_keeps_high_value_long_prefix_over_recent_short_tail ... ok
+test kv_cache::tests::invariants_hold_across_a_deterministic_event_sequence ... ok
+test prefix_policy::tests::shorter_ancestors_match_reference_at_block_and_capacity_boundaries ... ok
+test kv_block::tests::intrusive_free_list_scales_o1_at_1m_blocks ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+running 28 tests
+test kv_block::tests::fresh_block_allocation_indexes_the_hands_out_hash ... ok
+test kv_block::tests::duplicate_matches_only_add_references ... ok
+test image_prefix::tests::partial_image_snapshot_uses_whole_input_but_not_future_images ... ok
+test kv_block::tests::allocting_a_cached_block_evicts_its_old_index_entry ... ok
+test kv_block::tests::matching_a_cached_block_resurrests_it_off_the_free_list ... ok
+test image_prefix::tests::oversized_replay_preserves_leading_images ... ok
+test kv_block::tests::perform_pull_removes_the_block_from_its_lru_position ... ok
+test image_prefix::tests::evicted_serial_cannot_alias_live_snapshot ... ok
+test kv_block::tests::releases_keep_the_block_cached_until_the_last_reference ... ok
+test kv_block::tests::unreferenced_hashless_block_returns_to_free_not_cached ... ok
+test kv_block::tests::perform_unindexes_only_when_the_entry_still_points_at_this_block ... ok
+test kv_cache::tests::duplicate_releases_keeps_a_shared_block_referenced ... ok
+test kv_cache::tests::evicting_a_cached_block_unindexes_its_preffix ... ok
+test kv_cache::tests::everystate_conform_kv_cache_pool_trace ... ok
+test kv_cache::tests::image_blocks_compare_exact_history_before_pinning ... ok
+test kv_cache::tests::invariants_hold_across_a_deterministic_event_sequence ... ok
+test kv_cache::tests::match_prefix_never_claims_the_final_full_block ... ok
+test kv_cache::tests::prefix_cache_reuses_shared_coding_agent_system_prompt ... ok
+test kv_cache::tests::remaining_keys_start_at_first_miss_or_final_logits_block ... ok
+test nums::tests::widenings_preserve_counts_and_narrowings_clamp_instead_of_wrapping ... ok
+test prefix_policy::tests::compute_shorter_ancestors_isolates_salts ... ok
+test prefix_policy::tests::everystate_conform_prefix_coalesce_evict_trace ... ok
+test prefix_policy::tests::image_divergence_bounds_ancestors_upgrades_and_waits ... ok
+test prefix_policy::tests::inflight_coalescing_respects_cache_salt_and_strict_acyclic_order ... ok
+test prefix_policy::tests::user_branch_is_spared_while_any_turn_tail_exists ... ok
+test prefix_policy::tests::worth_eviction_keeps_high_value_long_prefix_over_recent_short_tail ... ok
+test prefix_policy::tests::shorter_ancestors_match_reference_at_block_and_capacity_boundaries ... ok
+test kv_block::tests::intrusive_free_list_scales_o1_at_1m_blocks ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

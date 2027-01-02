@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Resuming the chained KV key cursor reduces median warm CPU admission time by at least 3% at 8192 tokens and half turnover.",
+  "lab_commit": "e2dd744581ddfbf4a7ef059c7e30667226db9b35",
+  "upstream_commit": "c405fdab9cf131c1b3ef79232086cc304656bf55",
+  "baseline_commit": "c405fdab9cf131c1b3ef79232086cc304656bf55",
+  "candidate_commit": "e2dd744581ddfbf4a7ef059c7e30667226db9b35",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.13.15"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach e2dd744581ddfbf4a7ef059c7e30667226db9b35",
+    "git clone --no-checkout https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell.git .cache/upstream",
+    "git -C .cache/upstream fetch origin c405fdab9cf131c1b3ef79232086cc304656bf55",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.single_pass --output .cache/admit44",
+    "git checkout --detach 232975346254e1b5169e2481852586ca0fa23621",
+    "cargo fetch --locked --manifest-path benchmarks/cpu/Cargo.toml",
+    "python3 -m scripts.check_single_pass"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 single-pass key iterator warm admission CPU Apple M6 KV allocator churn",
+    "related_query": "BLK-015 scheduler prefix failure regression deferral rollback images",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "e2dd744581ddfbf4a7ef059c7e30667226db9b35",
+    "evidence_ids": [
+      "blk015-key-work-plan",
+      "blk015-m6-43",
+      "blk015-m6-42",
+      "blk015-m6-41",
+      "blk015-identity",
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-03",
+      "blk015-m6-04",
+      "blk015-m6-05"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-01",
+      "blk015-m6-02",
+      "blk015-m6-04",
+      "blk015-m6-05",
+      "blk015-m6-17",
+      "blk015-m6-29",
+      "blk015-traces",
+      "blk015-design",
+      "blk015-identity",
+      "blk015-m6-03"
+    ]
+  },
+  "correctness": {
+    "reference": "Independent exact token-prefix and scheduling oracle, independent page reuse and eviction model plus the pinned eager implementation.",
+    "status": "passed",
+    "tolerances": "Exact integer state and routing decisions. No tensor arithmetic or precision conversion.",
+    "observed": "All 13 harness release tests passed, including FIFO deferral and KV invariants. Preflight checks compared two-pass and single-pass across each allocator stream with the independent LRU, including reference counts, block IDs, free order, hit and miss counts and indexed occupancy after release. Exact agreement on 16 hints, slot, rank, branch, loads, free pool, affinity, block IDs and decode reservations. Separate test-only chain counts matched the model at 65, 193, 8192 and 8193 tokens."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Median warm admission time fell 27.0% at 8192 tokens and half turnover, 25.9% including release. Warm S/E was below 1 in all 24 pairs for all 11 workloads. No fresh regression or failed duplicate median.",
+    "profiling": "Wall time per 32 jobs for admission and prompt-page release with seeded churn and matched fresh controls. No hardware counters, sanitizer, model execution or live server."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/protocol.md",
+      "sha256": "ff2b486343c777a4bda5ac32c8a9075c00a97fe4c2da69e5443202c5c140db84"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/system.txt",
+      "sha256": "07fca33a6a3805978769728bcda4fb04eaec9002bf57b9fcd4c0cc214694bbbb"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/samples.json.gz",
+      "sha256": "6b1bbda4056ca7462dca389bc8c2f69dfb93858396315d5d7361ef36838d82f4"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/summary.json",
+      "sha256": "22624df9dde22c5ca3d19a01064880863166690a914198bd67b804ce6dfcd6a3"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/source.json",
+      "sha256": "7df3f74ff78769abb84256e45ed1ea5f147f52fb64d986cc1e9a23c107fd3e52"
+    },
+    {
+      "role": "correctness",
+      "path": "counters.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/counters.json",
+      "sha256": "f8e18977c2dbd5328a5688413b43f0c9fb6cc982aedfc06a4f8217c350588fdc"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/memory-0.json",
+      "sha256": "c88d6594c6dbbcf6ae1778892aba706af7f66ad22788562b596cac45c47237fa"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-44/memory-1.json",
+      "sha256": "f93c6538b031e602314f85de0005d6fe1da088221bdbddf64cc864f39f65fb8e"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Primary passed. The paired median fraction of the warm penalty remaining was 0.496, with ordered bounds 0.474 to 0.509 spanning the 0.5 gate. This is a CPU scheduler result only.",
+  "next_steps": "Test overlapping live requests, constrained deferral and no shared prefixes. Separate remaining index and free-list costs before attributing the residual.",
+  "design": {
+    "plan": "experiments/BLK-015/next/README.md",
+    "protocol": "protocol.md",
+    "binary": "06eb864f13d1edf8c835e0b4931883d0c9beb74eb5a5d0716714dcf066b87afa",
+    "arms": {
+      "E": "warm eager",
+      "S": "warm single-pass",
+      "C": "fresh eager",
+      "T": "fresh single-pass",
+      "X": "warm E repeat",
+      "A": "warm S repeat"
+    },
+    "patches": {
+      "benchmarks/cpu-warm/churn.rs": "ed7c3f6eebd3e5eae85a0c5add4fb39d6ec013ae97f41449c4c88db51a1c3200",
+      "benchmarks/cpu-single/single-pass.patch": "85c4f340b633f55a68a4df6c23faad88c1b9d1e53746be37eb085952a599b6cb",
+      "benchmarks/cpu-single/checks.rs": "f2e01e1652054ac66f72d821e70efdfb969616583700d58ff07457521af9af8f",
+      "benchmarks/cpu-single/diagnostic.rs": "7c2fbd68618c5d3c73da50e201e88d83a4e30e279da3f867e7ef19850ab6167b",
+      "benchmarks/cpu-admission/fixtures.rs": "6e30a2e12ddd12d62f285fd49773bece253fb0c55a6d7e498a11d8d334bc4080",
+      "benchmarks/cpu-admission/oracle.rs": "25f11a65b0ed240efc6b937590237ea608c8cfd5a7eb515ea2d6898bcdbeb284",
+      "benchmarks/cpu-admission/main.rs": "fc46acbbac5361f5f9d6ac22ad2768176ecaf5744776fc6121e42a61a9fb4539",
+      "benchmarks/cpu-owners/bound.patch": "e1b2f46067a20bc69a6a28360b059216f90af16e93fb3dc55d647d34c0105fb8",
+      "benchmarks/cpu-owners/after-probe.patch": "c12f6066b8286c86afc42bc98a2cf6459b01a86e8523dcae0f350c431344cda2",
+      "benchmarks/cpu-owners/bound_tests.rs": "b116d66aeab2702d4a522a20efde4532288605e91fa47e808f93365f39208ce1",
+      "benchmarks/cpu-owners/Cargo.toml": "35eb48946032161837b26d3b461f6a248ec540abbfdf8a33e6b947e40f5637cd",
+      "benchmarks/cpu-owners/Cargo.lock": "b47f3907c3e71b795620a7ef5ac443aa236aa538c6b8b5c14a4a0b8e8498bc9a"
+    },
+    "trace_seeds": [
+      4300,
+      4323
+    ],
+    "guide_lock": "sources.lock.json",
+    "length_reference": {
+      "dataset": "filipecosta90/mistral-kv-cache-8k-fp8",
+      "revision": "eab548215684005dc2559c3b6c086b29d4c219b4",
+      "manifest_sha256": "514dc2d583a496c1191f50c3574083947197cd5689e0ce33a0102d00c8e112aa",
+      "use": "Length only, no tensors or original requests."
+    }
+  }
+}

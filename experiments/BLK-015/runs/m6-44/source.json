@@ -1,0 +1,44 @@
+{
+  "upstream": "c405fdab9cf131c1b3ef79232086cc304656bf55",
+  "sources": {
+    "scheduler": "11b8a3fcefe0e3d4f8571de273498508888ed57216158097619e0394211c9268",
+    "model/prefix_cache": "18ed39773ee001706430e028d1e8befe23f35b0fcb050ed0329fa3e16fbfcba8",
+    "nums": "d4b8123317f97e6371c1d2814e06ab1880b7f569cfe4ca80d382a929eee73781",
+    "kv_cache": "5b313b2430d4040d0f86fcc65d115f45d323cd4e01c51641d8ef4739f864ec7d",
+    "kv_block": "7da960c9d1ae39cb668066adf91839ad2f104b2695b8d3bee66a884732b9d314",
+    "image_prefix": "fc5a701e7a408ada6a0abf26313c35abe11e810a255bf9fec3085dce9ff285c7",
+    "prefix_policy": "3223418167c3d1ddf11de4e84ac3bb7025e83ad8d1661998084f9be889f1d4f0"
+  },
+  "binary": "06eb864f13d1edf8c835e0b4931883d0c9beb74eb5a5d0716714dcf066b87afa",
+  "modules": {
+    "e.rs": "e05ee977a77dd997fcd8f3278328e5a6c267585779436b103415adc26e543e19",
+    "kv_block.rs": "5b8e54ec6f393c211bf7cb74d846f9a800bf1b74d99710cd2002bfbd0c85b0cc",
+    "image_prefix.rs": "fcc17b5703fe48a2717885a1fbd2ffb3826f3e12339c70b640add182861a452c",
+    "h.rs": "654959a076ec92f70f3c2b187cc7792ea8cdf6294ed6722c4147cbfff36d454b",
+    "helpers.rs": "d20c07dea07f5c557ac10eef8fa3c0b496804e023fb0879d339a95ac03374c8e",
+    "fixtures.rs": "0b3e10fb71fb5ae5bd82a88f71f1c31878192e359943d7698f78df83a6fd8c66",
+    "oracle.rs": "25f11a65b0ed240efc6b937590237ea608c8cfd5a7eb515ea2d6898bcdbeb284",
+    "main.rs": "81ebb3a5afc7583a2f22306b883539cf09583c856dc2cff4779b298be989b930",
+    "prefix_policy.rs": "52fc01993ef2d21172cdce022dd22963a0bd6167a8d9b64912ae2b0c5488be26",
+    "b.rs": "2183edd9297dc3be30a9df242869601a9199abf54e02c445ea3eee3866f680c1",
+    "nums.rs": "d3a7e544d72f6a9711a1db84985409cb662d2934f873714933cbecd4250c1c6a",
+    "g.rs": "1ad5e06df966ada7e1da7c179df60fb5ba4379db6e62c58b9aa994ca8c5cbbe0",
+    "churn.rs": "53c5cc7cca4978833b205255763c3d465076cccfbf711b85fc1cd20b4d851dac",
+    "kv_cache.rs": "d885499d6bcfd6f0a57230bf82852c10558a7a87613bc9d8e09638576a7088c5"
+  },
+  "inputs": {
+    "benchmarks/cpu-warm/churn.rs": "ed7c3f6eebd3e5eae85a0c5add4fb39d6ec013ae97f41449c4c88db51a1c3200",
+    "benchmarks/cpu-single/single-pass.patch": "85c4f340b633f55a68a4df6c23faad88c1b9d1e53746be37eb085952a599b6cb",
+    "benchmarks/cpu-single/checks.rs": "f2e01e1652054ac66f72d821e70efdfb969616583700d58ff07457521af9af8f",
+    "benchmarks/cpu-single/diagnostic.rs": "7c2fbd68618c5d3c73da50e201e88d83a4e30e279da3f867e7ef19850ab6167b",
+    "benchmarks/cpu-admission/fixtures.rs": "6e30a2e12ddd12d62f285fd49773bece253fb0c55a6d7e498a11d8d334bc4080",
+    "benchmarks/cpu-admission/oracle.rs": "25f11a65b0ed240efc6b937590237ea608c8cfd5a7eb515ea2d6898bcdbeb284",
+    "benchmarks/cpu-admission/main.rs": "fc46acbbac5361f5f9d6ac22ad2768176ecaf5744776fc6121e42a61a9fb4539",
+    "benchmarks/cpu-owners/bound.patch": "e1b2f46067a20bc69a6a28360b059216f90af16e93fb3dc55d647d34c0105fb8",
+    "benchmarks/cpu-owners/after-probe.patch": "c12f6066b8286c86afc42bc98a2cf6459b01a86e8523dcae0f350c431344cda2",
+    "benchmarks/cpu-owners/bound_tests.rs": "b116d66aeab2702d4a522a20efde4532288605e91fa47e808f93365f39208ce1",
+    "benchmarks/cpu-owners/Cargo.toml": "35eb48946032161837b26d3b461f6a248ec540abbfdf8a33e6b947e40f5637cd",
+    "benchmarks/cpu-owners/Cargo.lock": "b47f3907c3e71b795620a7ef5ac443aa236aa538c6b8b5c14a4a0b8e8498bc9a"
+  },
+  "lab": "e2dd744581ddfbf4a7ef059c7e30667226db9b35"
+}
