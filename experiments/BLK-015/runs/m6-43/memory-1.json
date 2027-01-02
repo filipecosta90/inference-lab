@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "provider": "git",
+  "scope": {
+    "owner": "inference-lab",
+    "namespace": "research"
+  },
+  "query": "BLK-015 multi-rank guarded hash rank bound cache turnover eviction misses regression failures",
+  "limit": 10,
+  "retrieval_mode": "lexical",
+  "coverage": "top_k_not_exhaustive",
+  "records": [
+    {
+      "id": "blk015-m6-42",
+      "experiment_id": "BLK-015",
+      "git_commit": "b6cdc0c4b49f9dc9d9139dd21468f315c3678cfd",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/b6cdc0c4b49f9dc9d9139dd21468f315c3678cfd",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-42/manifest.json",
+          "sha256": "2abd7dfa38492d333d51359ba1a7ad684bd507cb71a7c358783c7576b5d6f03f"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-42/results.md",
+          "sha256": "7bf192a1ab941d901e232c501d9594db177252496ee7a3a6ad1714557dabaab7"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-42/samples.json.gz",
+          "sha256": "e0b5cf410c3bdbe643d71e70df859c9c8ab4ba6c730dcea0578d979df6c22337"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-42/datasets.md",
+          "sha256": "37a6a4590e6e206136d31e635bed99ee78b69e3f817e19258d895995dd408e83"
+        }
+      ],
+      "text": "Apple M6 CPU multi-rank scheduler admission. Combined guarded first hash and rank bound cut routing time 12.6% and admission 6.8% on 65-token balanced jobs. At 8192 tokens admission saved 2.0%. Bound alone regressed 6.6% last-slot routing. Writer p95 noisy at 193 tokens. Replicate with warm allocator state and another CPU.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-01",
+      "experiment_id": "BLK-015",
+      "git_commit": "c0264c78f4006fa87016dbebb4bee6bf852ca995",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/c0264c78f4006fa87016dbebb4bee6bf852ca995",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-01/manifest.json",
+          "sha256": "ede56a75e8c1440a5fced9ca26b2a5a72e918fe2f81bbabf4d95c8f6acbd1f4d"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-01/summary.json",
+          "sha256": "bd4b882a12f7c5a0c098608f320b1a87acece045777bba963dcdd9a681680d1e"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-01/paired.json.gz",
+          "sha256": "132c5d7909730d7ae7bff89bbd2fc0fab9745a72b75b2c73e6c60fe8da765d7e"
+        }
+      ],
+      "text": "Apple M6 CPU prefix eviction metadata. 8.042x paired median on nested64 at high turnover, all four protected controls passed. Exact victim checks. No inference claim. Risk of regression on low eviction and cold fills. Test sparse eviction and index construction costs.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-04",
+      "experiment_id": "BLK-015",
+      "git_commit": "9dbb2a2fe603924cc3b5cfe71c0f42e842534098",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/9dbb2a2fe603924cc3b5cfe71c0f42e842534098",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-04/manifest.json",
+          "sha256": "0c98fc14f2862f59c418276cc96e22be1b1fbfab51a921ccc9cad1e7705a808d"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-04/raw.json.gz",
+          "sha256": "e7f1b2c5884d21eab0ffbfc1c126e5cfb38d22712a1ad72e703022a905db7ed4"
+        }
+      ],
+      "text": "Apple M6 CPU prefix eviction regression at equal lengths with late divergence. Original 13.183 ms, unguarded 21.998 ms, guarded 13.149 ms including duplicate lookups. Keep the uniform-length guard. Eleven cases, 198 processes. Require guarded repeated-eviction confirmation.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-12",
+      "experiment_id": "BLK-015",
+      "git_commit": "756c198c44ae5730d99e68406f22b7128dcb2a3c",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/756c198c44ae5730d99e68406f22b7128dcb2a3c",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-12/manifest.json",
+          "sha256": "a2711f92c55e69afdd555c77be2bc4221ef98a27c94cd310b363c02d318af2ca"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-12/observations.json",
+          "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-12/samples.json",
+          "sha256": "e85c8f445949b00f18c8f5077a00daa1262c6eb296676ecedae13f17bb12afb5"
+        }
+      ],
+      "text": "Apple M6 CPU DP query_owners unregister stale same-length branch after eviction. Rank-local slots correct all 79737 owner vectors, 4367 upstream errors. Empty-index miss regression with fixed array, test on-demand rank lists.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-14",
+      "experiment_id": "BLK-015",
+      "git_commit": "12c2fc70129a63a5f983b1f2a17e961be3482b99",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/12c2fc70129a63a5f983b1f2a17e961be3482b99",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-14/manifest.json",
+          "sha256": "6b99000fa3c5a57296944fd978d9bb0e720301777179f44e936bda2ba99330e9"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-14/observations.json",
+          "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-14/results.md",
+          "sha256": "ccfb419451358d55169cfee4980864a8a380ca1c022b58b65d60626436823288"
+        },
+        {
+          "uri": "git:/benchmarks/cpu-owners/flat.patch",
+          "sha256": "c82974ae244164c41e7c09a25fd544da7f76e88d0471f8186300d06f779d4794"
+        }
+      ],
+      "text": "Apple M6 CPU DP rank ownership after eviction. Flat slot numbers fixed all 4367 stale owner vectors across 79737 synthetic queries. 1.275x last slot and 1.139x middle update for 512 tokens. All 13 controls passed. Shared 64-token header on 32769-token queries still takes 27.59 us, consider lazy prompt block hashes.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-22",
+      "experiment_id": "BLK-015",
+      "git_commit": "f75531e9abf652ae44b9711d1f72a72881b00294",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/f75531e9abf652ae44b9711d1f72a72881b00294",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-22/manifest.json",
+          "sha256": "745b3acfe998ba23f029f64e01b5edb2925fa625da75384fce7dec8d93620a2b"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-22/results.md",
+          "sha256": "f502bd2cea41eed7a5c8d57f1f0da0cf2c4f8600216801349741da4e6f09d614"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-22/samples.json.gz",
+          "sha256": "7895549ae9b12f6510ebd280cb140313bdd16ae5d42ed42b92936e59424016ad"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners snapshot and guarded-snapshot regressions. Four-reader short miss writer p95 1.417 to 22.062 us, guard 1.645 us. Guard lost 10.2% reader throughput on single-reader misses. Long matching queries benefited but neither is a broad default.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-29",
+      "experiment_id": "BLK-015",
+      "git_commit": "639fc6183ade4dc0397fc614d1787ba69996fd25",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/639fc6183ade4dc0397fc614d1787ba69996fd25",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-29/manifest.json",
+          "sha256": "afe339542b56dcdc4dd65d2a4e1a3d92b1703f9efcf15ffa866b07563074b376"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-29/results.md",
+          "sha256": "f683560331a675a9c1ea0d5941b2014949e136ab4096e550fab7611148c24b41"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-29/samples.json.gz",
+          "sha256": "4b85570453b8732e948edfdb6da3f138d5dc5509a75d92440740df5bfe8914eb"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners sparse regression, cache occupancy crossed with match depth. At one entry per rank S lost 7.0% in the 513-token mix vs lazy. Full 512-token gap +23.2 ns and early 64-token gap +2.4 ns predict +19.1 ns mixed vs +19.8 ns observed. Grouping and reusing prompts still lost. Mixed vs lazy gained 4.8% at 64 entries per rank, but full hits remained slower than the previous chain at all occupancies. Early writer controls failed at one and two slots. Test fixed prefix comparisons.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-36",
+      "experiment_id": "BLK-015",
+      "git_commit": "64997819cb1fe4fedbe59e327a9fc91a8699b31c",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/64997819cb1fe4fedbe59e327a9fc91a8699b31c",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-36/manifest.json",
+          "sha256": "105ba7570be812cb49f095432831021806d7e2a957c9789b22db7d185d3dc7ea"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-36/results.md",
+          "sha256": "501e0a9202114f475c07998c632b25488d3f775fb1b92f8d87c355667936b70b"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-36/samples.json.gz",
+          "sha256": "a055e66a9e70c5801a01905fbbe1283da1c67b56c3f05b7eb164797798364eaf"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners BLK-015 m6-36 precompute three hashes before read lock. Four-reader burst p95 16.625 to 10.833 us, but 11% fewer full lookups and 75% fewer sparse misses. Reject. Test skipping saturated ranks.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-38",
+      "experiment_id": "BLK-015",
+      "git_commit": "9cb83e4e6cd970130290b714dd7b4a649cab1201",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/9cb83e4e6cd970130290b714dd7b4a649cab1201",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-38/manifest.json",
+          "sha256": "f586527671fd0ba8f1d2728f7725b6d24c48103ab4a88ade0320012d9e1d161e"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-38/results.md",
+          "sha256": "f7780af49a9c8e4891205bde52cfcae8f4818448798ec5e331c5cb89039200bc"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-38/samples.json.gz",
+          "sha256": "b2495538af7375f90865203a2965aee430067cc01dc1507b54a5062cfd54f1db"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners BLK-015 m6-38 rank bound only. Burst +27.9% at 23 shared slots, +41.9% long deep. One-block readers lost 8.4%. Test reusing first hash for short prompts.",
+      "schema_version": 1,
+      "author": "codex"
+    },
+    {
+      "id": "blk015-m6-39",
+      "experiment_id": "BLK-015",
+      "git_commit": "eeae7e8a7aa1f31fd2fe237ac9faa07a248e2c7c",
+      "git_url": "https://github.com/filipecosta90/inference-lab/commit/eeae7e8a7aa1f31fd2fe237ac9faa07a248e2c7c",
+      "artifacts": [
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-39/manifest.json",
+          "sha256": "cb19d885a806bd0a26e0b93408289976e05ca318fb5b5f0dd347c76290828831"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-39/results.md",
+          "sha256": "f275d179f14d1c4efa781f623ca0111946e03da4bf06d82fec93a24d17d2340f"
+        },
+        {
+          "uri": "git:/experiments/BLK-015/runs/m6-39/samples.json.gz",
+          "sha256": "22e025aad79604acde4426bc5d21a1d1e1b5abe1226ffaa8514cd57df351f9bb"
+        }
+      ],
+      "text": "Apple M6 CPU query_owners BLK-015 m6-39 reuse first hash with eager rank bound. +36.3% burst one-block reads. Miss p95 increased about 11%, above cap. Replicate with varied occupancy and matched rates.",
+      "schema_version": 1,
+      "author": "codex"
+    }
+  ],
+  "history_commit": "0e042062d953b0b5dbe7e49a1e0a72e3636c6924",
+  "records_scanned": 46
+}

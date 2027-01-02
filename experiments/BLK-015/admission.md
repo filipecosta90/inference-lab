@@ -1,6 +1,7 @@
 # BLK-015 | Multi-rank admission plan
 
-[CPU results and reproduction](runs/m6-42/results.md) are available.
+See [fresh allocator results](runs/m6-42/results.md) and the
+[warm allocator and eviction study](runs/m6-43/results.md).
 The original design follows.
 
 [Restoring the miss probe](runs/m6-40/results.md) removed the sustained

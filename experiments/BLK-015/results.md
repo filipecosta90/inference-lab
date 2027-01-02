@@ -136,6 +136,12 @@ classification and paged KV allocation included the gain was 6.8%.
 At 8,192 tokens it was 2.0%. The rank bound alone regressed 6.6% on
 last-slot routing. See the [dataset assessment](runs/m6-42/datasets.md).
 
+[Retaining the paged allocator under churn](runs/m6-43/results.md)
+preserved the 6.8% short-prompt admission saving. At half turnover,
+warm upstream admission used 13.6% more CPU time than fresh and found
+75% of eligible pages compared with 37.5%. GPU prefill savings remain
+unmeasured.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.
