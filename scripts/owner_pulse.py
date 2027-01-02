@@ -47,13 +47,13 @@ def pulse(crate):
     path.write_text(s)
 
 
-def cases(codes="ELTA"):
-    rng = Random(35)
+def cases(codes="ELTA", *, shapes=SHAPES, shuffle=35):
+    rng = Random(shuffle)
     orders = list(permutations(codes))
     rng.shuffle(orders)
     for seed, order in enumerate(orders):
         batch = []
-        for name, (readers, *config, depth) in SHAPES.items():
+        for name, (readers, *config, depth) in shapes.items():
             for pace in ("steady", "burst"):
                 trace = inputs(f"1000-equal-{readers}", seed)
                 if pace == "burst":
