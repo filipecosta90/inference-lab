@@ -1,0 +1,44 @@
+Sat Jan  2 04:14:02 UTC 2027
+hw.ncpu: 12
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M6
+vm.loadavg: { 1.22 1.46 1.46 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+Sat Jan  2 04:21:37 UTC 2027
+vm.loadavg: { 3.17 2.60 2.02 }
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+Optimized test build (test-only allocator enabled)
+running 25 tests
+test deferred::tests::l1_owners_extend_a_previous_branch_mismatch ... ok
+test deferred::tests::miss_never_enters_unlocked_hash_path ... ok
+test deferred::tests::replacement_can_have_only_one_complete_block ... ok
+test deferred::tests::bounded_rescans_follow_divergent_entries ... ok
+test deferred::tests::eviction_between_reads_uses_only_the_new_view ... ok
+test deferred::tests::short_or_divergent_entries_preserve_rank_maximum ... ok
+test deferred::tests::release_only_to_extend_beyond_local_blocks ... ok
+test lazy::tests::l1_owners_extend_a_previous_branch_mismatch ... ok
+test deferred::tests::three_blocks_respect_salt_rank_maxima_and_partial_tails ... ok
+test slots::tests::l1_owners_keep_a_live_sibling_with_identical_complete_blocks ... ok
+test slots::tests::l1_owners_follow_the_evicted_slot_and_its_replacement ... ok
+test triple::tests::bounded_rescans_follow_divergent_entries ... ok
+test deferred::tests::second_block_mismatch_finishes_under_guard ... ok
+test deferred::tests::strict_boundaries_and_partial_blocks ... ok
+test triple::tests::miss_never_enters_unlocked_hash_path ... ok
+test triple::tests::replacement_can_have_only_one_complete_block ... ok
+test triple::tests::l1_owners_extend_a_previous_branch_mismatch ... ok
+test triple::tests::release_only_to_extend_beyond_local_blocks ... ok
+test triple::tests::eviction_between_reads_uses_only_the_new_view ... ok
+test triple::tests::short_or_divergent_entries_preserve_rank_maximum ... ok
+test triple::tests::three_blocks_respect_salt_rank_maxima_and_partial_tails ... ok
+test allocation_tests::no_allocation_for_three_blocks_even_on_last_token_mismatch ... ok
+test triple::tests::strict_boundaries_and_partial_blocks ... ok
+test triple::tests::second_block_mismatch_finishes_under_guard ... ok
+test lookup::mixed_depths_match_both_insertion_orders ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
