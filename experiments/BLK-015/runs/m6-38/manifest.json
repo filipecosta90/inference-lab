@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "The rank bound alone increases shared eager throughput without increasing writer p95 more than 10%.",
+  "lab_commit": "6b3194738a8b45334630643876364bf8e0df640b",
+  "upstream_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "baseline_commit": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "candidate_commit": "6b3194738a8b45334630643876364bf8e0df640b",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.13.15"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 6b3194738a8b45334630643876364bf8e0df640b",
+    "git clone --no-checkout https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell.git .cache/upstream",
+    "git -C .cache/upstream fetch origin cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "git -C .cache/upstream fetch https://github.com/filipecosta90/deepseek-v4.1-flash-1214-rust-blackwell.git d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.owner_bound --output .cache/lazy-m6-38"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU query_owners eager skip saturated rank strict maximum all prompt lengths",
+    "related_query": "BLK-015 rank shared first last mixed occupancy misses writer p95 sparse regressions failures",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "6b3194738a8b45334630643876364bf8e0df640b",
+    "evidence_ids": [
+      "blk015-m6-37",
+      "blk015-m6-29",
+      "blk015-m6-33",
+      "blk015-m6-36",
+      "blk015-m6-06",
+      "blk015-m6-12",
+      "blk015-m6-14",
+      "blk015-m6-21",
+      "blk015-m6-30",
+      "blk015-m6-34"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-28",
+      "blk015-m6-30",
+      "blk015-m6-21",
+      "blk015-m6-29",
+      "blk015-m6-22",
+      "blk015-m6-24",
+      "blk015-m6-35",
+      "blk015-m6-36",
+      "blk015-m6-37",
+      "blk015-m6-14"
+    ]
+  },
+  "correctness": {
+    "reference": "Longest same-salt token prefix in each live rank, strict final token excluded and rounded down to 64-token blocks.",
+    "status": "passed",
+    "tolerances": "Exact equality of the entire 16-rank vector.",
+    "observed": "Eager, lazy and bounded indices passed 79,737 exact serial oracle queries each. Five release tests passed including all lengths 0 to 1025 with two salt keys, invalid ranks, different insertion orders and removal. Checked every concurrent lookup against all 16 ranks and verified scheduled traces and FIFO timings."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Burst shared throughput 1.279x at 23 slots, 1.826x at 64. One block fell to 0.916x.",
+    "profiling": "CPU wall times in the first 512 and subsequent 2048 updates per arm with continuous readers. No PMU counters, server, GPU, CUDA, or device transfers."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/protocol.md",
+      "sha256": "5d5566e7942b0b0603b62273b58d75b8f327bda34d5bdb2768494881149c7f02"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/system.txt",
+      "sha256": "cee8edfac6711b131355b81a84d02f260ed6696a5c170295f499eb63185b3272"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/samples.json.gz",
+      "sha256": "b2495538af7375f90865203a2965aee430067cc01dc1507b54a5062cfd54f1db"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/summary.json",
+      "sha256": "3487a3477aa8fed3d9e9061ddaf90d096fb400b2515b7b460240d0fceb97a2ed"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/source.json",
+      "sha256": "dc0e7b400a671759983752b7f868ed60072bb7930dd4abbb2e0b62f4dc9ebf84"
+    },
+    {
+      "role": "correctness",
+      "path": "observations.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/observations.json",
+      "sha256": "c2b3e0b74eb96d016c11308245c83cfb2bfe13ec4a898d4512d7d073342a6713"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/memory-0.json",
+      "sha256": "269033adb7991c18fd573afa5b22f2059c52686f52318fb664c0916a8ef9c068"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-38/memory-1.json",
+      "sha256": "9d97cea52568b07637a453d2e5a814520da61d3041597acf62d81f5b2540a8ae"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Primary passed and both repeats agree. Only one-block reads failed the adoption criteria.",
+  "next_steps": "Reuse the first hash when only one strict block is available.",
+  "design": {
+    "plan": "experiments/BLK-015/plan.json",
+    "protocol": "protocol.md",
+    "binary": "ecdff1d1373b53e835b6bee85ffa75abf10df2b7cf53696d2838814fb98b129f",
+    "baseline": "Eager PR 10 (query identical to merged 63fcf98ce0e67d8d2bec9b572d9cd36f3e3f3609)",
+    "mode": "bound",
+    "arms": {
+      "E": "PR 10 eager",
+      "C": "repeat E",
+      "S": "bound.patch",
+      "A": "repeat S in same Rust match arm"
+    },
+    "analysis_commit": "6b3194738a8b45334630643876364bf8e0df640b",
+    "extraction_pin": "cdcab95dee10a9967e44dd9f575060e669bbf741",
+    "candidate": "benchmarks/cpu-owners/bound.patch",
+    "patch_sha256": "e1b2f46067a20bc69a6a28360b059216f90af16e93fb3dc55d647d34c0105fb8",
+    "extra_patches": {
+      "bound.patch": "e1b2f46067a20bc69a6a28360b059216f90af16e93fb3dc55d647d34c0105fb8",
+      "bound_tests.rs": "b116d66aeab2702d4a522a20efde4532288605e91fa47e808f93365f39208ce1",
+      "outside-harness.patch": "2dff4288208f607ad589fafdb46f59c4501d2829aabcd74f85146e73f825127f",
+      "lazy.patch": "eb33b17b4f4d926cc1b2bc47bc51805f9ce7ec45cb2ee2af410ab770e6bc6641"
+    },
+    "trace_seed": 38,
+    "guide_lock": "sources.lock.json"
+  }
+}
