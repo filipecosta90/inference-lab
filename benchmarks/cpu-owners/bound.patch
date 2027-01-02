@@ -1,0 +1,14 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -129,6 +129,11 @@
+         let max_strict = tokens.len() - 1;
+         let prompt_blks = l1_compute_block_hashes(&tokens[..max_strict]);
++        let full_match = prompt_blks.len() * L1_HASH_BLK;
+         for e in entries.iter() {
++            // No later slot can improve a complete strict match on this rank.
++            if out[e.rank] == full_match {
++                continue;
++            }
+             if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
+                 continue;
+             }

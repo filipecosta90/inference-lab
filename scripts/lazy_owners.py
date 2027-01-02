@@ -107,7 +107,7 @@ def stats(raw):
     return dict(queries=analyze(raw["queries"], CASES, decisions()), locks=lock_stats(raw["locks"]))
 
 
-def verified_samples(folder):
+def verified_samples(folder, *, patch_name="lazy.patch"):
     def read(name):
         return json.loads((folder / name).read_text())
 
@@ -122,7 +122,7 @@ def verified_samples(folder):
             and doc["baseline_commit"] == doc["upstream_commit"] == context["baseline"] == BASE
             and doc["lab_commit"] == doc["candidate_commit"] == context["lab"]
             and context["binary"] == doc["design"]["binary"], "source mismatch")
-    patch = ROOT / "benchmarks/cpu-owners/lazy.patch"
+    patch = ROOT / "benchmarks/cpu-owners" / patch_name
     require(sha(patch.read_bytes()) == doc["design"]["patch_sha256"], "wrong patch")
     require(doc["cost"] == read("billing.json"), "billing mismatch")
     require(read("observations.json") == json.loads(
