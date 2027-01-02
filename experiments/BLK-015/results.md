@@ -130,8 +130,11 @@ Miss writer p95 rose 10.5–11.1%. Keep this candidate experimental.
 steady writer p95 to 0.750 µs on first-block misses. [Mixed hits and
 misses](runs/m6-41/results.md) gained 15.7% at four readers on the
 65-token primary case. The steady 193-token gain was only 1.0% with
-an ordered range spanning parity. The [next test](admission.md) measures
-whether these gains survive multi-rank admission work.
+an ordered range spanning parity. The [admission study](runs/m6-42/results.md) found
+12.6% less routing time on the balanced 65-token primary input. With
+classification and paged KV allocation included the gain was 6.8%.
+At 8,192 tokens it was 2.0%. The rank bound alone regressed 6.6% on
+last-slot routing. See the [dataset assessment](runs/m6-42/datasets.md).
 
 ## Final comparison
 

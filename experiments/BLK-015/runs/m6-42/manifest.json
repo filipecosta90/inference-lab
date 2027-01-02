@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BLK-015",
+  "status": "completed",
+  "hypothesis": "Guarded one-block reuse plus rank bound cuts median CPU routing time by at least 5% on balanced 65-token requests with four ranks and one reader.",
+  "lab_commit": "2b6591935f70c9eec57a6e78b16523ce3263c419",
+  "upstream_commit": "c405fdab9cf131c1b3ef79232086cc304656bf55",
+  "baseline_commit": "c405fdab9cf131c1b3ef79232086cc304656bf55",
+  "candidate_commit": "2b6591935f70c9eec57a6e78b16523ce3263c419",
+  "model_revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "hardware": {
+    "gpu": "None used",
+    "cpu": "Apple M6",
+    "ram": "16 GiB",
+    "topology": "Single host, 2 Super, 4 Performance and 6 Efficiency cores. OS placement and frequency. AC power."
+  },
+  "software": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "driver": "CPU only",
+    "cuda": "CPU only",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "libraries": "Rust std and parking_lot 0.12.5, locked release build",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.13.15"
+  },
+  "reproduction_commands": [
+    "export LAB_MEMORY_BACKEND=git LAB_MEMORY_OWNER=inference-lab LAB_MEMORY_NAMESPACE=research LAB_AGENT_ID=codex",
+    "git checkout --detach 2b6591935f70c9eec57a6e78b16523ce3263c419",
+    "git clone --no-checkout https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell.git .cache/upstream",
+    "git -C .cache/upstream fetch origin c405fdab9cf131c1b3ef79232086cc304656bf55",
+    "cargo fetch --locked --manifest-path benchmarks/cpu-owners/Cargo.toml",
+    "python3 -m scripts.admission --output .cache/admit42"
+  ],
+  "memory_search": {
+    "status": "completed",
+    "query": "BLK-015 Apple M6 CPU scheduler admission rank selection guarded hash reuse mixed prefix owner hits slots",
+    "related_query": "BLK-015 multi-rank admission KV rebalancing batch affinity misses writer p95 calibration failures",
+    "provider": "git",
+    "scope": {
+      "owner": "inference-lab",
+      "namespace": "research"
+    },
+    "retrieval_mode": "lexical",
+    "history_commit": "2b6591935f70c9eec57a6e78b16523ce3263c419",
+    "evidence_ids": [
+      "blk015-m6-29",
+      "blk015-m6-41",
+      "blk015-m6-09",
+      "blk015-m6-17",
+      "blk015-m6-30",
+      "blk015-m6-37",
+      "blk015-m6-38",
+      "blk015-m6-39",
+      "blk015-m6-06",
+      "blk015-m6-08"
+    ],
+    "coverage": "Committed public lab index only, top-k",
+    "related_evidence_ids": [
+      "blk015-m6-40",
+      "blk015-m6-41",
+      "blk015-m6-22",
+      "blk015-m6-23",
+      "blk015-m6-35",
+      "blk015-m6-21",
+      "blk015-m6-24",
+      "blk015-m6-27",
+      "blk015-m6-28",
+      "blk015-m6-30"
+    ]
+  },
+  "correctness": {
+    "reference": "Independent exact token-prefix and scheduling oracle plus the pinned eager implementation.",
+    "status": "passed",
+    "tolerances": "Exact integer state and routing decisions. No tensor arithmetic or precision conversion.",
+    "observed": "All seven release tests passed, including FIFO deferral and KV invariants. Each process checked both boundaries and all four variants before timing each workload. Exact agreement on 16 hints, slot, rank, branch, loads, free pool, affinity, block IDs and decode reservations."
+  },
+  "performance": {
+    "outcome": "characterization",
+    "summary": "Combined G/E paired time ratio 0.874 for balanced routing and 0.932 with paged KV admission. Concurrent admission 0.935 at both write rates. 8192-token admission 0.980. Bound alone regressed 6.6% on last-slot routing.",
+    "profiling": "Wall time per 32 jobs at two boundaries plus scheduled writer response. No hardware counters, sanitizer, model execution or live server."
+  },
+  "artifacts": [
+    {
+      "role": "protocol",
+      "path": "protocol.md",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/protocol.md",
+      "sha256": "c38683c8c52ec25d589487d9885328910dbace379a8a3f12775857233314e769"
+    },
+    {
+      "role": "environment",
+      "path": "system.txt",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/system.txt",
+      "sha256": "041d0025e11fcbc1da22c5890f08e6bf6a7766a330e7d4cdf55f23e8c10dc12d"
+    },
+    {
+      "role": "billing",
+      "path": "billing.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/billing.json",
+      "sha256": "77f5e0904af8dcfd6464047b34c30847c80c5c135a1bb163687159221301343c"
+    },
+    {
+      "role": "measurements",
+      "path": "samples.json.gz",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/samples.json.gz",
+      "sha256": "e0b5cf410c3bdbe643d71e70df859c9c8ab4ba6c730dcea0578d979df6c22337"
+    },
+    {
+      "role": "analysis",
+      "path": "summary.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/summary.json",
+      "sha256": "7ff7c49f5e742af974bd359d2b0da3f53a18d38bc9ff5c88bd0e976c90eaa1ee"
+    },
+    {
+      "role": "environment",
+      "path": "source.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/source.json",
+      "sha256": "3f082b1cf53d57ec44c4aaf4500f2091945e235bf5024a6602b797f4b0f64678"
+    },
+    {
+      "role": "correctness",
+      "path": "branches.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/branches.json",
+      "sha256": "8db8a94427a6bec4ff77475fff82efd5c7563f1b829cf04f00e1a1a17b32cbf5"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-0.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/memory-0.json",
+      "sha256": "824a4bb703c1f8d703d8c684bc39fd1a28a1e17c58414a1932fc04fa660a91b3"
+    },
+    {
+      "role": "memory_search",
+      "path": "memory-1.json",
+      "uri": "git:/experiments/BLK-015/runs/m6-42/memory-1.json",
+      "sha256": "a40a0addd2e375f47be7f58576105d3254a9c97fc9dde69876669d0ca19da519"
+    }
+  ],
+  "cost": {
+    "gpu_hours": 0,
+    "actual_total": 0,
+    "currency": "EUR",
+    "approval_reference": "Local CPU only. No paid resources. Marginal cloud cost, excluding electricity and existing hardware."
+  },
+  "conclusion": "Primary passed. Neither narrow nor wider combined medians breached the regression limits. Benefits shrink with KV work and depend on length. Writer tails at 193 tokens were inconclusive.",
+  "next_steps": "Replicate the two boundaries on a second CPU, vary warm allocator state across batches, then measure request-level impact with the engine before considering an upstream PR.",
+  "design": {
+    "plan": "experiments/BLK-015/admission.md",
+    "protocol": "protocol.md",
+    "binary": "c035e6541b7ba871e23b3887dad7419e2285fadd4941096a851a7d50e931f8d2",
+    "arms": {
+      "E": [],
+      "H": [
+        "after-probe.patch"
+      ],
+      "B": [
+        "bound.patch"
+      ],
+      "G": [
+        "bound.patch",
+        "after-probe.patch"
+      ]
+    },
+    "patches": {
+      "benchmarks/cpu-admission/fixtures.rs": "6e30a2e12ddd12d62f285fd49773bece253fb0c55a6d7e498a11d8d334bc4080",
+      "benchmarks/cpu-admission/oracle.rs": "25f11a65b0ed240efc6b937590237ea608c8cfd5a7eb515ea2d6898bcdbeb284",
+      "benchmarks/cpu-admission/main.rs": "fc46acbbac5361f5f9d6ac22ad2768176ecaf5744776fc6121e42a61a9fb4539",
+      "benchmarks/cpu-owners/bound.patch": "e1b2f46067a20bc69a6a28360b059216f90af16e93fb3dc55d647d34c0105fb8",
+      "benchmarks/cpu-owners/after-probe.patch": "c12f6066b8286c86afc42bc98a2cf6459b01a86e8523dcae0f350c431344cda2",
+      "benchmarks/cpu-owners/bound_tests.rs": "b116d66aeab2702d4a522a20efde4532288605e91fa47e808f93365f39208ce1",
+      "benchmarks/cpu-owners/Cargo.toml": "35eb48946032161837b26d3b461f6a248ec540abbfdf8a33e6b947e40f5637cd",
+      "benchmarks/cpu-owners/Cargo.lock": "b47f3907c3e71b795620a7ef5ac443aa236aa538c6b8b5c14a4a0b8e8498bc9a"
+    },
+    "trace_seeds": [
+      4200,
+      4223
+    ],
+    "guide_lock": "sources.lock.json",
+    "length_reference": {
+      "dataset": "filipecosta90/mistral-kv-cache-8k-fp8",
+      "revision": "eab548215684005dc2559c3b6c086b29d4c219b4",
+      "manifest_sha256": "514dc2d583a496c1191f50c3574083947197cd5689e0ce33a0102d00c8e112aa",
+      "use": "Length only, no tensors or original requests."
+    }
+  }
+}

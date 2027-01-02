@@ -1,4 +1,7 @@
-# BLK-015 | Next test for multi-rank admission
+# BLK-015 | Multi-rank admission plan
+
+[CPU results and reproduction](runs/m6-42/results.md) are available.
+The original design follows.
 
 [Restoring the miss probe](runs/m6-40/results.md) removed the sustained
 writer penalty seen on one-block misses. [Mixed hits and misses](runs/m6-41/results.md)
