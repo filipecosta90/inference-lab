@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-40",
+  "experiment_id": "BLK-015",
+  "git_commit": "4ecafbd8bd3872181f7a7816a41015681346ba09",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/4ecafbd8bd3872181f7a7816a41015681346ba09",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-40/manifest.json",
+      "sha256": "efcbe6507248b8b7453d7ecf2defee3d018d93358cbaec4e7f87007ce0da64e7"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-40/results.md",
+      "sha256": "85ed4dd57151e513fa1dbb2934936de3fc4df9b6956d92fa1025d0c02adb48c1"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-40/samples.json.gz",
+      "sha256": "cc41d925dd44f1b8aecf9327cff1b1a1a4aca675680bc8526e645ba5c76682c7"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners BLK-015 m6-40 first-block probe before reuse. Steady 23-slot writer miss p95 matched eager at 0.750 us. Shared 65-token reads +7.0% steady. All 16 vs eager passed, but direct reuse faster and one writer calibration failed. Test mixed misses and reader counts.",
+  "schema_version": 1,
+  "author": "codex"
+}
