@@ -110,6 +110,22 @@ on the sparse 193-token mismatch and more than doubled four-reader
 throughput on the matching probes. Four-reader writer p95 rose and
 the single-reader mismatch still lagged lazy hashing by 7.9%.
 
+[Slower scheduled writes](runs/m6-35/results.md) showed that most
+of the 3.20× long mixed throughput relative to the eager query came
+from lazy hashing. At 193 tokens burst writer p95 rose. [Moving all
+three hashes before the guard](runs/m6-36/results.md) helped writer
+latency on full matches but cost 75% of sparse miss throughput.
+
+[Skipping later slots](runs/m6-37/results.md) once a rank reached its
+maximum improved reads when matches came early. The gain disappeared
+when matches came last. [Just the upper bound in the eager algorithm](runs/m6-38/results.md)
+gained 27.9% at 193 tokens with 23 shared slots per rank, but lost
+8.4% at 65 tokens under bursts.
+
+[Reusing the first hash](runs/m6-39/results.md) improved one-block
+burst throughput by 36.3% over eager at 5,000 scheduled pairs/s.
+Miss writer p95 rose 10.5–11.1%. Keep this candidate experimental.
+
 ## Final comparison
 
 Check the lengths first. If all lengths agree, no strict ancestor exists.

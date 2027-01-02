@@ -162,3 +162,21 @@ An interrupted campaign can use the same output directory with
 ```sh
 python3 -m scripts.owner_triple --verify experiments/BLK-015/runs/m6-34
 ```
+
+### Calibrated ownership comparisons
+
+The first three studies build on lazy hashing. The last two apply
+small changes directly to the pinned eager implementation. The
+[rank bound](bound.patch) skips later slots only after an exact strict
+maximum on that rank. [First hash reuse](first.patch) handles lengths
+65 through 128 with a direct scan. Apply both patches to reproduce
+the final candidate. All generated Rust modules live in a temporary
+crate. See each manifest for exact source revisions and build inputs.
+
+| Study | Results | Replay command |
+|---|---|---|
+| Paced writes | [m6-35](../../experiments/BLK-015/runs/m6-35/results.md) | `python3 -m scripts.owner_pulse --verify experiments/BLK-015/runs/m6-35` |
+| Precompute hashes | [m6-36](../../experiments/BLK-015/runs/m6-36/results.md) | `python3 -m scripts.owner_before --verify experiments/BLK-015/runs/m6-36` |
+| Vary slot order | [m6-37](../../experiments/BLK-015/runs/m6-37/results.md) | `python3 -m scripts.owner_rank --verify experiments/BLK-015/runs/m6-37` |
+| Eager rank bound | [m6-38](../../experiments/BLK-015/runs/m6-38/results.md) | `python3 -m scripts.owner_bound --verify experiments/BLK-015/runs/m6-38` |
+| First hash reuse | [m6-39](../../experiments/BLK-015/runs/m6-39/results.md) | `python3 -m scripts.owner_first --verify experiments/BLK-015/runs/m6-39` |
