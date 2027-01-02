@@ -51,3 +51,27 @@ class OwnerCampaigns(unittest.TestCase):
                           if layout == 1}, {1, 23, 64})
         self.assertEqual(owner_probe.SHAPES["first"][5], 2)
         self.assertEqual(owner_probe.SHAPES["last"][5], 4)
+
+    def test_blended_miss_distribution_and_pairing(self):
+        from scripts import owner_blend as blend
+
+        pairs = defaultdict(list)
+        orders = defaultdict(Counter)
+        for name, load, seed, order, trace, args in blend.cases():
+            pace, shape = name.split("-", 1)
+            readers, slots, prompt, layout, misses = blend.WORKLOADS[shape]
+            self.assertEqual(len(trace["patterns"]), readers)
+            self.assertEqual(trace["config"], [slots, 1024, prompt, 128, layout])
+            self.assertEqual(trace["gaps_us"], ([200] * 8 if pace == "steady"
+                                                else [1530] + [10] * 7) * 64)
+            for pattern in trace["patterns"]:
+                self.assertEqual(Counter(pattern), Counter("0" * misses + "4" * (100 - misses)))
+            if readers > 1 and misses < 100:
+                self.assertEqual(len(set(trace["patterns"])), readers)
+            orders[name][order] += 1
+            pairs[shape, seed].append((order, trace["patterns"], args))
+        self.assertEqual(len(orders), 20)
+        for counts in orders.values():
+            self.assertEqual(counts, {"".join(p): 1 for p in permutations("ECGA")})
+        for a, b in pairs.values():
+            self.assertEqual(a, b)
