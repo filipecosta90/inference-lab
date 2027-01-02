@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-39",
+  "experiment_id": "BLK-015",
+  "git_commit": "eeae7e8a7aa1f31fd2fe237ac9faa07a248e2c7c",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/eeae7e8a7aa1f31fd2fe237ac9faa07a248e2c7c",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-39/manifest.json",
+      "sha256": "cb19d885a806bd0a26e0b93408289976e05ca318fb5b5f0dd347c76290828831"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-39/results.md",
+      "sha256": "f275d179f14d1c4efa781f623ca0111946e03da4bf06d82fec93a24d17d2340f"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-39/samples.json.gz",
+      "sha256": "22e025aad79604acde4426bc5d21a1d1e1b5abe1226ffaa8514cd57df351f9bb"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners BLK-015 m6-39 reuse first hash with eager rank bound. +36.3% burst one-block reads. Miss p95 increased about 11%, above cap. Replicate with varied occupancy and matched rates.",
+  "schema_version": 1,
+  "author": "codex"
+}
