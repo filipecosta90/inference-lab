@@ -131,10 +131,16 @@ def measure(row, samples):
     if row["period"]:
         count, nanos, elapsed, writes, release, hits, misses = samples
         result = metrics(row, [count, nanos, elapsed, writes])
-        length = CASES[row["case"]][0]
+        # Both scheduled traces replace eight distinct documents per batch.
+        # The ring wraps exactly after the measured window. Each new document
+        # misses once, then matching stops for the remainder of that request.
+        length, stride, scale = CASES[row["case"]]
+        require(row["case"] in ("half", "three") and stride == 8 and scale == 1
+                and window(row["case"])[1] * stride % 64 == 0, "unexpected writer workload")
+        pages = (length - 1) // 16
         require(all(type(x) is int and x >= 0 for x in (release, hits, misses))
-                and nanos + release <= elapsed and hits <= count*BATCH*((length-1)//16)
-                and misses <= count*BATCH, "invalid concurrent samples")
+                and nanos + release <= elapsed and hits == count * (BATCH - stride) * pages
+                and misses == count * stride, "invalid concurrent samples")
         result["cycle_ns"] = (nanos + release) / (count*BATCH)
         return result
     warmup, n = window(row["case"])

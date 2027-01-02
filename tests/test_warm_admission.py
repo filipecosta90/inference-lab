@@ -38,6 +38,19 @@ class WarmAdmissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             warm.measure(row, samples[1:])
 
+    def test_scheduled_counters_include_every_wrap(self):
+        for case, pages in (("half", 4), ("three", 12)):
+            row = dict(case=case, period=200)
+            batches = 161
+            good = [batches, 800000, 110000000, [[0, 100]] * 512, 20000,
+                    batches * 24 * pages, batches * 8]
+            warm.measure(row, good)
+            for column in (5, 6):
+                bad = good.copy()
+                bad[column] -= 1
+                with self.assertRaisesRegex(ValueError, "concurrent samples"):
+                    warm.measure(row, bad)
+
     def test_missing_trials_fail_closed(self):
         with self.assertRaises(ValueError):
             warm.analyze({"fixed": [], "scheduled": []})
