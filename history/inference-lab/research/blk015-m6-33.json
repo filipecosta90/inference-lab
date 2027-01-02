@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-33",
+  "experiment_id": "BLK-015",
+  "git_commit": "d6f89fb50fc0b27f679d8c901b80b667db908b1b",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/d6f89fb50fc0b27f679d8c901b80b667db908b1b",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-33/manifest.json",
+      "sha256": "04840b526ef71208b88b500ff30aced609aa3a40807f75950daf66d24d35e596"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-33/results.md",
+      "sha256": "728c0c95974d1994d2b6ab455905dee04c233f477f5f9605a6e1a6af9e88d2c6"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-33/samples.json.gz",
+      "sha256": "8e274e8f3600706d2d9551303576b46d554399073d44b888b6dfbdd0ed0f1866"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners defer heap allocation until third block, two scalar hashes and Vec. Gains 15.9% vs fixed for sparse 64-token matches, retains 98.7% vs fixed on full 512. Reader floors vs lazy fail on sparse full and 193-token prompts needing a third comparison, down 30.6% for a mismatch and 22.0% for a match. Two early writer limits failed. Test handling exactly three strict blocks under the guard.",
+  "schema_version": 1,
+  "author": "codex"
+}
