@@ -1,0 +1,27 @@
+{
+  "id": "blk015-m6-42",
+  "experiment_id": "BLK-015",
+  "git_commit": "b6cdc0c4b49f9dc9d9139dd21468f315c3678cfd",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/b6cdc0c4b49f9dc9d9139dd21468f315c3678cfd",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-42/manifest.json",
+      "sha256": "2abd7dfa38492d333d51359ba1a7ad684bd507cb71a7c358783c7576b5d6f03f"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-42/results.md",
+      "sha256": "7bf192a1ab941d901e232c501d9594db177252496ee7a3a6ad1714557dabaab7"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-42/samples.json.gz",
+      "sha256": "e0b5cf410c3bdbe643d71e70df859c9c8ab4ba6c730dcea0578d979df6c22337"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-42/datasets.md",
+      "sha256": "37a6a4590e6e206136d31e635bed99ee78b69e3f817e19258d895995dd408e83"
+    }
+  ],
+  "text": "Apple M6 CPU multi-rank scheduler admission. Combined guarded first hash and rank bound cut routing time 12.6% and admission 6.8% on 65-token balanced jobs. At 8192 tokens admission saved 2.0%. Bound alone regressed 6.6% last-slot routing. Writer p95 noisy at 193 tokens. Replicate with warm allocator state and another CPU.",
+  "schema_version": 1,
+  "author": "codex"
+}
