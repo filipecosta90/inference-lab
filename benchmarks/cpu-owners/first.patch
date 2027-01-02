@@ -1,0 +1,16 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -122,4 +122,13 @@
+         let first_h = l1_hash_block(L1_FNV_OFFSET, &tokens[..L1_HASH_BLK]);
+         let entries = self.entries.read();
++        if tokens.len() <= 2 * L1_HASH_BLK {
++            // Only the first block precedes the final token in full.
++            for e in entries.iter() {
++                if e.salt.as_deref() == salt && e.block_hashes.first() == Some(&first_h) {
++                    out[e.rank] = L1_HASH_BLK;
++                }
++            }
++            return out;
++        }
+         if !entries
+             .iter()

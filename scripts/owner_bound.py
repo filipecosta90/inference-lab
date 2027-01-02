@@ -32,11 +32,13 @@ SHAPES = {
 }
 
 
-def bound(crate):
+def bound(crate, *, single=False):
     # The common builder created the lazy control. Undo its patch before
     # applying the small candidate to the original slot-based owner index.
     for args in (("-R", "lazy.patch"), ("bound.patch",), ("outside-harness.patch",)):
         subprocess.run(["git", "apply", "--whitespace=error", *args], cwd=crate, check=True)
+    if single:
+        subprocess.run(["git", "apply", "--whitespace=error", "first.patch"], cwd=crate, check=True)
     src = crate / "src"
     code = (crate / TARGET).read_text()
     index = code[code.index("const L1_HASH_BLK:"):code.index("impl PrefixSnapshot {")]
@@ -70,13 +72,13 @@ def analyze(rows):
     return stats(rows, "ECSA", comparisons=("ES", "EC", "SA", "CA", "EA"), design=cases)
 
 
-def verify_run(folder):
+def verify_run(folder, *, patches=PATCHES, label="bound", analysis=analyze):
     raw, mode, summary = verified_samples(folder, patch_name="bound.patch")
     source = json.loads((folder / "source.json").read_text())
-    for name in PATCHES:
+    for name in patches:
         data = (ROOT / "benchmarks/cpu-owners" / name).read_bytes()
         require(source["patches"][name] == sha(data), "incorrect build input")
-    require(mode == "bound" and analyze(raw) == summary, "campaign summary mismatch")
+    require(mode == label and analysis(raw) == summary, "campaign summary mismatch")
     return summary
 
 
