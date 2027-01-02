@@ -1,0 +1,17 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -127,5 +127,14 @@
+         {
+             return out;
+         }
++        if tokens.len() <= 2 * L1_HASH_BLK {
++            // Only the first block precedes the final token in full.
++            for e in entries.iter() {
++                if e.salt.as_deref() == salt && e.block_hashes.first() == Some(&first_h) {
++                    out[e.rank] = L1_HASH_BLK;
++                }
++            }
++            return out;
++        }
+         let max_strict = tokens.len() - 1;
+         let prompt_blks = l1_compute_block_hashes(&tokens[..max_strict]);

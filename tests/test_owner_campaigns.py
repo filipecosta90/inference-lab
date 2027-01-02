@@ -2,13 +2,14 @@ from collections import Counter, defaultdict
 from itertools import permutations
 import unittest
 
-from scripts import owner_before, owner_bound, owner_first, owner_rank
+from scripts import owner_before, owner_bound, owner_first, owner_probe, owner_rank
 
 
 class OwnerCampaigns(unittest.TestCase):
     def test_orders_rates_and_arrival_pairs(self):
         for study, codes, mean in ((owner_before, "ETBA", 1000), (owner_rank, "ETRA", 1000),
-                                   (owner_bound, "ECSA", 1000), (owner_first, "ECSA", 200)):
+                                   (owner_bound, "ECSA", 1000), (owner_first, "ECSA", 200),
+                                   (owner_probe, "ESGA", 200)):
             with self.subTest(study=study.__name__):
                 orders = defaultdict(Counter)
                 pairs = defaultdict(list)
@@ -42,3 +43,11 @@ class OwnerCampaigns(unittest.TestCase):
                 self.assertEqual(owner_first.SHAPES[shape], old)
         self.assertEqual(owner_first.SHAPES["tail"][3], 128)
         self.assertEqual(owner_first.SHAPES["miss"][3:6], (65, 128, 1))
+
+    def test_probe_repeats_direct_shapes_and_varies_occupancy(self):
+        for name, config in owner_first.SHAPES.items():
+            self.assertEqual(owner_probe.SHAPES[name], config)
+        self.assertEqual({slots for _, slots, _, _, _, layout, _ in owner_probe.SHAPES.values()
+                          if layout == 1}, {1, 23, 64})
+        self.assertEqual(owner_probe.SHAPES["first"][5], 2)
+        self.assertEqual(owner_probe.SHAPES["last"][5], 4)
