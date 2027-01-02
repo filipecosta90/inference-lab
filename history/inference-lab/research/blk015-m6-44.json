@@ -1,0 +1,31 @@
+{
+  "id": "blk015-m6-44",
+  "experiment_id": "BLK-015",
+  "git_commit": "8b14c8f66ed2cf8b79e2c2ed3d8dc7a27c31c297",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/8b14c8f66ed2cf8b79e2c2ed3d8dc7a27c31c297",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-44/manifest.json",
+      "sha256": "8506656c914730d287d0335aa83064ccd009e13d445f1af7ec35a07c96d79be3"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-44/results.md",
+      "sha256": "459f2268a0eecf1703c6e0dc9265e75cd069c8ded7007741b4606ae82ad07748"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-44/samples.json.gz",
+      "sha256": "6b1bbda4056ca7462dca389bc8c2f69dfb93858396315d5d7361ef36838d82f4"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-44/counters.json",
+      "sha256": "f8e18977c2dbd5328a5688413b43f0c9fb6cc982aedfc06a4f8217c350588fdc"
+    },
+    {
+      "uri": "git:/benchmarks/cpu-single/single-pass.patch",
+      "sha256": "85c4f340b633f55a68a4df6c23faad88c1b9d1e53746be37eb085952a599b6cb"
+    }
+  ],
+  "text": "Apple M6 CPU scheduler admission, single-pass KV key iterator with unchanged eager owner lookup. Warm half turnover saved 27.0% at 8192 tokens and 16.5% at 65. At 8192 fresh saved 18.5%, paired warm penalty remaining 0.496 with range spanning half. All 11 cases favored patch. No tested zero-sharing or overlapping lifetime timing, server or GPU. Test deferral and overlap before PR.",
+  "schema_version": 1,
+  "author": "codex"
+}
