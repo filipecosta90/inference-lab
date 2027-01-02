@@ -1,0 +1,68 @@
+[
+  {
+    "len": 512,
+    "upstream": [
+      64,
+      512
+    ],
+    "candidate": [
+      512,
+      64
+    ]
+  },
+  {
+    "len": 513,
+    "upstream": [
+      0,
+      0
+    ],
+    "candidate": [
+      512,
+      512
+    ]
+  },
+  {
+    "ranks": 2,
+    "capacity": 8,
+    "inserts": 4096,
+    "evictions": 4080,
+    "queries": 19964,
+    "wrong_vectors": [
+      326,
+      0
+    ]
+  },
+  {
+    "ranks": 3,
+    "capacity": 23,
+    "inserts": 4096,
+    "evictions": 4027,
+    "queries": 20163,
+    "wrong_vectors": [
+      1115,
+      0
+    ]
+  },
+  {
+    "ranks": 4,
+    "capacity": 64,
+    "inserts": 4096,
+    "evictions": 3840,
+    "queries": 19900,
+    "wrong_vectors": [
+      1125,
+      0
+    ]
+  },
+  {
+    "ranks": 16,
+    "capacity": 8,
+    "inserts": 4096,
+    "evictions": 3968,
+    "queries": 19710,
+    "wrong_vectors": [
+      1801,
+      0
+    ]
+  }
+]
