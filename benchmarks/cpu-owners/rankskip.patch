@@ -1,0 +1,139 @@
+--- a/crates/ds-engine/src/model/prefix_cache.rs
++++ b/crates/ds-engine/src/model/prefix_cache.rs
+@@ -44,5 +44,5 @@
+     salt: Option<String>,
+     slot: usize,
+-    block_hashes: Vec<u64>,
++    block_hashes: std::sync::Arc<[u64]>,
+ }
+
+@@ -73,5 +73,5 @@
+             salt: salt.map(str::to_owned),
+             slot,
+-            block_hashes: l1_compute_block_hashes(tokens),
++            block_hashes: l1_compute_block_hashes(tokens).into(),
+         };
+         self.entries.write().push(entry);
+@@ -116,10 +116,10 @@
+
+     pub(crate) fn query_owners(&self, tokens: &[u32], salt: Option<&str>) -> [usize; 16] {
+-        let mut out = [0usize; 16];
++        let out = [0usize; 16];
+         if tokens.len() <= L1_HASH_BLK {
+             return out;
+         }
+         let first_h = l1_hash_block(L1_FNV_OFFSET, &tokens[..L1_HASH_BLK]);
+-        let entries = self.entries.read();
++        let mut entries = self.entries.read();
+         if !entries
+             .iter()
+@@ -129,31 +129,83 @@
+         }
+         let (blocks, _) = tokens[..tokens.len() - 1].as_chunks::<L1_HASH_BLK>();
+-        let mut prompt_blks = Vec::with_capacity(blocks.len());
+-        prompt_blks.push(first_h);
+-        let mut hash = first_h;
+-        for e in entries.iter() {
+-            if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
+-                continue;
+-            }
+-            // Reuse every block already checked, including the first mismatch
+-            // of a different branch. A later owner may still match that block.
+-            let common = prompt_blks.len().min(e.block_hashes.len());
+-            let mut m = 1;
+-            while m < common && prompt_blks[m] == e.block_hashes[m] {
+-                m += 1;
+-            }
+-            if m == prompt_blks.len() {
+-                for (block, &expected) in blocks[m..].iter().zip(&e.block_hashes[m..]) {
+-                    hash = l1_hash_block(hash, block);
+-                    prompt_blks.push(hash);
+-                    if hash != expected {
+-                        break;
++        // Keep both prefix hashes local until an entry needs block three.
++        let second_h = blocks.get(1).map_or(first_h, |block| l1_hash_block(first_h, block));
++        // Exactly three complete strict blocks fit in scalar hashes.
++        if blocks.len() == 3 {
++            let mut owners = [0usize; 16];
++            let mut third_h = None;
++            for e in entries.iter() {
++                // A later slot cannot improve a complete match on this rank.
++                if owners[e.rank] == 3 * L1_HASH_BLK {
++                    continue;
++                }
++                if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
++                    continue;
++                }
++                let matched = if e.block_hashes.get(1) != Some(&second_h) {
++                    1
++                } else if let Some(expected) = e.block_hashes.get(2) {
++                    let actual = third_h.get_or_insert_with(|| l1_hash_block(second_h, &blocks[2]));
++                    2 + usize::from(*actual == *expected)
++                } else {
++                    2
++                };
++                owners[e.rank] = owners[e.rank].max(matched * L1_HASH_BLK);
++            }
++            return owners;
++        }
++        let mut hash = second_h;
++        let mut prompt_blks = Vec::new();
++        let mut gaps = 0;
++        'scan: loop {
++            let mut owners = [0usize; 16];
++            for e in entries.iter() {
++                if e.salt.as_deref() != salt || e.block_hashes.first() != Some(&first_h) {
++                    continue;
++                }
++                let end = blocks.len().min(e.block_hashes.len());
++                if end < 2 || second_h != e.block_hashes[1] {
++                    owners[e.rank] = owners[e.rank].max(L1_HASH_BLK);
++                    continue;
++                }
++                let common = prompt_blks.len().min(e.block_hashes.len());
++                let mut m = 2;
++                while m < common && prompt_blks[m] == e.block_hashes[m] {
++                    m += 1;
++                }
++                if m == prompt_blks.len().max(2) && m < end {
++                    // The shared chain guides work only. Never return an owner
++                    // from this pass after the table may have changed.
++                    let guide = std::sync::Arc::clone(&e.block_hashes);
++                    drop(entries);
++                    gaps += 1;
++                    if gaps == 1 {
++                        prompt_blks = Vec::with_capacity(blocks.len());
++                        prompt_blks.push(first_h);
++                        prompt_blks.push(second_h);
+                     }
+-                    m += 1;
+-                }
+-            }
+-            out[e.rank] = out[e.rank].max(m * L1_HASH_BLK);
+-        }
+-        out
++                    // Bound rescans on diverging branches or a changing table.
++                    if gaps == 3 {
++                        for block in &blocks[m..] {
++                            hash = l1_hash_block(hash, block);
++                            prompt_blks.push(hash);
++                        }
++                    } else {
++                        for (block, &expected) in blocks[m..].iter().zip(&guide[m..]) {
++                            hash = l1_hash_block(hash, block);
++                            prompt_blks.push(hash);
++                            if hash != expected {
++                                break;
++                            }
++                        }
++                    }
++                    drop(guide);
++                    entries = self.entries.read();
++                    continue 'scan;
++                }
++                owners[e.rank] = owners[e.rank].max(m * L1_HASH_BLK);
++            }
++            return owners;
++        }
+     }
+ }
