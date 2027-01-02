@@ -1,0 +1,30 @@
+{
+  "baseline": "d681761e2a134bed303a4d61bde2afd5bfbbafc1",
+  "dirty": false,
+  "binary": "afcad2fe92fc1217d28cd0f98da9e4055f19e054b8096a168287fa7b04689882",
+  "lab": "932e26d176291a35234a0188b3b9030a2cbf75e8",
+  "modules": {
+    "lookup.rs": "a4d748e4b4edb6c26b75add38f14dc04fd53ac92c5ac84a41041cfb56e18a100",
+    "slots.rs": "08a74532a9ac589a3102d7f43bf939854a7512f7e6d74800913a18a95fc8dbf9",
+    "baseline.rs": "b3a7d039d883ebcc0436db07b6ec3a58597101a373ee963219b3dd2f66ce94cb",
+    "triple.rs": "232a9d769bbc629d393d534cb349ed8ce2b9e4260329ae05bddae23cd91df965",
+    "main.rs": "27d7efd234b7d9a7d7bd72cc02894aa6277d01658435f2b245a4097f898774f8",
+    "lazy.rs": "3319a243d565a738a7785379148f885db0cde40d82da4153667945e6a9ff70f0",
+    "rankskip.rs": "845f9b925fbb42e19b0954164d3992346dcc59d2d1d77be15b8d12128dabd6cd",
+    "scheduled.rs": "4dcb4d76befc4aeff26810c610702491521cfa4a507621788890bb2718d95603",
+    "timing.rs": "a646eeb7796319b1385e6b4cd4c232cdd88f11211b2bbbbac72831e6d46d344f",
+    "allocation_tests.rs": "812ac11812650d0f4246525ac9ce4cbb84c6ab18cd44595b8a5e89f78291af3c"
+  },
+  "patches": {
+    "rankskip.patch": "ce6356c980793e1508ec3110759da3e0515776c8c43bcbc9874ad0d1945f9f9e",
+    "triple.patch": "eb14cfc1ec967e4616cbe1f94e0ad65be87e333dd36b0d8b530f4fa6138006e1",
+    "outside-harness.patch": "2dff4288208f607ad589fafdb46f59c4501d2829aabcd74f85146e73f825127f",
+    "outside_tests.rs": "69fcfb9cba4334661d117043542f8d8416e1708016b1046f4d01c919fd2e77e9",
+    "chain_tests.rs": "b29b0686a237f0de987786feebb0e6ef984fc8ce9e9d563c48349be8c40b315d",
+    "second_tests.rs": "f236492713df4ec2dc05b4dc535a3270469a60d2cdfefaa6c460d5d5ae225114",
+    "fixed_tests.rs": "0b5ff51f0444d755c89a31b1c85ff64b771d22da05b43fc00412fa8e265dd841",
+    "inline_tests.rs": "7a43fba611f7fae7473f4e8e73d697b316c9d652a951d676d48cba1d248dc118",
+    "triple_tests.rs": "629f8d09149737c6177cec728c47c277239dcbcf38c1cbbe792026a58f31a534",
+    "triple_alloc.rs": "405cb4d4dcc96016a4d3f0c20c955a72f789b6256e016ca38b87f18fa2ac5cb6"
+  }
+}
