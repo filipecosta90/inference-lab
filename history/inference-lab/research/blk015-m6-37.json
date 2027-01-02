@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-37",
+  "experiment_id": "BLK-015",
+  "git_commit": "64789eb8fa212671ae3cd00336bdd2a71c0bbffb",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/64789eb8fa212671ae3cd00336bdd2a71c0bbffb",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-37/manifest.json",
+      "sha256": "d41a7a9095407e4655de3b682cddbbefe97ee78a30383e2ae9d6934d69443598"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-37/results.md",
+      "sha256": "437384d4eb003a13ec2d7329b98ae897bbd59130fa9205645a9f5994487365dd"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-37/samples.json.gz",
+      "sha256": "47653a9a0ccf59c270e5b0ea77da0b3f79e02ea0a1de616ae445d14dd0d17fa4"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners BLK-015 m6-37 skip slots after rank maximum with guarded third scalar. Burst shared reads +7.1% at 23 slots, +81.3% at 64. Last-match order erodes benefit and writer limits fail. Test minimal eager version.",
+  "schema_version": 1,
+  "author": "codex"
+}
