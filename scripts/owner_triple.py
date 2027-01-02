@@ -21,6 +21,21 @@ PATCHES = ("deferred.patch", "triple.patch", "outside-harness.patch", "outside_t
            "triple_tests.rs", "triple_alloc.rs")
 
 
+LIMIT_EDITS = {
+    "fixed_tests.rs": (b"end > 192", b"end > LOCAL_LIMIT"),
+    "second_tests.rs": (b"LOCAL_SECOND { 192 }", b"LOCAL_SECOND { LOCAL_LIMIT }"),
+}
+
+
+def build_input(name, data):
+    """The build receipt hashes the adapted tests inside the temporary crate."""
+    if name not in LIMIT_EDITS:
+        return data
+    old, new = LIMIT_EDITS[name]
+    require(data.count(old) == 1, "unexpected unlock test")
+    return data.replace(old, new)
+
+
 def prepare_pair(crate):
     prepare(crate, ("deferred", "triple"), 'include!("../chain_tests.rs");\n'
             'const LOCAL_SECOND: bool = true;\ninclude!("../second_tests.rs");\n'
@@ -35,11 +50,9 @@ def prepare_pair(crate):
         path = src / (name + ".rs")
         path.write_text(path.read_text().replace("mod tests {", "mod tests {\n"
                                                  f"const LOCAL_LIMIT: usize = {limit};"))
-    for name, old, new in (("fixed_tests.rs", "end > 192", "end > LOCAL_LIMIT"),
-                           ("second_tests.rs", "LOCAL_SECOND { 192 }", "LOCAL_SECOND { LOCAL_LIMIT }")):
+    for name in LIMIT_EDITS:
         path = crate / name
-        require(path.read_text().count(old) == 1, "unexpected unlock test")
-        path.write_text(path.read_text().replace(old, new))
+        path.write_bytes(build_input(name, path.read_bytes()))
     counter = (crate / "inline_tests.rs").read_text().split("#[test]")[0]
     (src / "allocation_tests.rs").write_text(counter + 'include!("../triple_alloc.rs");\n')
     with (src / "main.rs").open("a") as entry:
@@ -82,7 +95,8 @@ def verify_run(folder):
     raw, mode, summary = verified_samples(folder)
     source = json.loads((folder / "source.json").read_text())
     for name in PATCHES:
-        require(source["patches"][name] == sha((ROOT / "benchmarks/cpu-owners" / name).read_bytes()),
+        data = (ROOT / "benchmarks/cpu-owners" / name).read_bytes()
+        require(source["patches"][name] == sha(build_input(name, data)),
                 "incorrect implementation or harness")
     require(mode == "triple" and analyze(raw) == summary, "third scalar summary mismatch")
     return summary
