@@ -1,0 +1,23 @@
+{
+  "id": "blk015-m6-41",
+  "experiment_id": "BLK-015",
+  "git_commit": "4f7d6ec8dd13bb761b1be6897ca60b6d7f628749",
+  "git_url": "https://github.com/filipecosta90/inference-lab/commit/4f7d6ec8dd13bb761b1be6897ca60b6d7f628749",
+  "artifacts": [
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-41/manifest.json",
+      "sha256": "e603d7746e8659ebda1114c9b3b1ed4657c9988613fa53b4459e2de1f4bbe019"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-41/results.md",
+      "sha256": "cf37b5ca296c5116249a60167caf266012d938651bd0a5ddaaede98897ecb804"
+    },
+    {
+      "uri": "git:/experiments/BLK-015/runs/m6-41/samples.json.gz",
+      "sha256": "3b33932792aa6977a570fbcf62ed7831aae0a3972d198d3e39d97e68b4afe8d1"
+    }
+  ],
+  "text": "Apple M6 CPU query_owners BLK-015 m6-41 mixed misses guarded reuse. Balanced steady reads +15.7%, writer p95 3.875 to 0.792 us. Both pairs cleared 20 conditions, four writer controls unstable. Limited gains at 193 tokens. Test scheduler admission.",
+  "schema_version": 1,
+  "author": "codex"
+}
